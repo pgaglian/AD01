@@ -617,6 +617,48 @@ header {
     margin: 0;
 }
 
+/* POPUP DE EDICIÓN DE AÑO ESCOLAR */
+
+#ventanaEditarAnioEscolar {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9998;
+    width: calc(100% - 30px);
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    margin: 0;
+    padding: 24px;
+    box-sizing: border-box;
+    background: var(--color-tarjeta, #ffffff);
+    border: 1px solid #dce2ea;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* POPUP DE EDICIÓN DE CUATRIMESTRE */
+
+#ventanaEditarCuatrimestre {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9998;
+    width: calc(100% - 30px);
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    margin: 0;
+    padding: 24px;
+    box-sizing: border-box;
+    background: var(--color-tarjeta, #ffffff);
+    border: 1px solid #dce2ea;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
 #ventanaHorarios h3,
 #ventanaEditarAlumno h3,
 #ventanaEditarHorario h3 {
@@ -1727,8 +1769,9 @@ header {
     <div id="cursosRegistrados">
         <!-- Los cursos creados aparecerán aquí -->
     </div>
-
+    
 </div>
+
 
 <!-- CONFIGURACIÓN COMPARTIDA DE AGENDA -->
 
@@ -1787,7 +1830,11 @@ header {
     <label for="anioEscolar">Año escolar</label>
     <input type="number" id="anioEscolar" placeholder="Ejemplo: 2026">
 
-  
+    <button type="button" onclick="agregarAnioEscolar()">
+        ➕ Agregar año
+    </button>
+
+    <div id="listaAniosEscolares"></div>
 
 </div>
 
@@ -1803,6 +1850,12 @@ header {
         <option value="2">Segundo cuatrimestre</option>
     </select>
 
+
+<button type="button" onclick="agregarCuatrimestre()">
+    ➕ Agregar cuatrimestre
+</button>
+
+<div id="listaCuatrimestres"></div>
    
 </div>
 
@@ -2003,6 +2056,46 @@ header {
     </button>
 
 </div>
+
+<!-- VENTANA DE EDICIÓN DE AÑO ESCOLAR -->
+<div id="ventanaEditarAnioEscolar" style="display:none;">
+
+    <h3>✏️ Editar año escolar</h3>
+
+    <label for="editarAnioEscolar">Año escolar</label>
+    <input type="number" id="editarAnioEscolar">
+
+    <button type="button" onclick="guardarEdicionAnioEscolar()">
+        Guardar cambios
+    </button>
+
+    <button type="button" onclick="cancelarEdicionAnioEscolar()">
+        Cancelar
+    </button>
+
+</div>
+
+<!-- VENTANA DE EDICIÓN DE CUATRIMESTRE -->
+<div id="ventanaEditarCuatrimestre" style="display:none;">
+
+    <h3>✏️ Editar cuatrimestre</h3>
+
+    <label for="editarCuatrimestre">Cuatrimestre</label>
+    <select id="editarCuatrimestre">
+        <option value="1">Primer cuatrimestre</option>
+        <option value="2">Segundo cuatrimestre</option>
+    </select>
+
+    <button type="button" onclick="guardarEdicionCuatrimestre()">
+        Guardar cambios
+    </button>
+
+    <button type="button" onclick="cancelarEdicionCuatrimestre()">
+        Cancelar
+    </button>
+
+</div>
+
 
 <!-- VENTANA DE EDICIÓN DE CONDICIONES -->
 <div id="ventanaEditarCondicion" style="display:none;">
@@ -3752,6 +3845,180 @@ function eliminarDiaEspecial(indice) {
     );
 }
 
+// ================================
+// AÑO ESCOLAR
+// ================================
+
+const CLAVE_ANIOS_ESCOLARES = "agendaDocente_aniosEscolares";
+
+let aniosEscolares = [];
+
+try {
+    aniosEscolares = JSON.parse(
+        localStorage.getItem(CLAVE_ANIOS_ESCOLARES) || "[]"
+    );
+
+    if (!Array.isArray(aniosEscolares)) {
+        aniosEscolares = [];
+    }
+
+} catch (error) {
+    console.error("No se pudieron recuperar los años escolares:", error);
+    aniosEscolares = [];
+}
+
+let indiceAnioEscolarEditando = null;
+
+function agregarAnioEscolar() {
+    const anio = document.getElementById("anioEscolar").value.trim();
+
+    if (!anio) {
+        mostrarConfirmacion(
+            "Dato incompleto",
+            "Ingresá el año escolar.",
+            null,
+            true
+        );
+        return;
+    }
+
+    if (aniosEscolares.includes(anio)) {
+        mostrarConfirmacion(
+            "Año existente",
+            "Ese año escolar ya fue agregado.",
+            null,
+            true
+        );
+        return;
+    }
+
+ aniosEscolares.push(anio);
+
+localStorage.setItem(
+    CLAVE_ANIOS_ESCOLARES,
+    JSON.stringify(aniosEscolares)
+);
+
+document.getElementById("anioEscolar").value = "";
+
+mostrarAniosEscolaresConfigurados();
+}
+
+function mostrarAniosEscolaresConfigurados() {
+    const lista = document.getElementById("listaAniosEscolares");
+    lista.innerHTML = "";
+
+    aniosEscolares.forEach((anio, indice) => {
+        const fila = document.createElement("div");
+        fila.className = "fila-horario";
+
+        const informacion = document.createElement("span");
+        informacion.textContent = "📅 " + anio;
+
+        const acciones = document.createElement("div");
+        acciones.className = "acciones-horario";
+
+        const editar = document.createElement("button");
+        editar.type = "button";
+        editar.textContent = "✏️";
+        editar.title = "Editar año escolar";
+        editar.onclick = () => editarAnioEscolar(indice);
+
+        const eliminar = document.createElement("button");
+        eliminar.type = "button";
+        eliminar.textContent = "🗑️";
+        eliminar.title = "Eliminar año escolar";
+        eliminar.onclick = () => eliminarAnioEscolar(indice);
+
+        acciones.appendChild(editar);
+        acciones.appendChild(eliminar);
+
+        fila.appendChild(informacion);
+        fila.appendChild(acciones);
+
+        lista.appendChild(fila);
+    });
+}
+
+function editarAnioEscolar(indice) {
+
+    indiceAnioEscolarEditando = indice;
+
+    document.getElementById("editarAnioEscolar").value =
+        aniosEscolares[indice];
+
+    document.getElementById("ventanaEditarAnioEscolar").style.display = "block";
+}
+
+function guardarEdicionAnioEscolar() {
+    if (indiceAnioEscolarEditando === null) return;
+
+    const anio = document.getElementById("editarAnioEscolar").value.trim();
+
+    if (!anio) {
+        mostrarConfirmacion(
+            "Dato incompleto",
+            "Ingresá el año escolar.",
+            null,
+            true
+        );
+        return;
+    }
+
+    if (
+        aniosEscolares.some(
+            (valor, i) =>
+                valor === anio && i !== indiceAnioEscolarEditando
+        )
+    ) {
+        mostrarConfirmacion(
+            "Año existente",
+            "Ese año escolar ya fue agregado.",
+            null,
+            true
+        );
+        return;
+    }
+
+aniosEscolares[indiceAnioEscolarEditando] = anio;
+
+localStorage.setItem(
+    CLAVE_ANIOS_ESCOLARES,
+    JSON.stringify(aniosEscolares)
+);
+
+cancelarEdicionAnioEscolar();
+mostrarAniosEscolaresConfigurados();
+}
+
+function cancelarEdicionAnioEscolar() {
+    indiceAnioEscolarEditando = null;
+
+    document.getElementById("editarAnioEscolar").value = "";
+
+    document.getElementById("ventanaEditarAnioEscolar").style.display = "none";
+}
+
+function eliminarAnioEscolar(indice) {
+    const anio = aniosEscolares[indice];
+
+    mostrarConfirmacion(
+        "Eliminar año escolar",
+        "¿Querés eliminar el año " + anio + "?",
+
+        function () {
+    aniosEscolares.splice(indice, 1);
+
+    localStorage.setItem(
+        CLAVE_ANIOS_ESCOLARES,
+        JSON.stringify(aniosEscolares)
+    );
+
+    mostrarAniosEscolaresConfigurados();
+}
+    );
+}
+
 function abrirConfiguracionAgenda(planilla) {
 
     planillaSeleccionada = planilla;
@@ -3791,12 +4058,186 @@ function mostrarAnioEscolar() {
     document.getElementById("menuOpcionesConfiguracion").style.display = "none";
     document.getElementById("contenidoConfiguracionAnterior").style.display = "none";
     document.getElementById("formularioAnioEscolar").style.display = "block";
+
+    mostrarAniosEscolaresConfigurados();
 }
+
+const CLAVE_CUATRIMESTRES = "agendaDocente_cuatrimestres";
+
+let cuatrimestres = [];
+
+try {
+    cuatrimestres = JSON.parse(
+        localStorage.getItem(CLAVE_CUATRIMESTRES) || "[]"
+    );
+
+    if (!Array.isArray(cuatrimestres)) {
+        cuatrimestres = [];
+    }
+
+} catch (error) {
+    console.error("No se pudieron recuperar los cuatrimestres:", error);
+    cuatrimestres = [];
+}
+
+let indiceCuatrimestreEditando = null;
 
 function mostrarCuatrimestre() {
     document.getElementById("menuOpcionesConfiguracion").style.display = "none";
     document.getElementById("contenidoConfiguracionAnterior").style.display = "none";
     document.getElementById("formularioCuatrimestre").style.display = "block";
+
+    mostrarCuatrimestresConfigurados();
+}
+
+function agregarCuatrimestre() {
+    const cuatrimestre = document.getElementById("cuatrimestre").value;
+
+    if (!cuatrimestre) {
+        mostrarConfirmacion(
+            "Dato incompleto",
+            "Seleccioná un cuatrimestre.",
+            null,
+            true
+        );
+        return;
+    }
+
+    if (cuatrimestres.includes(cuatrimestre)) {
+        mostrarConfirmacion(
+            "Cuatrimestre existente",
+            "Ese cuatrimestre ya fue agregado.",
+            null,
+            true
+        );
+        return;
+    }
+
+   cuatrimestres.push(cuatrimestre);
+
+localStorage.setItem(
+    CLAVE_CUATRIMESTRES,
+    JSON.stringify(cuatrimestres)
+);
+
+document.getElementById("cuatrimestre").value = "";
+
+mostrarCuatrimestresConfigurados();
+}
+
+function mostrarCuatrimestresConfigurados() {
+    const lista = document.getElementById("listaCuatrimestres");
+    lista.innerHTML = "";
+
+    cuatrimestres.forEach((cuatrimestre, indice) => {
+        const fila = document.createElement("div");
+        fila.className = "fila-horario";
+
+        const informacion = document.createElement("span");
+        informacion.textContent =
+            "📆 " + (cuatrimestre === "1"
+                ? "Primer cuatrimestre"
+                : "Segundo cuatrimestre");
+
+        const acciones = document.createElement("div");
+        acciones.className = "acciones-horario";
+
+        const editar = document.createElement("button");
+        editar.type = "button";
+        editar.textContent = "✏️";
+        editar.title = "Editar cuatrimestre";
+        editar.onclick = () => editarCuatrimestre(indice);
+
+        const eliminar = document.createElement("button");
+        eliminar.type = "button";
+        eliminar.textContent = "🗑️";
+        eliminar.title = "Eliminar cuatrimestre";
+        eliminar.onclick = () => eliminarCuatrimestre(indice);
+
+        acciones.appendChild(editar);
+        acciones.appendChild(eliminar);
+
+        fila.appendChild(informacion);
+        fila.appendChild(acciones);
+
+        lista.appendChild(fila);
+    });
+}
+
+function editarCuatrimestre(indice) {
+
+    indiceCuatrimestreEditando = indice;
+
+    document.getElementById("editarCuatrimestre").value =
+        cuatrimestres[indice];
+
+    document.getElementById("ventanaEditarCuatrimestre").style.display = "block";
+}
+
+function cancelarEdicionCuatrimestre() {
+    document.getElementById("ventanaEditarCuatrimestre").style.display = "none";
+    indiceCuatrimestreEditando = null;
+}
+
+function eliminarCuatrimestre(indice) {
+    mostrarConfirmacion(
+        "Eliminar cuatrimestre",
+        "¿Estás seguro de que querés eliminar este cuatrimestre?",
+        () => {
+            cuatrimestres.splice(indice, 1);
+
+            localStorage.setItem(
+                CLAVE_CUATRIMESTRES,
+                JSON.stringify(cuatrimestres)
+            );
+
+            mostrarCuatrimestresConfigurados();
+        }
+    );
+}
+
+function guardarEdicionCuatrimestre() {
+    if (indiceCuatrimestreEditando === null) return;
+
+    const cuatrimestre =
+        document.getElementById("editarCuatrimestre").value;
+
+    if (!cuatrimestre) {
+        mostrarConfirmacion(
+            "Dato incompleto",
+            "Seleccioná un cuatrimestre.",
+            null,
+            true
+        );
+        return;
+    }
+
+    if (
+        cuatrimestres.some(
+            (valor, i) =>
+                valor === cuatrimestre &&
+                i !== indiceCuatrimestreEditando
+        )
+    ) {
+        mostrarConfirmacion(
+            "Cuatrimestre existente",
+            "Ese cuatrimestre ya fue agregado.",
+            null,
+            true
+        );
+        return;
+    }
+
+    cuatrimestres[indiceCuatrimestreEditando] = cuatrimestre;
+
+localStorage.setItem(
+    CLAVE_CUATRIMESTRES,
+    JSON.stringify(cuatrimestres)
+);
+
+cancelarEdicionCuatrimestre();
+
+mostrarCuatrimestresConfigurados();
 }
 
 function mostrarCursoMateria() {
