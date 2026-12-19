@@ -362,7 +362,19 @@ header {
     text-align: center;
 }
 
-#formularioCondiciones .acciones-horario {
+#formularioCondiciones .fila-horario {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px;
+    margin-top: 8px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.acciones-horario {
     justify-content: center;
 }
 
@@ -370,6 +382,57 @@ header {
     width: 100%;
     table-layout: auto;
 }
+
+/* ===== PLANILLA DE ASISTENCIA ===== */
+
+#planillaAsistencia {
+    width: 100%;
+    margin-top: 20px;
+    box-sizing: border-box;
+}
+
+#tituloCuatrimestreAsistencia {
+    text-align: left;
+    margin: 0 0 12px 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.tabla-asistencia-contenedor {
+    width: 100%;
+    overflow-x: auto;
+    box-sizing: border-box;
+}
+
+#tablaAsistencia {
+    width: max-content;
+    min-width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+#tablaAsistencia th,
+#tablaAsistencia td {
+    border: 1px solid #bfc7d1;
+    padding: 7px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+#tablaAsistencia th {
+    background: #e9eef5;
+    font-weight: bold;
+}
+
+#tablaAsistencia td {
+    background: #ffffff;
+}
+
+#tablaAsistencia td:nth-child(2) {
+    text-align: left;
+}
+
+/* ===== FIN PLANILLA DE ASISTENCIA ===== */
 
 #configuracionAgenda h2 {
     text-align: center;
@@ -446,6 +509,23 @@ header {
     border-color: var(--color-principal, #6685a8);
 }
 
+#menuOpcionesConfiguracion #btnDarAltaCurso {
+    display: block;
+    width: fit-content;
+    min-height: auto;
+    margin: 25px auto 10px;
+    padding: 13px 28px;
+    background: #243b53;
+    color: white;
+    border: 2px solid #426783;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: bold;
+    text-align: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(36, 59, 83, 0.20);
+}
+
 /* ADAPTACIÓN A CELULARES */
 
 @media (max-width: 700px) {
@@ -507,6 +587,12 @@ header {
     border-radius: 7px;
     background: white;
     cursor: pointer;
+}
+
+@media (max-width: 390px) {
+    .fila-horario {
+        flex-wrap: wrap;
+    }
 }
 
 @media (max-width: 390px) {
@@ -588,7 +674,6 @@ header {
     }
 }
 
-#ventanaHorarios,
 #ventanaEditarAlumno,
 #ventanaEditarHorario {
     width: 100%;
@@ -638,6 +723,7 @@ header {
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
 }
 
+
 /* POPUP DE EDICIÓN DE CUATRIMESTRE */
 
 #ventanaEditarCuatrimestre {
@@ -659,25 +745,94 @@ header {
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
 }
 
-#ventanaHorarios h3,
+/* POPUP DE EDICIÓN DE CURSO Y MATERIA */
+
+#ventanaEditarCursoMateria {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9998;
+    width: calc(100% - 30px);
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    margin: 0;
+    padding: 24px;
+    box-sizing: border-box;
+    background: var(--color-tarjeta, #ffffff);
+    border: 1px solid #dce2ea;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* POPUP DE EDICIÓN DE FECHA DE INICIO */
+
+#ventanaEditarFechaInicio {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9998;
+    width: calc(100% - 30px);
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    margin: 0;
+    padding: 24px;
+    box-sizing: border-box;
+    background: var(--color-tarjeta, #ffffff);
+    border: 1px solid #dce2ea;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* POPUP DE EDICIÓN DE FECHA DE FINALIZACIÓN */
+
+#ventanaEditarFechaFinalizacion {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9998;
+    width: calc(100% - 30px);
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    margin: 0;
+    padding: 24px;
+    box-sizing: border-box;
+    background: var(--color-tarjeta, #ffffff);
+    border: 1px solid #dce2ea;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
 #ventanaEditarAlumno h3,
-#ventanaEditarHorario h3 {
+#ventanaEditarHorario h3,
+#ventanaEditarCursoMateria h3,
+#ventanaEditarFechaInicio h3,
+#ventanaEditarFechaFinalizacion h3 {
     margin: 0 0 20px;
     text-align: center;
 }
 
-#ventanaHorarios label,
 #ventanaEditarAlumno label,
-#ventanaEditarHorario label {
+#ventanaEditarHorario label,
+#ventanaEditarCursoMateria label,
+#ventanaEditarFechaInicio label,
+#ventanaEditarFechaFinalizacion label {
     display: block;
     margin: 14px 0 7px;
     font-weight: bold;
 }
 
-#ventanaHorarios input,
 #ventanaEditarAlumno input,
 #ventanaEditarHorario input,
-#ventanaEditarHorario select {
+#ventanaEditarHorario select,
+#ventanaEditarCursoMateria input,
+#ventanaEditarFechaInicio input,
+#ventanaEditarFechaFinalizacion input {
     width: 100%;
     min-width: 0;
     padding: 12px;
@@ -687,9 +842,11 @@ header {
     margin-bottom: 12px;
 }
 
-#ventanaHorarios button,
 #ventanaEditarAlumno button,
-#ventanaEditarHorario button {
+#ventanaEditarHorario button,
+#ventanaEditarCursoMateria button,
+#ventanaEditarFechaInicio button,
+#ventanaEditarFechaFinalizacion button {
     min-height: 42px;
     padding: 10px 16px;
     margin: 6px 4px 0 0;
@@ -697,6 +854,8 @@ header {
     border-radius: 8px;
     cursor: pointer;
 }
+
+
 
 /* VENTANA DE CONFIRMACIÓN SUPERPUESTA */
 
@@ -763,17 +922,16 @@ header {
         padding: 16px 12px;
     }
 
-        #ventanaHorarios,
     #ventanaEditarAlumno,
-    #ventanaEditarHorario {
+    #ventanaEditarHorario,
+    #ventanaEditarCursoMateria {
         width: 100%;
         max-width: 100%;
         margin: 16px auto;
         padding: 18px 14px;
     }
 
-    #ventanaHorarios button,
-    #ventanaEditarAlumno button,
+        #ventanaEditarAlumno button,
     #ventanaEditarHorario button {
         margin: 6px 0;
     }
@@ -1763,13 +1921,35 @@ header {
 
 
 <!-- LISTA DE CURSOS CREADOS -->
-
 <div id="listaMisCursos" style="display:none;">
-
     <div id="cursosRegistrados">
         <!-- Los cursos creados aparecerán aquí -->
     </div>
+
+    <!-- PLANILLA DE ASISTENCIA -->
+   <div id="planillaAsistencia" style="display:none;">
+
+    <!-- TÍTULO DEL CUATRIMESTRE -->
+    <h3 id="tituloCuatrimestreAsistencia">
+        1° CUATRIMESTRE
+    </h3>
+
+    <!-- TABLA DE ASISTENCIA -->
+    <div class="tabla-asistencia-contenedor">
+
+        <table id="tablaAsistencia">
+
+            <thead id="encabezadoTablaAsistencia"></thead>
+
+            <tbody id="cuerpoTablaAsistencia"></tbody>
+
+        </table>
+
+    </div>
+
+</div>  
     
+
 </div>
 
 
@@ -1786,22 +1966,12 @@ header {
 </button>
 
 <button type="button" onclick="mostrarCuatrimestre()">
-    📆 Cuatrimestre
+    📆 Cuatrimestres por año
 </button>
 
 
 <button type="button" onclick="mostrarCursoMateria()">
     🎓 Curso y materia
-</button>
-
-
-<button type="button" onclick="mostrarFechaInicio()">
-    🗓️ Fecha de inicio
-</button>
-
-
-<button type="button" onclick="mostrarFechaFinalizacion()">
-    🏁 Fecha de finalización
 </button>
 
 
@@ -1821,14 +1991,21 @@ header {
     📌 Días especiales
 </button>
 
+<div style="text-align: center; margin: 20px 0;">
+    <button type="button" id="btnDarAltaCurso" onclick="validarAltaCurso()">
+        💾 Dar de alta curso
+    </button>
+    
+</div>
+
 </div>
 
 <div id="formularioAnioEscolar" style="display:none;">
 
     <h2>📅 Año escolar</h2>
 
-    <label for="anioEscolar">Año escolar</label>
-    <input type="number" id="anioEscolar" placeholder="Ejemplo: 2026">
+    <label for="nuevoAnioEscolar">Año escolar</label>
+    <input type="number" id="nuevoAnioEscolar" placeholder="Ejemplo: 2027">
 
     <button type="button" onclick="agregarAnioEscolar()">
         ➕ Agregar año
@@ -1841,7 +2018,12 @@ header {
 <!-- FORMULARIO CUATRIMESTRE -->
 <div id="formularioCuatrimestre" style="display:none;">
 
-    <h2>📆 Cuatrimestre</h2>
+    <h2>📆 Cuatrimestres del año escolar</h2>
+
+    <label for="anioCuatrimestre">Año escolar</label>
+    <select id="anioCuatrimestre">
+        <option value="">Seleccionar año</option>
+    </select>
 
     <label for="cuatrimestre">Cuatrimestre</label>
     <select id="cuatrimestre">
@@ -1850,13 +2032,18 @@ header {
         <option value="2">Segundo cuatrimestre</option>
     </select>
 
+    <label for="fechaInicioCuatrimestre">Fecha de inicio</label>
+    <input type="date" id="fechaInicioCuatrimestre">
 
-<button type="button" onclick="agregarCuatrimestre()">
-    ➕ Agregar cuatrimestre
-</button>
+    <label for="fechaFinalizacionCuatrimestre">Fecha de finalización</label>
+    <input type="date" id="fechaFinalizacionCuatrimestre">
 
-<div id="listaCuatrimestres"></div>
-   
+    <button type="button" onclick="agregarCuatrimestre()">
+        ➕ Agregar cuatrimestre
+    </button>
+
+    <div id="listaCuatrimestres"></div>
+
 </div>
 
 <!-- FORMULARIO CURSO Y MATERIA -->
@@ -1864,31 +2051,27 @@ header {
 
     <h2>🎓 Curso y materia</h2>
 
+    <label for="anioEscolar">Año escolar</label>
+    <select id="anioEscolar">
+        <option value="">Seleccionar año</option>
+    </select>
+
+    <label for="cuatrimestreCurso">Cuatrimestre</label>
+    <select id="cuatrimestreCurso">
+        <option value="">Primero seleccioná un año</option>
+    </select>
+
     <label for="curso">Curso</label>
     <input type="text" id="curso" placeholder="Ejemplo: 3° A">
 
     <label for="materia">Materia</label>
     <input type="text" id="materia" placeholder="Ejemplo: Matemática">
 
-</div>
+    <button type="button" onclick="agregarCursoMateria()">
+        ➕ Agregar
+    </button>
 
-<!-- FORMULARIO FECHA DE INICIO -->
-<div id="formularioFechaInicio" style="display:none;">
-
-    <h2>🗓️ Fecha de inicio</h2>
-
-    <label for="fechaInicio">Fecha de inicio del curso</label>
-    <input type="date" id="fechaInicio">
-
-</div>
-
-<!-- FORMULARIO FECHA DE FINALIZACIÓN -->
-<div id="formularioFechaFinalizacion" style="display:none;">
-
-    <h2>🏁 Fecha de finalización</h2>
-
-    <label for="fechaFinalizacion">Fecha de finalización del curso</label>
-    <input type="date" id="fechaFinalizacion">
+    <div id="listaCursosMaterias"></div>
 
 </div>
 
@@ -2080,11 +2263,20 @@ header {
 
     <h3>✏️ Editar cuatrimestre</h3>
 
+    <label for="editarAnioCuatrimestre">Año escolar</label>
+    <select id="editarAnioCuatrimestre"></select>
+
     <label for="editarCuatrimestre">Cuatrimestre</label>
     <select id="editarCuatrimestre">
         <option value="1">Primer cuatrimestre</option>
         <option value="2">Segundo cuatrimestre</option>
     </select>
+
+    <label for="editarFechaInicioCuatrimestre">Fecha de inicio</label>
+    <input type="date" id="editarFechaInicioCuatrimestre">
+
+    <label for="editarFechaFinalizacionCuatrimestre">Fecha de finalización</label>
+    <input type="date" id="editarFechaFinalizacionCuatrimestre">
 
     <button type="button" onclick="guardarEdicionCuatrimestre()">
         Guardar cambios
@@ -2096,6 +2288,26 @@ header {
 
 </div>
 
+<!-- VENTANA DE EDICIÓN DE CURSO Y MATERIA -->
+<div id="ventanaEditarCursoMateria" style="display:none;">
+
+    <h3>✏️ Editar curso y materia</h3>
+
+    <label for="editarCurso">Curso</label>
+    <input type="text" id="editarCurso">
+
+    <label for="editarMateria">Materia</label>
+    <input type="text" id="editarMateria">
+
+    <button type="button" onclick="guardarEdicionCursoMateria()">
+        Guardar cambios
+    </button>
+
+    <button type="button" onclick="cancelarEdicionCursoMateria()">
+        Cancelar
+    </button>
+
+</div>
 
 <!-- VENTANA DE EDICIÓN DE CONDICIONES -->
 <div id="ventanaEditarCondicion" style="display:none;">
@@ -2141,84 +2353,6 @@ header {
 </div>
 
 
-<div id="contenidoConfiguracionAnterior" style="display:none;">
-
-<h2>⚙️ Configuración inicial</h2>
-    <p>Configurá los datos del ciclo lectivo para utilizar las planillas.</p>
-   
-     <label>Curso</label>
-    <input type="text" id="curso" placeholder="Ejemplo: 2° A">
-
-    <label>Materia</label>
-    <input type="text" id="materia" placeholder="Nombre de la materia">
-
-    <label>Fecha de inicio</label>
-    <input type="date" id="fechaInicio">
-
-    <label>Fecha de finalización</label>
-    <input type="date" id="fechaFin">
-
-   <label>Inicio de días especiales</label>
-<input type="date" id="inicioReceso">
-
-<label>Finalización de días especiales</label>
-<input type="date" id="finReceso">
-<hr>
-
-<h3>📅 Días y horarios de cursada</h3>
-
-<p>Seleccioná los días en los que se dicta esta materia.</p>
-
-<div id="diasClase">
-
-    <button type="button" onclick="configurarHorario('lunes')">
-        Lunes
-    </button>
-
-    <button type="button" onclick="configurarHorario('martes')">
-        Martes
-    </button>
-
-    <button type="button" onclick="configurarHorario('miercoles')">
-        Miércoles
-    </button>
-
-    <button type="button" onclick="configurarHorario('jueves')">
-        Jueves
-    </button>
-
-    <button type="button" onclick="configurarHorario('viernes')">
-        Viernes
-    </button>
-
-   
-</div>
-
-<div id="horariosConfigurados"></div>
-
-<!-- VENTANA DE HORARIOS -->
-
-<div id="ventanaHorarios" style="display:none;">
-
-    <h3 id="tituloDiaHorario">Horario del día</h3>
-
-    <label>Hora de inicio</label>
-    <input type="time" id="nuevaHoraInicio">
-
-    <label>Hora de finalización</label>
-    <input type="time" id="nuevaHoraFin">
-
-    <button type="button" onclick="guardarHorarioDia()">
-        Guardar horario
-    </button>
-
-    <button type="button" onclick="cerrarVentanaHorarios()">
-        Cancelar
-    </button>
-
-</div>
-
-
 </section>
 
 
@@ -2230,6 +2364,8 @@ header {
     <section class="novedades" aria-labelledby="tituloNovedades">
       <h2 id="tituloNovedades">📢 Novedades</h2>
       <p class="aviso" id="listaNovedades">Todavía no hay novedades publicadas.</p>
+
+
     </section>
 
   </main>
@@ -2243,20 +2379,35 @@ header {
         <h3 id="tituloConfirmacion">Confirmar acción</h3>
 
         <p id="mensajeConfirmacion">¿Querés continuar?</p>
+<button type="button" id="btnConfirmarAccion">
+    Confirmar
+</button>
 
-        <button type="button" id="btnConfirmarAccion">
-            Confirmar
-        </button>
+<button type="button" id="btnModificarCurso" style="display:none;">
+    ✏️ Modificar
+</button>
 
-        <button type="button" id="btnCancelarConfirmacion" onclick="cerrarConfirmacion()">
-             Cancelar
-        </button>         
+<button type="button" id="btnCancelarConfirmacion" onclick="cerrarConfirmacion()">
+    Cancelar
+</button>        
 
     </div>
 
 </div>
 
   <script>
+
+// LIMPIEZA ÚNICA PARA ESTA VERSIÓN DE PRUEBA
+// Borra datos de prueba anteriores de Agenda Docente una sola vez.
+const CLAVE_LIMPIEZA_PRUEBA_V3 = "agendaDocente_limpieza_prueba_v3";
+if (!localStorage.getItem(CLAVE_LIMPIEZA_PRUEBA_V3)) {
+    Object.keys(localStorage).forEach(clave => {
+        if (clave.startsWith("agendaDocente_")) {
+            localStorage.removeItem(clave);
+        }
+    });
+    localStorage.setItem(CLAVE_LIMPIEZA_PRUEBA_V3, "realizada");
+}
 
 
     // ==================================================
@@ -2269,7 +2420,7 @@ header {
     const asuntoSoporte = "Consulta - Agenda Docente";
     let tipoEnvioCorreo = "soporte";
     let valoracionOpinion = "";
-    const vencimiento = "2026-12-15"; // Formato: AAAA-MM-DD
+    const vencimiento = "2027-12-15"; // Formato: AAAA-MM-DD
 
     // Completar con los enlaces oficiales cuando estén definidos.
     const urlColaboracion = "#";
@@ -2778,8 +2929,6 @@ function volverPantallaPrincipal() {
 const formularioAnio = document.getElementById("formularioAnioEscolar");
 const formularioCuatrimestre = document.getElementById("formularioCuatrimestre");
 const formularioCursoMateria = document.getElementById("formularioCursoMateria");
-const formularioFechaInicio = document.getElementById("formularioFechaInicio");
-const formularioFechaFinalizacion = document.getElementById("formularioFechaFinalizacion");
 const formularioDiasHorarios = document.getElementById("formularioDiasHorarios");
 const formularioCondiciones = document.getElementById("formularioCondiciones");
 const formularioAlumnosCurso = document.getElementById("formularioAlumnosCurso");
@@ -2789,8 +2938,6 @@ if (
     formularioAnio.style.display === "block" ||
     formularioCuatrimestre.style.display === "block" ||
     formularioCursoMateria.style.display === "block" ||
-    formularioFechaInicio.style.display === "block" ||
-    formularioFechaFinalizacion.style.display === "block" ||
     formularioDiasHorarios.style.display === "block" ||
     formularioCondiciones.style.display === "block" ||
     formularioAlumnosCurso.style.display === "block" ||
@@ -2802,22 +2949,26 @@ if (
 
 
     // SI ESTAMOS EN CONFIGURACIÓN: VOLVER A MIS CURSOS
-    if (configuracion.style.display === "block") {
 
-        configuracion.style.display = "none";
+   if (configuracion.style.display === "block") {
 
-        titulo.textContent = "🎓 Mis Cursos";
-        titulo.style.display = "block";
+    configuracion.style.display = "none";
 
-        botonConfig.style.display = "block";
+    document.getElementById("listaMisCursos").style.display = "block";
 
-        return;
-    }
+    titulo.textContent = "🎓 Mis Cursos";
+    titulo.style.display = "block";
+
+    botonConfig.style.display = "block";
+
+    return;
+}
 
     // SI ESTAMOS EN MIS CURSOS: VOLVER A AGENDA DOCENTE
     if (tarjetas.style.display === "none") {
 
         tarjetas.style.display = "grid";
+        document.getElementById("listaMisCursos").style.display = "none";
         configuracion.style.display = "none";
 
         titulo.textContent = "📘 Agenda Docente";
@@ -2858,174 +3009,10 @@ let condicionesDisponibles = [
 
 // HORARIOS DE CURSADA
 
-let diaHorarioSeleccionado = "";
-let indiceHorarioEditando = null;
 let horariosCursada = {};
 let diaHorarioFormularioEditando = null;
 let indiceHorarioFormularioEditando = null;
 
-function configurarHorario(dia) {
-
-    diaHorarioSeleccionado = dia;
-    indiceHorarioEditando = null;
-
-    const nombresDias = {
-        lunes: "Lunes",
-        martes: "Martes",
-        miercoles: "Miércoles",
-        jueves: "Jueves",
-        viernes: "Viernes"
-    };
-
-    document.getElementById("tituloDiaHorario").textContent =
-        "Horario del " + nombresDias[dia];
-
-    document.getElementById("nuevaHoraInicio").value = "";
-    document.getElementById("nuevaHoraFin").value = "";
-
-    document.getElementById("ventanaHorarios").style.display = "block";
-}
-
-function guardarHorarioDia() {
-
-    const inicio = document.getElementById("nuevaHoraInicio").value;
-    const fin = document.getElementById("nuevaHoraFin").value;
-
-    if (!inicio || !fin || inicio >= fin) {
-        alert("Ingresá un horario válido.");
-        return;
-    }
-
-    if (!horariosCursada[diaHorarioSeleccionado]) {
-        horariosCursada[diaHorarioSeleccionado] = [];
-    }
-
-  if (indiceHorarioEditando !== null) {
-
-    horariosCursada[diaHorarioSeleccionado][indiceHorarioEditando] = {
-        inicio: inicio,
-        fin: fin
-    };
-
-} else {
-
-    horariosCursada[diaHorarioSeleccionado].push({
-        inicio: inicio,
-        fin: fin
-    });
-
-}
-
-    mostrarHorariosConfigurados();
-    cerrarVentanaHorarios();
-}
-
-function cerrarVentanaHorarios() {
-
-    document.getElementById("ventanaHorarios").style.display = "none";
-
-    indiceHorarioEditando = null;
-
-    mostrarHorariosConfigurados();
-}
-
-function editarHorario(dia, indice) {
-
-    diaHorarioSeleccionado = dia;
-    indiceHorarioEditando = indice;
-
-    const horario = horariosCursada[dia][indice];
-
-    document.getElementById("tituloDiaHorario").textContent =
-        "Editar horario";
-
-    document.getElementById("nuevaHoraInicio").value = horario.inicio;
-    document.getElementById("nuevaHoraFin").value = horario.fin;
-
-    document.getElementById("ventanaHorarios").style.display = "block";
-
-    mostrarHorariosConfigurados();
-}
-
-function eliminarHorario(dia, indice) {
-
-    const horario = horariosCursada[dia][indice];
-
-    mostrarConfirmacion(
-        "Eliminar horario",
-        "¿Querés eliminar el horario de " +
-        horario.inicio + " a " + horario.fin + "?",
-        function () {
-
-            horariosCursada[dia].splice(indice, 1);
-
-            if (horariosCursada[dia].length === 0) {
-                delete horariosCursada[dia];
-            }
-
-            mostrarHorariosConfigurados();
-        }
-    );
-}
-
-function mostrarHorariosConfigurados() {
-
-    const contenedor = document.getElementById("horariosConfigurados");
-    contenedor.innerHTML = "";
-
-    const nombresDias = {
-        lunes: "Lunes",
-        martes: "Martes",
-        miercoles: "Miércoles",
-        jueves: "Jueves",
-        viernes: "Viernes"
-    };
-
-    for (const dia in horariosCursada) {
-
-        const bloque = document.createElement("div");
-        bloque.className = "bloque-horario";
-
-        const titulo = document.createElement("h4");
-        titulo.textContent = "📅 " + nombresDias[dia];
-        bloque.appendChild(titulo);
-
-        horariosCursada[dia].forEach((horario, indice) => {
-
-            const fila = document.createElement("div");
-            fila.className = "fila-horario";
-
-            const horas = document.createElement("span");
-            horas.textContent = "🕒 " + horario.inicio + " a " + horario.fin;
-
-            const acciones = document.createElement("div");
-            acciones.className = "acciones-horario";
-
-            const editar = document.createElement("button");
-            editar.type = "button";
-            editar.textContent = "✏️";
-            editar.title = "Editar horario";
-            editar.onclick = () => editarHorario(dia, indice);
-
-          const eliminar = document.createElement("button");
-          eliminar.type = "button";
-          eliminar.textContent = "🗑️";
-          eliminar.title = "Eliminar horario";
-          eliminar.disabled = indiceHorarioEditando !== null;
-          eliminar.onclick = () => eliminarHorario(dia, indice);
-
-            acciones.appendChild(editar);
-            acciones.appendChild(eliminar);
-
-            fila.appendChild(horas);
-            fila.appendChild(acciones);
-
-            bloque.appendChild(fila);
-        });
-
-        contenedor.appendChild(bloque);
-    }
-}
 
 // =====================================
 // NUEVO FORMULARIO DE DÍAS Y HORARIOS
@@ -3299,6 +3286,7 @@ function eliminarHorarioFormulario(dia, indice){
 
             cancelarEdicionHorarioFormulario();
             mostrarHorariosFormulario();
+            guardarBorradorCurso();
 
         }
     );
@@ -3509,6 +3497,7 @@ function cerrarVentanaCondicion() {
 
     indiceCondicionEditando = null;
 }
+
 function guardarCondicion() {
 
     const inicial = document.getElementById("inicialCondicion").value
@@ -3613,12 +3602,25 @@ function guardarCondicion() {
 
 let accionConfirmada = null;
 
-function mostrarConfirmacion(titulo, mensaje, accion, soloAceptar = false) {
+function mostrarConfirmacion(titulo, mensaje, accion, soloAceptar = false, accionModificar = null) {
 
     document.getElementById("tituloConfirmacion").textContent = titulo;
     document.getElementById("mensajeConfirmacion").textContent = mensaje;
 
     accionConfirmada = accion;
+
+        const btnModificar = document.getElementById("btnModificarCurso");
+
+    btnModificar.style.display =
+        typeof accionModificar === "function" ? "inline-block" : "none";
+
+    btnModificar.onclick = function () {
+        cerrarConfirmacion();
+
+        if (typeof accionModificar === "function") {
+            accionModificar();
+        }
+    };
 
     document.getElementById("btnCancelarConfirmacion").style.display =
         soloAceptar ? "none" : "inline-block";
@@ -3634,15 +3636,23 @@ function cerrarConfirmacion() {
     document.getElementById("ventanaConfirmacion").style.display = "none";
 
     accionConfirmada = null;
+
+    if (indiceCondicionEditando === null) {
+        cerrarVentanaCondicion();
+    }
 }
 
 document.getElementById("btnConfirmarAccion").onclick = function () {
 
-    if (typeof accionConfirmada === "function") {
-        accionConfirmada();
-    }
+    const accion = accionConfirmada;
 
+    // Cerrar primero la confirmación actual para permitir que la acción
+    // abra otra confirmación sin que esta se cierre accidentalmente.
     cerrarConfirmacion();
+
+    if (typeof accion === "function") {
+        accion();
+    }
 };
 
 
@@ -3730,6 +3740,7 @@ function agregarDiaEspecial() {
     document.getElementById("descripcionDiaEspecial").value = "";
 
     mostrarDiasEspecialesConfigurados();
+    guardarBorradorCurso();
 }
 
 function mostrarDiasEspecialesConfigurados() {
@@ -3811,6 +3822,7 @@ function guardarEdicionDiaEspecial() {
 
     cancelarEdicionDiaEspecial();
     mostrarDiasEspecialesConfigurados();
+    guardarBorradorCurso();
 }
 
 function cancelarEdicionDiaEspecial() {
@@ -3841,67 +3853,73 @@ function eliminarDiaEspecial(indice) {
             diasEspeciales.splice(indice, 1);
 
             mostrarDiasEspecialesConfigurados();
+            guardarBorradorCurso();
         }
     );
 }
 
 // ================================
-// AÑO ESCOLAR
+// AÑO ESCOLAR Y CUATRIMESTRES COMPARTIDOS
 // ================================
 
-const CLAVE_ANIOS_ESCOLARES = "agendaDocente_aniosEscolares";
+const CLAVE_ANIOS_ESCOLARES = "agendaDocente_aniosEscolares_v2";
+const CLAVE_CUATRIMESTRES = "agendaDocente_cuatrimestres_v2";
 
 let aniosEscolares = [];
+let cuatrimestres = [];
 
 try {
-    aniosEscolares = JSON.parse(
-        localStorage.getItem(CLAVE_ANIOS_ESCOLARES) || "[]"
-    );
-
-    if (!Array.isArray(aniosEscolares)) {
-        aniosEscolares = [];
-    }
-
+    aniosEscolares = JSON.parse(localStorage.getItem(CLAVE_ANIOS_ESCOLARES) || "[]");
+    if (!Array.isArray(aniosEscolares)) aniosEscolares = [];
 } catch (error) {
     console.error("No se pudieron recuperar los años escolares:", error);
     aniosEscolares = [];
 }
 
+try {
+    cuatrimestres = JSON.parse(localStorage.getItem(CLAVE_CUATRIMESTRES) || "[]");
+    if (!Array.isArray(cuatrimestres)) cuatrimestres = [];
+} catch (error) {
+    console.error("No se pudieron recuperar los cuatrimestres:", error);
+    cuatrimestres = [];
+}
+
 let indiceAnioEscolarEditando = null;
+let indiceCuatrimestreEditando = null;
+
+function guardarAniosEscolares() {
+    localStorage.setItem(CLAVE_ANIOS_ESCOLARES, JSON.stringify(aniosEscolares));
+}
+
+function guardarCuatrimestres() {
+    localStorage.setItem(CLAVE_CUATRIMESTRES, JSON.stringify(cuatrimestres));
+}
+
+function mostrarAnioEscolar() {
+    document.getElementById("menuOpcionesConfiguracion").style.display = "none";
+    document.getElementById("formularioAnioEscolar").style.display = "block";
+    mostrarAniosEscolaresConfigurados();
+}
 
 function agregarAnioEscolar() {
-    const anio = document.getElementById("anioEscolar").value.trim();
+    const campo = document.getElementById("nuevoAnioEscolar");
+    const anio = campo.value.trim();
 
     if (!anio) {
-        mostrarConfirmacion(
-            "Dato incompleto",
-            "Ingresá el año escolar.",
-            null,
-            true
-        );
+        mostrarConfirmacion("Dato incompleto", "Ingresá el año escolar.", null, true);
         return;
     }
 
     if (aniosEscolares.includes(anio)) {
-        mostrarConfirmacion(
-            "Año existente",
-            "Ese año escolar ya fue agregado.",
-            null,
-            true
-        );
+        mostrarConfirmacion("Año existente", "Ese año escolar ya fue agregado.", null, true);
         return;
     }
 
- aniosEscolares.push(anio);
-
-localStorage.setItem(
-    CLAVE_ANIOS_ESCOLARES,
-    JSON.stringify(aniosEscolares)
-);
-
-document.getElementById("anioEscolar").value = "";
-
-mostrarAniosEscolaresConfigurados();
+    aniosEscolares.push(anio);
+    guardarAniosEscolares();
+    campo.value = "";
+    mostrarAniosEscolaresConfigurados();
+    actualizarSelectoresAnios();
 }
 
 function mostrarAniosEscolaresConfigurados() {
@@ -3932,91 +3950,210 @@ function mostrarAniosEscolaresConfigurados() {
 
         acciones.appendChild(editar);
         acciones.appendChild(eliminar);
-
         fila.appendChild(informacion);
         fila.appendChild(acciones);
-
         lista.appendChild(fila);
     });
 }
 
 function editarAnioEscolar(indice) {
-
     indiceAnioEscolarEditando = indice;
-
-    document.getElementById("editarAnioEscolar").value =
-        aniosEscolares[indice];
-
+    document.getElementById("editarAnioEscolar").value = aniosEscolares[indice];
     document.getElementById("ventanaEditarAnioEscolar").style.display = "block";
 }
 
 function guardarEdicionAnioEscolar() {
     if (indiceAnioEscolarEditando === null) return;
 
-    const anio = document.getElementById("editarAnioEscolar").value.trim();
+    const anioAnterior = aniosEscolares[indiceAnioEscolarEditando];
+    const anioNuevo = document.getElementById("editarAnioEscolar").value.trim();
 
-    if (!anio) {
-        mostrarConfirmacion(
-            "Dato incompleto",
-            "Ingresá el año escolar.",
-            null,
-            true
-        );
+    if (!anioNuevo) {
+        mostrarConfirmacion("Dato incompleto", "Ingresá el año escolar.", null, true);
         return;
     }
 
-    if (
-        aniosEscolares.some(
-            (valor, i) =>
-                valor === anio && i !== indiceAnioEscolarEditando
-        )
-    ) {
-        mostrarConfirmacion(
-            "Año existente",
-            "Ese año escolar ya fue agregado.",
-            null,
-            true
-        );
+    if (aniosEscolares.some((valor, i) => valor === anioNuevo && i !== indiceAnioEscolarEditando)) {
+        mostrarConfirmacion("Año existente", "Ese año escolar ya fue agregado.", null, true);
         return;
     }
 
-aniosEscolares[indiceAnioEscolarEditando] = anio;
+    aniosEscolares[indiceAnioEscolarEditando] = anioNuevo;
 
-localStorage.setItem(
-    CLAVE_ANIOS_ESCOLARES,
-    JSON.stringify(aniosEscolares)
-);
+    cuatrimestres.forEach(periodo => {
+        if (periodo.anio === anioAnterior) periodo.anio = anioNuevo;
+    });
 
-cancelarEdicionAnioEscolar();
-mostrarAniosEscolaresConfigurados();
+    cursosGuardados.forEach(curso => {
+        if (curso.anioEscolar === anioAnterior) curso.anioEscolar = anioNuevo;
+    });
+
+    guardarAniosEscolares();
+    guardarCuatrimestres();
+    localStorage.setItem(CLAVE_CURSOS_REGISTRADOS, JSON.stringify(cursosGuardados));
+
+    cancelarEdicionAnioEscolar();
+    mostrarAniosEscolaresConfigurados();
+    actualizarSelectoresAnios();
+    mostrarCuatrimestresConfigurados();
 }
 
 function cancelarEdicionAnioEscolar() {
     indiceAnioEscolarEditando = null;
-
     document.getElementById("editarAnioEscolar").value = "";
-
     document.getElementById("ventanaEditarAnioEscolar").style.display = "none";
 }
 
 function eliminarAnioEscolar(indice) {
     const anio = aniosEscolares[indice];
+    const tienePeriodos = cuatrimestres.some(periodo => periodo.anio === anio);
+    const tieneCursos = cursosGuardados.some(curso => curso.anioEscolar === anio);
 
-    mostrarConfirmacion(
-        "Eliminar año escolar",
-        "¿Querés eliminar el año " + anio + "?",
+    if (tienePeriodos || tieneCursos) {
+        mostrarConfirmacion(
+            "No se puede eliminar",
+            "Este año tiene cuatrimestres o cursos relacionados. Primero quitá esas relaciones.",
+            null,
+            true
+        );
+        return;
+    }
 
-        function () {
-    aniosEscolares.splice(indice, 1);
-
-    localStorage.setItem(
-        CLAVE_ANIOS_ESCOLARES,
-        JSON.stringify(aniosEscolares)
-    );
-
-    mostrarAniosEscolaresConfigurados();
+    mostrarConfirmacion("Eliminar año escolar", "¿Querés eliminar el año " + anio + "?", function () {
+        aniosEscolares.splice(indice, 1);
+        guardarAniosEscolares();
+        mostrarAniosEscolaresConfigurados();
+        actualizarSelectoresAnios();
+    });
 }
-    );
+
+function actualizarSelectoresAnios() {
+    const selectores = [
+        document.getElementById("anioCuatrimestre"),
+        document.getElementById("anioEscolar"),
+        document.getElementById("editarAnioCuatrimestre")
+    ];
+
+    selectores.forEach(selector => {
+        if (!selector) return;
+        const valorActual = selector.value;
+        selector.innerHTML = "";
+
+        const inicial = document.createElement("option");
+        inicial.value = "";
+        inicial.textContent = "Seleccionar año";
+        selector.appendChild(inicial);
+
+        aniosEscolares.forEach(anio => {
+            const opcion = document.createElement("option");
+            opcion.value = anio;
+            opcion.textContent = anio;
+            selector.appendChild(opcion);
+        });
+
+        if (aniosEscolares.includes(valorActual)) {
+            selector.value = valorActual;
+        } else if (selector.id === "anioEscolar" && aniosEscolares.length === 1) {
+            selector.value = aniosEscolares[0];
+        }
+    });
+
+    actualizarSelectoresCuatrimestres();
+}
+
+function actualizarSelectoresCuatrimestres() {
+    const anioSeleccionado = document.getElementById("anioEscolar")?.value || "";
+    const selectorCurso = document.getElementById("cuatrimestreCurso");
+
+    if (selectorCurso) {
+        const valorActual = selectorCurso.value;
+        selectorCurso.innerHTML = "";
+
+        const inicial = document.createElement("option");
+        inicial.value = "";
+        inicial.textContent = anioSeleccionado ? "Seleccionar cuatrimestre" : "Primero seleccioná un año";
+        selectorCurso.appendChild(inicial);
+
+        cuatrimestres
+            .filter(periodo => periodo.anio === anioSeleccionado)
+            .forEach(periodo => {
+                const opcion = document.createElement("option");
+                opcion.value = String(periodo.id);
+                opcion.textContent = periodo.numero === "1" ? "Primer cuatrimestre" : "Segundo cuatrimestre";
+                selectorCurso.appendChild(opcion);
+            });
+
+        if ([...selectorCurso.options].some(opcion => opcion.value === valorActual)) {
+            selectorCurso.value = valorActual;
+        } else if (selectorCurso.options.length === 2) {
+            // Si hay un solo cuatrimestre para el año elegido, seleccionarlo.
+            selectorCurso.selectedIndex = 1;
+        }
+    }
+}
+
+function mostrarCursosRegistrados() {
+
+    const lista = document.getElementById("cursosRegistrados");
+    lista.innerHTML = "";
+
+    cursosGuardados.forEach((curso, indice) => {
+
+        const tarjeta = document.createElement("div");
+        tarjeta.className = "fila-horario";
+
+        const informacion = document.createElement("div");
+
+        const periodoVinculado = cuatrimestres.find(periodo =>
+            String(periodo.id) === String(curso.cuatrimestreId)
+        );
+
+               const cursoMostrar = (curso.curso || "Curso sin nombre")
+            .replace(/^(\d+)\s*°?\s*([a-z])$/i, "$1° $2")
+            .replace(/([a-z])$/i, letra => letra.toUpperCase());
+
+        const materiaMostrar = (curso.materia || "Materia sin nombre");
+
+        const materiaFormateada =
+            materiaMostrar.charAt(0).toUpperCase() +
+            materiaMostrar.slice(1);
+
+        informacion.innerHTML =
+            "<strong>🎓 " + cursoMostrar + "</strong>" +
+            "<br>📚 " + materiaFormateada +
+            "<br>📅 Año escolar: " + (periodoVinculado?.anio || curso.anioEscolar || "Sin año") +
+            "<br>📆 Cuatrimestre: " +
+            (periodoVinculado
+                ? (periodoVinculado.numero === "1" ? "Primer cuatrimestre" : "Segundo cuatrimestre") +
+                  " (" + periodoVinculado.fechaInicio + " al " + periodoVinculado.fechaFinalizacion + ")"
+                : "Sin cuatrimestre configurado");
+
+              const acciones = document.createElement("div");
+        acciones.className = "acciones-horario";
+
+        const botones = [
+            { icono: "👁️", nombre: "Ver planilla" },
+            { icono: "⚙️", nombre: "Configurar curso" },
+            { icono: "📋", nombre: "Copiar curso" },
+            { icono: "🗑️", nombre: "Eliminar curso" }
+        ];
+
+        botones.forEach((dato) => {
+            const boton = document.createElement("button");
+            boton.type = "button";
+            boton.textContent = dato.icono;
+            boton.title = dato.nombre;
+            boton.setAttribute("aria-label", dato.nombre);
+            boton.disabled = true;
+
+            acciones.appendChild(boton);
+        });
+
+        tarjeta.appendChild(informacion);
+        tarjeta.appendChild(acciones);
+        lista.appendChild(tarjeta);
+
+    });
 }
 
 function abrirConfiguracionAgenda(planilla) {
@@ -4035,8 +4172,13 @@ function abrirConfiguracionAgenda(planilla) {
     titulo.textContent = "🎓 Mis Cursos";
     titulo.style.display = "block";
     botonConfig.style.display = "block";
-    document.getElementById("listaMisCursos").style.display = "block";
-    return;
+
+   document.getElementById("listaMisCursos").style.display = "block";
+
+mostrarCursosRegistrados();
+
+return;
+
 }
 
     // Abrir Configuración
@@ -4048,7 +4190,6 @@ function abrirConfiguracionAgenda(planilla) {
     botonConfig.style.display = "none";
 
     document.getElementById("menuOpcionesConfiguracion").style.display = "block";
-    document.getElementById("contenidoConfiguracionAnterior").style.display = "none";
     document.getElementById("formularioAnioEscolar").style.display = "none";
     document.getElementById("formularioCuatrimestre").style.display = "none";
 
@@ -4056,88 +4197,73 @@ function abrirConfiguracionAgenda(planilla) {
 
 function mostrarAnioEscolar() {
     document.getElementById("menuOpcionesConfiguracion").style.display = "none";
-    document.getElementById("contenidoConfiguracionAnterior").style.display = "none";
     document.getElementById("formularioAnioEscolar").style.display = "block";
 
     mostrarAniosEscolaresConfigurados();
 }
 
-const CLAVE_CUATRIMESTRES = "agendaDocente_cuatrimestres";
-
-let cuatrimestres = [];
-
-try {
-    cuatrimestres = JSON.parse(
-        localStorage.getItem(CLAVE_CUATRIMESTRES) || "[]"
-    );
-
-    if (!Array.isArray(cuatrimestres)) {
-        cuatrimestres = [];
-    }
-
-} catch (error) {
-    console.error("No se pudieron recuperar los cuatrimestres:", error);
-    cuatrimestres = [];
-}
-
-let indiceCuatrimestreEditando = null;
-
 function mostrarCuatrimestre() {
     document.getElementById("menuOpcionesConfiguracion").style.display = "none";
-    document.getElementById("contenidoConfiguracionAnterior").style.display = "none";
     document.getElementById("formularioCuatrimestre").style.display = "block";
-
+    actualizarSelectoresAnios();
     mostrarCuatrimestresConfigurados();
 }
 
 function agregarCuatrimestre() {
-    const cuatrimestre = document.getElementById("cuatrimestre").value;
+    const anio = document.getElementById("anioCuatrimestre").value;
+    const numero = document.getElementById("cuatrimestre").value;
+    const fechaInicio = document.getElementById("fechaInicioCuatrimestre").value;
+    const fechaFinalizacion = document.getElementById("fechaFinalizacionCuatrimestre").value;
 
-    if (!cuatrimestre) {
-        mostrarConfirmacion(
-            "Dato incompleto",
-            "Seleccioná un cuatrimestre.",
-            null,
-            true
-        );
+    if (!anio || !numero || !fechaInicio || !fechaFinalizacion) {
+        mostrarConfirmacion("Datos incompletos", "Seleccioná el año, el cuatrimestre y sus dos fechas.", null, true);
         return;
     }
 
-    if (cuatrimestres.includes(cuatrimestre)) {
-        mostrarConfirmacion(
-            "Cuatrimestre existente",
-            "Ese cuatrimestre ya fue agregado.",
-            null,
-            true
-        );
+    if (fechaFinalizacion < fechaInicio) {
+        mostrarConfirmacion("Fechas incorrectas", "La fecha de finalización no puede ser anterior a la fecha de inicio.", null, true);
         return;
     }
 
-   cuatrimestres.push(cuatrimestre);
+    if (cuatrimestres.some(periodo => periodo.anio === anio && periodo.numero === numero)) {
+        mostrarConfirmacion("Cuatrimestre existente", "Ese cuatrimestre ya está configurado para ese año.", null, true);
+        return;
+    }
 
-localStorage.setItem(
-    CLAVE_CUATRIMESTRES,
-    JSON.stringify(cuatrimestres)
-);
+    cuatrimestres.push({
+        id: Date.now(),
+        anio,
+        numero,
+        fechaInicio,
+        fechaFinalizacion
+    });
 
-document.getElementById("cuatrimestre").value = "";
+    guardarCuatrimestres();
 
-mostrarCuatrimestresConfigurados();
+    document.getElementById("cuatrimestre").value = "";
+    document.getElementById("fechaInicioCuatrimestre").value = "";
+    document.getElementById("fechaFinalizacionCuatrimestre").value = "";
+
+    mostrarCuatrimestresConfigurados();
+    actualizarSelectoresCuatrimestres();
 }
 
 function mostrarCuatrimestresConfigurados() {
     const lista = document.getElementById("listaCuatrimestres");
+    if (!lista) return;
     lista.innerHTML = "";
 
-    cuatrimestres.forEach((cuatrimestre, indice) => {
+    cuatrimestres.forEach((periodo, indice) => {
         const fila = document.createElement("div");
         fila.className = "fila-horario";
 
         const informacion = document.createElement("span");
+        const nombre = periodo.numero === "1" ? "Primer cuatrimestre" : "Segundo cuatrimestre";
         informacion.textContent =
-            "📆 " + (cuatrimestre === "1"
-                ? "Primer cuatrimestre"
-                : "Segundo cuatrimestre");
+            "📅 " + periodo.anio + " · " + nombre + " · " +
+            new Date(periodo.fechaInicio + "T00:00:00").toLocaleDateString("es-AR") +
+            " al " +
+            new Date(periodo.fechaFinalizacion + "T00:00:00").toLocaleDateString("es-AR");
 
         const acciones = document.createElement("div");
         acciones.className = "acciones-horario";
@@ -4156,21 +4282,21 @@ function mostrarCuatrimestresConfigurados() {
 
         acciones.appendChild(editar);
         acciones.appendChild(eliminar);
-
         fila.appendChild(informacion);
         fila.appendChild(acciones);
-
         lista.appendChild(fila);
     });
 }
 
 function editarCuatrimestre(indice) {
-
     indiceCuatrimestreEditando = indice;
+    const periodo = cuatrimestres[indice];
 
-    document.getElementById("editarCuatrimestre").value =
-        cuatrimestres[indice];
-
+    actualizarSelectoresAnios();
+    document.getElementById("editarAnioCuatrimestre").value = periodo.anio;
+    document.getElementById("editarCuatrimestre").value = periodo.numero;
+    document.getElementById("editarFechaInicioCuatrimestre").value = periodo.fechaInicio;
+    document.getElementById("editarFechaFinalizacionCuatrimestre").value = periodo.fechaFinalizacion;
     document.getElementById("ventanaEditarCuatrimestre").style.display = "block";
 }
 
@@ -4179,87 +4305,299 @@ function cancelarEdicionCuatrimestre() {
     indiceCuatrimestreEditando = null;
 }
 
+function guardarEdicionCuatrimestre() {
+    if (indiceCuatrimestreEditando === null) return;
+
+    const anio = document.getElementById("editarAnioCuatrimestre").value;
+    const numero = document.getElementById("editarCuatrimestre").value;
+    const fechaInicio = document.getElementById("editarFechaInicioCuatrimestre").value;
+    const fechaFinalizacion = document.getElementById("editarFechaFinalizacionCuatrimestre").value;
+
+    if (!anio || !numero || !fechaInicio || !fechaFinalizacion) {
+        mostrarConfirmacion("Datos incompletos", "Completá el año, el cuatrimestre y sus dos fechas.", null, true);
+        return;
+    }
+
+    if (fechaFinalizacion < fechaInicio) {
+        mostrarConfirmacion("Fechas incorrectas", "La fecha de finalización no puede ser anterior a la fecha de inicio.", null, true);
+        return;
+    }
+
+    const duplicado = cuatrimestres.some((periodo, indice) =>
+        indice !== indiceCuatrimestreEditando &&
+        periodo.anio === anio &&
+        periodo.numero === numero
+    );
+
+    if (duplicado) {
+        mostrarConfirmacion("Cuatrimestre existente", "Ese cuatrimestre ya está configurado para ese año.", null, true);
+        return;
+    }
+
+    const periodo = cuatrimestres[indiceCuatrimestreEditando];
+    periodo.anio = anio;
+    periodo.numero = numero;
+    periodo.fechaInicio = fechaInicio;
+    periodo.fechaFinalizacion = fechaFinalizacion;
+
+    cursosGuardados.forEach(curso => {
+        if (String(curso.cuatrimestreId) === String(periodo.id)) {
+            curso.anioEscolar = anio;
+            curso.cuatrimestre = numero;
+        }
+    });
+
+    guardarCuatrimestres();
+    localStorage.setItem(CLAVE_CURSOS_REGISTRADOS, JSON.stringify(cursosGuardados));
+
+    cancelarEdicionCuatrimestre();
+    mostrarCuatrimestresConfigurados();
+    actualizarSelectoresAnios();
+    actualizarSelectoresCuatrimestres();
+}
+
 function eliminarCuatrimestre(indice) {
+    const periodo = cuatrimestres[indice];
+    const relacionado = cursosGuardados.some(curso =>
+        String(curso.cuatrimestreId) === String(periodo.id)
+    );
+
+    if (relacionado) {
+        mostrarConfirmacion(
+            "No se puede eliminar",
+            "Hay cursos vinculados a este cuatrimestre. Primero modificá o eliminá esos cursos.",
+            null,
+            true
+        );
+        return;
+    }
+
     mostrarConfirmacion(
         "Eliminar cuatrimestre",
-        "¿Estás seguro de que querés eliminar este cuatrimestre?",
-        () => {
+        "¿Querés eliminar este cuatrimestre y sus fechas configuradas?",
+        function () {
             cuatrimestres.splice(indice, 1);
-
-            localStorage.setItem(
-                CLAVE_CUATRIMESTRES,
-                JSON.stringify(cuatrimestres)
-            );
-
+            guardarCuatrimestres();
             mostrarCuatrimestresConfigurados();
+            actualizarSelectoresCuatrimestres();
         }
     );
 }
 
-function guardarEdicionCuatrimestre() {
-    if (indiceCuatrimestreEditando === null) return;
-
-    const cuatrimestre =
-        document.getElementById("editarCuatrimestre").value;
-
-    if (!cuatrimestre) {
-        mostrarConfirmacion(
-            "Dato incompleto",
-            "Seleccioná un cuatrimestre.",
-            null,
-            true
-        );
-        return;
-    }
-
-    if (
-        cuatrimestres.some(
-            (valor, i) =>
-                valor === cuatrimestre &&
-                i !== indiceCuatrimestreEditando
-        )
-    ) {
-        mostrarConfirmacion(
-            "Cuatrimestre existente",
-            "Ese cuatrimestre ya fue agregado.",
-            null,
-            true
-        );
-        return;
-    }
-
-    cuatrimestres[indiceCuatrimestreEditando] = cuatrimestre;
-
-localStorage.setItem(
-    CLAVE_CUATRIMESTRES,
-    JSON.stringify(cuatrimestres)
-);
-
-cancelarEdicionCuatrimestre();
-
-mostrarCuatrimestresConfigurados();
-}
-
 function mostrarCursoMateria() {
     document.getElementById("menuOpcionesConfiguracion").style.display = "none";
-    document.getElementById("contenidoConfiguracionAnterior").style.display = "none";
     document.getElementById("formularioCursoMateria").style.display = "block";
+
+    actualizarSelectoresAnios();
+    mostrarCursosMateriasConfigurados();
 }
 
-function mostrarFechaInicio() {
-    document.getElementById("menuOpcionesConfiguracion").style.display = "none";
-    document.getElementById("contenidoConfiguracionAnterior").style.display = "none";
-    document.getElementById("formularioFechaInicio").style.display = "block";
+// ================================
+// CURSO Y MATERIA
+// ================================
+
+const CLAVE_CURSOS_MATERIAS = "agendaDocente_cursosMaterias_v2";
+
+let cursosMaterias = [];
+
+try {
+    const datosGuardados = localStorage.getItem(CLAVE_CURSOS_MATERIAS);
+    cursosMaterias = datosGuardados ? JSON.parse(datosGuardados) : [];
+
+    if (!Array.isArray(cursosMaterias)) {
+        cursosMaterias = [];
+    }
+} catch (error) {
+    cursosMaterias = [];
 }
 
-function mostrarFechaFinalizacion() {
-    document.getElementById("menuOpcionesConfiguracion").style.display = "none";
-    document.getElementById("contenidoConfiguracionAnterior").style.display = "none";
-    document.getElementById("formularioFechaFinalizacion").style.display = "block";
+let indiceCursoMateriaEditando = null;
+
+function editarCursoMateria(indice) {
+
+    indiceCursoMateriaEditando = indice;
+
+    document.getElementById("editarCurso").value =
+        cursosMaterias[indice].curso;
+
+    document.getElementById("editarMateria").value =
+        cursosMaterias[indice].materia;
+
+    document.getElementById("ventanaEditarCursoMateria").style.display = "block";
 }
+
+function cancelarEdicionCursoMateria() {
+
+    document.getElementById("ventanaEditarCursoMateria").style.display = "none";
+
+    indiceCursoMateriaEditando = null;
+}
+
+function guardarEdicionCursoMateria() {
+
+    if (indiceCursoMateriaEditando === null) return;
+
+    const curso = document.getElementById("editarCurso").value.trim();
+    const materia = document.getElementById("editarMateria").value.trim();
+
+    if (!curso || !materia) {
+        mostrarConfirmacion(
+            "Datos incompletos",
+            "Ingresá el curso y la materia.",
+            null,
+            true
+        );
+        return;
+    }
+
+    const existe = cursosMaterias.some(
+        (registro, indice) =>
+            registro.curso.toLowerCase() === curso.toLowerCase() &&
+            registro.materia.toLowerCase() === materia.toLowerCase() &&
+            indice !== indiceCursoMateriaEditando
+    );
+
+    if (existe) {
+        mostrarConfirmacion(
+            "Registro existente",
+            "Ese curso y materia ya fueron agregados.",
+            null,
+            true
+        );
+        return;
+    }
+
+    cursosMaterias[indiceCursoMateriaEditando] = {
+        curso: curso,
+        materia: materia
+    };
+
+    localStorage.setItem(
+        CLAVE_CURSOS_MATERIAS,
+        JSON.stringify(cursosMaterias)
+    );
+
+    cancelarEdicionCursoMateria();
+
+    mostrarCursosMateriasConfigurados();
+}
+
+function eliminarCursoMateria(indice) {
+    mostrarConfirmacion(
+        "Eliminar curso y materia",
+        "¿Estás seguro de que querés eliminar este curso y materia?",
+        () => {
+            cursosMaterias.splice(indice, 1);
+
+            localStorage.setItem(
+                CLAVE_CURSOS_MATERIAS,
+                JSON.stringify(cursosMaterias)
+            );
+
+            mostrarCursosMateriasConfigurados();
+        }
+    );
+}
+
+function agregarCursoMateria() {
+
+    const curso = document.getElementById("curso").value.trim();
+    const materia = document.getElementById("materia").value.trim();
+
+    if (!curso || !materia) {
+        mostrarConfirmacion(
+            "Datos incompletos",
+            "Ingresá el curso y la materia.",
+            null,
+            true
+        );
+        return;
+    }
+
+    const existe = cursosMaterias.some(
+        registro =>
+            registro.curso.toLowerCase() === curso.toLowerCase() &&
+            registro.materia.toLowerCase() === materia.toLowerCase()
+    );
+
+    if (existe) {
+        mostrarConfirmacion(
+            "Registro existente",
+            "Ese curso y materia ya fueron agregados.",
+            null,
+            true
+        );
+        return;
+    }
+
+    cursosMaterias.push({
+        curso: curso,
+        materia: materia
+    });
+
+    localStorage.setItem(
+        CLAVE_CURSOS_MATERIAS,
+        JSON.stringify(cursosMaterias)
+    );
+
+guardarBorradorCurso();
+
+// Se conservan los datos ingresados: también son los que utiliza
+// el alta del curso para registrar el curso y la materia.
+mostrarCursosMateriasConfigurados();
+}
+
+function mostrarCursosMateriasConfigurados() {
+
+    const lista = document.getElementById("listaCursosMaterias");
+    lista.innerHTML = "";
+
+    cursosMaterias.forEach((registro, indice) => {
+
+        const fila = document.createElement("div");
+        fila.className = "fila-horario";
+
+        const informacion = document.createElement("span");
+
+        const cursoMostrar = registro.curso
+            .replace(/^(\d+)\s*°?\s*([a-z])$/i, "$1° $2")
+            .replace(/([a-z])$/i, letra => letra.toUpperCase());
+
+        const materiaMostrar =
+            registro.materia.charAt(0).toUpperCase() +
+            registro.materia.slice(1);
+
+        informacion.textContent =
+            "🎓 " + cursoMostrar + " — " + materiaMostrar;
+
+        const acciones = document.createElement("div");
+        acciones.className = "acciones-horario";
+
+        const editar = document.createElement("button");
+        editar.type = "button";
+        editar.textContent = "✏️";
+        editar.title = "Editar curso y materia";
+        editar.onclick = () => editarCursoMateria(indice);
+
+        const eliminar = document.createElement("button");
+        eliminar.type = "button";
+        eliminar.textContent = "🗑️";
+        eliminar.title = "Eliminar curso y materia";
+        eliminar.onclick = () => eliminarCursoMateria(indice);
+
+        acciones.appendChild(editar);
+        acciones.appendChild(eliminar);
+
+        fila.appendChild(informacion);
+        fila.appendChild(acciones);
+
+        lista.appendChild(fila);
+
+    });
+}
+
 function mostrarDiasHorarios() {
     document.getElementById("menuOpcionesConfiguracion").style.display = "none";
-    document.getElementById("contenidoConfiguracionAnterior").style.display = "none";
     document.getElementById("formularioDiasHorarios").style.display = "block";
 
     mostrarHorariosFormulario();
@@ -4267,14 +4605,12 @@ function mostrarDiasHorarios() {
 
 function mostrarAlumnosCurso() {
     document.getElementById("menuOpcionesConfiguracion").style.display = "none";
-    document.getElementById("contenidoConfiguracionAnterior").style.display = "none";
     document.getElementById("formularioAlumnosCurso").style.display = "block";
        
 }
 
 function mostrarCondiciones() {
     document.getElementById("menuOpcionesConfiguracion").style.display = "none";
-    document.getElementById("contenidoConfiguracionAnterior").style.display = "none";
     document.getElementById("formularioCondiciones").style.display = "block";
 
     mostrarTablaCondiciones();
@@ -4327,7 +4663,6 @@ function mostrarTablaCondiciones() {
 
 function mostrarDiasEspeciales() {
     document.getElementById("menuOpcionesConfiguracion").style.display = "none";
-    document.getElementById("contenidoConfiguracionAnterior").style.display = "none";
     document.getElementById("formularioDiasEspeciales").style.display = "block";
 }
 
@@ -4335,8 +4670,6 @@ function volverMenuConfiguracion() {
     document.getElementById("formularioAnioEscolar").style.display = "none";
     document.getElementById("formularioCuatrimestre").style.display = "none";
     document.getElementById("formularioCursoMateria").style.display = "none";
-    document.getElementById("formularioFechaInicio").style.display = "none";
-    document.getElementById("formularioFechaFinalizacion").style.display = "none";
     document.getElementById("formularioDiasHorarios").style.display = "none";
     document.getElementById("formularioCondiciones").style.display = "none";
     document.getElementById("formularioAlumnosCurso").style.display = "none";
@@ -4378,17 +4711,36 @@ document.getElementById("btnCerrarPerfil").addEventListener("click", function() 
 // BORRADOR AUTOMÁTICO DE CONFIGURACIÓN DEL CURSO
 // =============================================
 
-const CLAVE_BORRADOR_CURSO = "agendaDocente_borradorCurso";
+const CLAVE_BORRADOR_CURSO = "agendaDocente_borradorCurso_v2";
+const CLAVE_CURSOS_REGISTRADOS = "agendaDocente_cursosRegistrados_v2";
+
+let cursosGuardados = [];
+let cursoEditandoId = null;
+
+try {
+    cursosGuardados = JSON.parse(
+        localStorage.getItem(CLAVE_CURSOS_REGISTRADOS) || "[]"
+    );
+
+    if (!Array.isArray(cursosGuardados)) {
+        cursosGuardados = [];
+    }
+
+} catch (error) {
+    console.error("No se pudieron recuperar los cursos registrados:", error);
+    cursosGuardados = [];
+}
 
 function guardarBorradorCurso() {
 
     const borrador = {
         anioEscolar: document.getElementById("anioEscolar").value,
-        cuatrimestre: document.getElementById("cuatrimestre").value,
+        cuatrimestreId: document.getElementById("cuatrimestreCurso").value,
+        cuatrimestre: cuatrimestres.find(periodo =>
+            String(periodo.id) === String(document.getElementById("cuatrimestreCurso").value)
+        )?.numero || "",
         curso: document.getElementById("curso").value,
         materia: document.getElementById("materia").value,
-        fechaInicio: document.getElementById("fechaInicio").value,
-        fechaFinalizacion: document.getElementById("fechaFinalizacion").value,
 
         horariosCursada: horariosCursada,
         alumnosCursoActual: alumnosCursoActual,
@@ -4407,6 +4759,223 @@ function guardarBorradorCurso() {
 }
 
 
+
+function obtenerDatosCursoActual() {
+
+    const anioEscolar = document.getElementById("anioEscolar").value.trim();
+    const cuatrimestreId = document.getElementById("cuatrimestreCurso").value;
+    const periodo = cuatrimestres.find(item =>
+        String(item.id) === String(cuatrimestreId) && item.anio === anioEscolar
+    );
+
+    return {
+        anioEscolar,
+        cuatrimestreId: periodo ? String(periodo.id) : "",
+        cuatrimestre: periodo?.numero || "",
+        curso: document.getElementById("curso").value.trim(),
+        materia: document.getElementById("materia").value.trim(),
+        horariosCursada: { ...horariosCursada },
+        alumnosCursoActual: [...alumnosCursoActual],
+        condicionesDisponibles: [...condicionesDisponibles],
+        diasEspeciales: [...diasEspeciales]
+    };
+}
+
+function obtenerSeccionesSinDatos(datos) {
+
+    const secciones = [];
+
+    if (!datos.horariosCursada || Object.keys(datos.horariosCursada).length === 0) {
+        secciones.push("Días y horarios");
+    }
+
+    if (!datos.alumnosCursoActual || datos.alumnosCursoActual.length === 0) {
+        secciones.push("Alumnos");
+    }
+
+    if (!datos.condicionesDisponibles || datos.condicionesDisponibles.length === 0) {
+        secciones.push("Condiciones");
+    }
+
+    // Los días especiales son opcionales.
+    return secciones;
+}
+
+function limpiarFormularioNuevoCurso() {
+
+    // Se conservan el año y el cuatrimestre seleccionados.
+
+    // Se limpian los campos de curso y materia.
+    document.getElementById("curso").value = "";
+    document.getElementById("materia").value = "";
+
+    // Se limpia la lista de cursos y materias agregados.
+    cursosMaterias = [];
+
+    localStorage.setItem(
+        CLAVE_CURSOS_MATERIAS,
+        JSON.stringify(cursosMaterias)
+    );
+
+    mostrarCursosMateriasConfigurados();
+
+    // Se limpian los datos propios del curso recién guardado.
+    horariosCursada = {};
+    alumnosCursoActual = [];
+
+    condicionesDisponibles = [
+        { id: "C", nombre: "Cursa" },
+        { id: "I", nombre: "Intensifica" },
+        { id: "R", nombre: "Recursa" }
+    ];
+
+    diasEspeciales = [];
+
+    mostrarHorariosFormulario();
+    mostrarAlumnos();
+    mostrarDiasEspecialesConfigurados();
+    cargarSelectoresCondiciones();
+
+    guardarBorradorCurso();
+}
+
+function guardarCursoRegistrado(datos) {
+
+    const cursosAnteriores = [...cursosGuardados];
+    const indiceExistente = cursoEditandoId !== null
+        ? cursosGuardados.findIndex(curso => String(curso.id) === String(cursoEditandoId))
+        : -1;
+
+    if (cursoEditandoId !== null && indiceExistente === -1) {
+        mostrarConfirmacion("Error al modificar", "No se encontró el curso que querés modificar.", null, true);
+        return false;
+    }
+
+    const nuevoCurso = {
+        id: cursoEditandoId !== null ? cursoEditandoId : Date.now(),
+        ...datos
+    };
+
+    if (indiceExistente !== -1) {
+        cursosGuardados[indiceExistente] = nuevoCurso;
+    } else {
+        cursosGuardados.push(nuevoCurso);
+    }
+
+    try {
+        localStorage.setItem(CLAVE_CURSOS_REGISTRADOS, JSON.stringify(cursosGuardados));
+
+        const estabaEditando = cursoEditandoId !== null;
+        cursoEditandoId = null;
+        limpiarFormularioNuevoCurso();
+        mostrarCursosRegistrados();
+
+        mostrarConfirmacion(
+            estabaEditando ? "Curso actualizado correctamente" : "Curso creado correctamente",
+            estabaEditando
+                ? "Los cambios se guardaron correctamente."
+                : "El curso se guardó en Mis Cursos. El formulario quedó limpio para cargar otro.",
+            null,
+            true
+        );
+
+        return true;
+
+    } catch (error) {
+        cursosGuardados = cursosAnteriores;
+        console.error("No se pudo guardar el curso:", error);
+        mostrarConfirmacion("Error al guardar", "No se pudieron guardar los cambios.", null, true);
+        return false;
+    }
+}
+
+function validarAltaCurso() {
+
+    const datos = obtenerDatosCursoActual();
+    const estaEditando = cursoEditandoId !== null;
+
+    // Los datos obligatorios se exigen solamente al dar de alta un curso nuevo.
+    // Al modificar un curso existente, no se aplica esta validación.
+    if (!estaEditando) {
+        const faltanObligatorios = [];
+
+        if (!datos.anioEscolar) faltanObligatorios.push("Año escolar");
+        if (!datos.cuatrimestreId) faltanObligatorios.push("Cuatrimestre correspondiente al año seleccionado");
+        if (!datos.curso) faltanObligatorios.push("Curso");
+        if (!datos.materia) faltanObligatorios.push("Materia");
+
+        if (faltanObligatorios.length > 0) {
+            mostrarConfirmacion(
+                "Faltan datos obligatorios",
+                "Completá estos datos antes de registrar el curso:\n\n" +
+                faltanObligatorios.map(item => "• " + item).join("\n"),
+                null,
+                true
+            );
+            return;
+        }
+    }
+
+    const seccionesIncompletas = obtenerSeccionesSinDatos(datos);
+    const mensaje = seccionesIncompletas.length > 0
+        ? "Todavía faltan estos datos opcionales:\n\n" +
+          seccionesIncompletas.map(item => "• " + item).join("\n") +
+          (estaEditando
+              ? "\n\n¿Querés guardar los cambios igualmente?"
+              : "\n\n¿Querés registrar el curso igualmente?")
+        : (estaEditando
+            ? "¿Querés confirmar los cambios del curso?"
+            : "La configuración del curso está completa.\n\n¿Querés confirmar el registro?");
+
+    const confirmarGuardado = function () {
+        const cursoExistente = cursosGuardados.find(curso =>
+            String(curso.id) !== String(cursoEditandoId) &&
+            String(curso.anioEscolar || "") === datos.anioEscolar &&
+            String(curso.cuatrimestreId || "") === datos.cuatrimestreId &&
+            String(curso.curso || "").trim().toLowerCase() === datos.curso.toLowerCase() &&
+            String(curso.materia || "").trim().toLowerCase() === datos.materia.toLowerCase()
+        );
+
+        if (cursoExistente) {
+            mostrarConfirmacion(
+                "Curso ya registrado",
+                "Ese curso y materia ya están registrados para el mismo año y cuatrimestre. No se creó un duplicado.",
+                null,
+                true
+            );
+            return;
+        }
+
+        guardarCursoRegistrado(datos);
+    };
+
+    mostrarConfirmacion(
+        estaEditando ? "Confirmar modificación del curso" : "Confirmar alta del curso",
+        mensaje,
+        confirmarGuardado
+    );
+}
+
+function recuperarCursoParaEditar(curso) {
+
+    cursoEditandoId = curso.id;
+
+    document.getElementById("anioEscolar").value = curso.anioEscolar || "";
+    actualizarSelectoresCuatrimestres();
+    document.getElementById("cuatrimestreCurso").value = curso.cuatrimestreId || "";
+    document.getElementById("curso").value = curso.curso || "";
+    document.getElementById("materia").value = curso.materia || "";
+
+    horariosCursada = curso.horariosCursada || {};
+    alumnosCursoActual = curso.alumnosCursoActual || [];
+    condicionesDisponibles = curso.condicionesDisponibles || [];
+    diasEspeciales = curso.diasEspeciales || [];
+
+    mostrarHorariosFormulario();
+    mostrarAlumnos();
+    mostrarDiasEspecialesConfigurados();
+}
+
 function recuperarBorradorCurso() {
 
     const datosGuardados = localStorage.getItem(
@@ -4421,21 +4990,15 @@ function recuperarBorradorCurso() {
 
         document.getElementById("anioEscolar").value =
             borrador.anioEscolar || "";
-
-        document.getElementById("cuatrimestre").value =
-            borrador.cuatrimestre || "";
+        actualizarSelectoresCuatrimestres();
+        document.getElementById("cuatrimestreCurso").value =
+            borrador.cuatrimestreId || "";
 
         document.getElementById("curso").value =
             borrador.curso || "";
 
         document.getElementById("materia").value =
             borrador.materia || "";
-
-        document.getElementById("fechaInicio").value =
-            borrador.fechaInicio || "";
-
-        document.getElementById("fechaFinalizacion").value =
-            borrador.fechaFinalizacion || "";
 
         horariosCursada = borrador.horariosCursada || {};
 
@@ -4474,15 +5037,19 @@ function recuperarBorradorCurso() {
 }
 
 
+actualizarSelectoresAnios();
+
+document.getElementById("anioEscolar").addEventListener("change", function () {
+    actualizarSelectoresCuatrimestres();
+});
+
 // Guardar automáticamente los campos al modificarlos.
 
 [
     "anioEscolar",
-    "cuatrimestre",
+    "cuatrimestreCurso",
     "curso",
-    "materia",
-    "fechaInicio",
-    "fechaFinalizacion"
+    "materia"
 ].forEach(id => {
 
     const campo = document.getElementById(id);
@@ -4530,6 +5097,10 @@ function cargarSelectoresCondiciones() {
 
 recuperarBorradorCurso();
 cargarSelectoresCondiciones();
+mostrarCursosRegistrados();
+mostrarAniosEscolaresConfigurados();
+mostrarCuatrimestresConfigurados();
+mostrarCursosMateriasConfigurados();
 
 
   </script>
