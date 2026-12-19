@@ -1,0 +1,5109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#243b53">
+  <link rel="manifest" href="./manifest.json">
+  <title>Agenda Docente</title>
+  
+  <style>
+    :root {
+      --fondo: #f3f6fa;
+      --panel: #ffffff;
+      --texto: #243447;
+      --suave: #64748b;
+      --primario: #294c70;
+      --primario-claro: #e8f0f8;
+      --borde: #dce4ed;
+      --sombra: 0 8px 24px rgba(25, 45, 70, .08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--fondo);
+      color: var(--texto);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .contenedor { width: min(1100px, 100%); margin: auto; padding: 18px; }
+header {
+    background: linear-gradient(135deg, #243b53, #426783);
+    color: white;
+    padding: 8px 14px;
+    border-radius: 12px;
+    box-shadow: var(--sombra);
+    text-align: center;
+}
+
+#reloj {
+    text-align: left;
+    margin-bottom: 4px;
+    font-size: .75rem;
+}
+
+   header h1 {
+    margin: 0 0 4px;
+    font-size: clamp(1.15rem, 3vw, 1.4rem);  
+}
+    header p { 
+    margin: 0;
+    opacity: .9;
+}
+
+    header h2 {
+    margin: 6px 0 0;
+    font-size: 1rem;
+}
+
+/* ===== LOGO EN CABECERA ===== */
+
+.firma-con-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    margin-top: 4px;
+}
+
+.firma-con-logo img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.firma-con-logo p {
+    margin: 0;
+}
+
+/* ===== PERFIL: MISMO ESTILO QUE MI ESPACIO ===== */
+
+.perfil {
+    margin-top: 10px;
+    padding: 14px 20px;
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.45);
+}
+
+/* DATOS DEL PERFIL */
+
+.perfil .datos {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.perfil .dato {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 2px 0;
+    background: transparent !important;
+    border: none !important;
+    color: var(--texto) !important;
+    font-size: 13px;
+}
+
+.perfil .dato strong {
+    display: inline-block;
+    flex: 0 0 140px;
+    color: var(--texto) !important;
+    font-size: 13px;
+}
+
+.perfil .dato > span,
+.perfil .dato > a,
+.perfil .dato > button {
+    font-size: 13px;
+}
+
+.perfil .dato a,
+.perfil .dato button {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    background: transparent !important;
+    border: none;
+    box-shadow: none;
+    color: var(--texto) !important;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.perfil .dato a:hover,
+.perfil .dato button:hover,
+.perfil .perfil-cabecera button:hover {
+    color: var(--texto) !important;
+    text-decoration: underline;
+}
+
+.perfil #usuarioCliente {
+    color: var(--texto) !important;
+    font-weight: bold;
+}
+
+.perfil-redes {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.perfil-accesos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.perfil-accesos button {
+    width: auto;
+    margin: 0;
+    padding: 4px 0;
+    background: transparent !important;
+    color: var(--texto) !important;
+    border: none;
+    box-shadow: none;
+    font-weight: bold;
+}
+
+.perfil-accesos button:hover {
+    background: transparent !important;
+    text-decoration: underline;
+    box-shadow: none;
+}
+
+    .acciones { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+    button, .boton {
+      border: 0; border-radius: 10px; padding: 10px 14px;
+      background: var(--primario); color: white; font-weight: 600;
+      text-decoration: none; cursor: pointer; font-size: .92rem;
+    }
+    button.secundario, .boton.secundario { background: var(--primario-claro); color: var(--primario); }
+    .secciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 18px; }
+    .seccion {
+      background: var(--panel); border: 1px solid var(--borde);
+      border-radius: 16px; padding: 20px; box-shadow: var(--sombra);
+      min-height: 190px;
+    }
+    .seccion h2 { margin: 0 0 8px; font-size: 1.25rem; }
+    .seccion p { color: var(--suave); line-height: 1.5; }
+
+    .novedades {
+      margin-top: 18px;
+       padding: 18px; 
+      background: var(--panel);
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      box-shadow: var(--sombra);
+    }
+
+    .novedades h2 { margin: 0 0 8px; }
+   .novedades .aviso {
+    color: var(--texto) !important;
+    margin: 0;
+    line-height: 1.5;
+    }
+
+
+
+/* =====================================
+   AGENDA DOCENTE - PANTALLA PRINCIPAL
+===================================== */
+
+.agenda-contenedor {
+    width: min(1100px, 94%);
+    margin: 30px auto;
+}
+
+.agenda-encabezado {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+/* CABECERA AGENDA */
+
+.cabecera-agenda {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.cabecera-agenda h2 {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    text-align: center;
+    margin: 0;
+}
+
+.btn-volver-agenda {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+}
+
+.cabecera-agenda > button.btn-configuracion-agenda {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    white-space: nowrap;
+}
+
+/* LOGO */
+
+/* BIENVENIDA */
+
+.agenda-bienvenida {
+    background: white;
+    border: 1px solid #e3e8f0;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 22px;
+}
+
+.agenda-bienvenida h2 {
+    margin: 0 0 8px;
+}
+
+.agenda-bienvenida p {
+    margin: 0;
+    color: #687386;
+}
+
+/* MÓDULOS */
+
+.agenda-modulos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.agenda-tarjeta {
+    background: white;
+    border: 1px solid #e3e8f0;
+    border-radius: 16px;
+    padding: 22px;
+    min-height: 155px;
+}
+
+.agenda-tarjeta-icono {
+    font-size: 27px;
+    margin-bottom: 13px;
+}
+
+.agenda-tarjeta h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+.agenda-tarjeta p {
+    margin: 0;
+    color: #687386;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* CONFIGURACIÓN COMPARTIDA */
+
+#configuracionAgenda {
+    max-width: 750px;
+    margin: 35px auto;
+    padding: 30px;
+    background: var(--color-tarjeta, #ffffff);
+    border-radius: 14px;
+    box-sizing: border-box;
+}
+
+/* PANEL DE CONDICIONES */
+
+#formularioCondiciones {
+    width: 100%;
+    max-width: 750px;
+    margin: 20px auto;
+    padding: 24px;
+    box-sizing: border-box;
+    background: var(--color-tarjeta, #ffffff);
+    border: 1px solid #dce2ea;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+#tablaCondiciones {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+}
+
+#tablaCondiciones td {
+    padding: 12px;
+    background: #ffffff;
+    border-top: 1px solid #dce2ea;
+    border-bottom: 1px solid #dce2ea;
+}
+
+#tablaCondiciones td:first-child {
+    border-left: 1px solid #dce2ea;
+    border-radius: 8px 0 0 8px;
+}
+
+#tablaCondiciones td:last-child {
+    border-right: 1px solid #dce2ea;
+    border-radius: 0 8px 8px 0;
+}
+
+#formularioCondiciones #tablaCondiciones td {
+    text-align: center;
+}
+
+#formularioCondiciones .fila-horario {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px;
+    margin-top: 8px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.acciones-horario {
+    justify-content: center;
+}
+
+#formularioCondiciones table {
+    width: 100%;
+    table-layout: auto;
+}
+
+/* ===== PLANILLA DE ASISTENCIA ===== */
+
+#planillaAsistencia {
+    width: 100%;
+    margin-top: 20px;
+    box-sizing: border-box;
+}
+
+#tituloCuatrimestreAsistencia {
+    text-align: left;
+    margin: 0 0 12px 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.tabla-asistencia-contenedor {
+    width: 100%;
+    overflow-x: auto;
+    box-sizing: border-box;
+}
+
+#tablaAsistencia {
+    width: max-content;
+    min-width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+#tablaAsistencia th,
+#tablaAsistencia td {
+    border: 1px solid #bfc7d1;
+    padding: 7px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+#tablaAsistencia th {
+    background: #e9eef5;
+    font-weight: bold;
+}
+
+#tablaAsistencia td {
+    background: #ffffff;
+}
+
+#tablaAsistencia td:nth-child(2) {
+    text-align: left;
+}
+
+/* ===== FIN PLANILLA DE ASISTENCIA ===== */
+
+#configuracionAgenda h2 {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+#configuracionAgenda p {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+#configuracionAgenda label {
+    display: block;
+    margin: 18px 0 7px;
+    font-weight: bold;
+}
+
+#configuracionAgenda input,
+#configuracionAgenda select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+/* MENÚ DE OPCIONES DE CONFIGURACIÓN */
+
+#menuOpcionesConfiguracion {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* MENÚ DE CONFIGURACIÓN */
+
+#menuOpcionesConfiguracion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+#menuOpcionesConfiguracion h2 {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+#menuOpcionesConfiguracion button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 58px;
+    padding: 15px 18px;
+    box-sizing: border-box;
+
+    background: var(--color-fondo, #f5f6f8);
+    color: var(--color-texto, #222222);
+
+    border: 1px solid var(--color-borde, #d5dbe3);
+    border-radius: 10px;
+
+    font-size: 16px;
+    font-weight: 600;
+    text-align: left;
+
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+#menuOpcionesConfiguracion button:hover {
+    border-color: var(--color-principal, #6685a8);
+}
+
+#menuOpcionesConfiguracion #btnDarAltaCurso {
+    display: block;
+    width: fit-content;
+    min-height: auto;
+    margin: 25px auto 10px;
+    padding: 13px 28px;
+    background: #243b53;
+    color: white;
+    border: 2px solid #426783;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: bold;
+    text-align: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(36, 59, 83, 0.20);
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 700px) {
+    #menuOpcionesConfiguracion {
+        gap: 12px;
+    }
+
+    #menuOpcionesConfiguracion button {
+        min-height: 62px;
+        padding: 16px;
+        font-size: 16px;
+    }
+}
+
+/* CELULARES */
+@media (max-width: 700px) {
+    #configuracionAgenda {
+        margin: 20px auto;
+        padding: 20px 16px;
+        width: 100%;
+    }
+}
+
+/* HORARIOS CONFIGURADOS */
+
+.bloque-horario {
+    margin-top: 18px;
+    padding: 16px;
+    border: 1px solid #dce2ea;
+    border-radius: 12px;
+    background: #f8fafc;
+}
+
+.bloque-horario h4 {
+    margin: 0 0 12px;
+    font-size: 16px;
+}
+
+.fila-horario {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px;
+    margin-top: 8px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.acciones-horario {
+    display: flex;
+    gap: 8px;
+}
+
+.acciones-horario button {
+    padding: 7px 10px;
+    border: 1px solid #dce2ea;
+    border-radius: 7px;
+    background: white;
+    cursor: pointer;
+}
+
+@media (max-width: 390px) {
+    .fila-horario {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 390px) {
+    .fila-horario {
+        flex-wrap: wrap;
+    }
+}
+
+/* ALUMNOS */
+
+#contenedorAlumnos {
+    margin-top: 25px;
+}
+
+#contenedorAlumnos > div:first-of-type {
+    padding: 16px;
+    border: 1px solid #dce2ea;
+    border-radius: 12px;
+    background: #f8fafc;
+}
+
+#contenedorAlumnos h3 {
+    margin-bottom: 12px;
+}
+
+#listaAlumnos {
+    margin-top: 18px;
+}
+
+.fila-alumno {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 35px 90px;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    margin-top: 8px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+}
+
+.condicion-alumno {
+    text-align: center;
+    font-weight: bold;
+}
+
+.fila-alumno .acciones-horario {
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+}
+
+.fila-alumno button {
+    padding: 7px 10px;
+    border: 1px solid #dce2ea;
+    border-radius: 7px;
+    background: white;
+    cursor: pointer;
+}
+
+.fila-condicion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 0;
+}
+
+.fila-condicion button {
+    padding: 7px 10px;
+    border: 1px solid #dce2ea;
+    border-radius: 7px;
+    background: white;
+    cursor: pointer;
+}
+
+@media (max-width: 390px) {
+    .fila-alumno {
+        flex-wrap: wrap;
+    }
+}
+
+#ventanaEditarAlumno,
+#ventanaEditarHorario {
+    width: 100%;
+    max-width: 450px;
+    margin: 20px auto;
+    padding: 24px;
+    box-sizing: border-box;
+    background: var(--color-tarjeta, #ffffff);
+    border: 1px solid #dce2ea;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* POPUP DE EDICIÓN DE ALUMNOS */
+
+#ventanaEditarAlumno {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9998;
+    width: calc(100% - 30px);
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    margin: 0;
+}
+
+/* POPUP DE EDICIÓN DE AÑO ESCOLAR */
+
+#ventanaEditarAnioEscolar {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9998;
+    width: calc(100% - 30px);
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    margin: 0;
+    padding: 24px;
+    box-sizing: border-box;
+    background: var(--color-tarjeta, #ffffff);
+    border: 1px solid #dce2ea;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+
+/* POPUP DE EDICIÓN DE CUATRIMESTRE */
+
+#ventanaEditarCuatrimestre {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9998;
+    width: calc(100% - 30px);
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    margin: 0;
+    padding: 24px;
+    box-sizing: border-box;
+    background: var(--color-tarjeta, #ffffff);
+    border: 1px solid #dce2ea;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* POPUP DE EDICIÓN DE CURSO Y MATERIA */
+
+#ventanaEditarCursoMateria {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9998;
+    width: calc(100% - 30px);
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    margin: 0;
+    padding: 24px;
+    box-sizing: border-box;
+    background: var(--color-tarjeta, #ffffff);
+    border: 1px solid #dce2ea;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* POPUP DE EDICIÓN DE FECHA DE INICIO */
+
+#ventanaEditarFechaInicio {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9998;
+    width: calc(100% - 30px);
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    margin: 0;
+    padding: 24px;
+    box-sizing: border-box;
+    background: var(--color-tarjeta, #ffffff);
+    border: 1px solid #dce2ea;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* POPUP DE EDICIÓN DE FECHA DE FINALIZACIÓN */
+
+#ventanaEditarFechaFinalizacion {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9998;
+    width: calc(100% - 30px);
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    margin: 0;
+    padding: 24px;
+    box-sizing: border-box;
+    background: var(--color-tarjeta, #ffffff);
+    border: 1px solid #dce2ea;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+#ventanaEditarAlumno h3,
+#ventanaEditarHorario h3,
+#ventanaEditarCursoMateria h3,
+#ventanaEditarFechaInicio h3,
+#ventanaEditarFechaFinalizacion h3 {
+    margin: 0 0 20px;
+    text-align: center;
+}
+
+#ventanaEditarAlumno label,
+#ventanaEditarHorario label,
+#ventanaEditarCursoMateria label,
+#ventanaEditarFechaInicio label,
+#ventanaEditarFechaFinalizacion label {
+    display: block;
+    margin: 14px 0 7px;
+    font-weight: bold;
+}
+
+#ventanaEditarAlumno input,
+#ventanaEditarHorario input,
+#ventanaEditarHorario select,
+#ventanaEditarCursoMateria input,
+#ventanaEditarFechaInicio input,
+#ventanaEditarFechaFinalizacion input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid #dce2ea;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+#ventanaEditarAlumno button,
+#ventanaEditarHorario button,
+#ventanaEditarCursoMateria button,
+#ventanaEditarFechaInicio button,
+#ventanaEditarFechaFinalizacion button {
+    min-height: 42px;
+    padding: 10px 16px;
+    margin: 6px 4px 0 0;
+    border: 1px solid #dce2ea;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+
+
+/* VENTANA DE CONFIRMACIÓN SUPERPUESTA */
+
+#ventanaConfirmacion {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    background: rgba(0, 0, 0, 0.50);
+}
+
+#ventanaConfirmacion > h3,
+#ventanaConfirmacion > p,
+#ventanaConfirmacion > button {
+    position: relative;
+}
+
+#ventanaConfirmacion h3 {
+    margin: 0 0 14px;
+}
+
+#ventanaConfirmacion p {
+    margin-bottom: 20px;
+}
+
+#ventanaConfirmacion button {
+    min-height: 42px;
+    padding: 10px 16px;
+    margin: 5px;
+    border: 1px solid #dce2ea;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* TARJETA INTERIOR DE CONFIRMACIÓN */
+
+#ventanaConfirmacion .contenido-confirmacion {
+    width: 100%;
+    max-width: 420px;
+    padding: 24px;
+    box-sizing: border-box;
+    background: var(--color-tarjeta, #ffffff);
+    border: 1px solid #dce2ea;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.20);
+    text-align: center;
+}
+
+/* ADAPTACIÓN DE TODA LA CONFIGURACIÓN */
+
+@media (max-width: 700px) {
+
+    #configuracionAgenda {
+        width: 100%;
+        max-width: 100%;
+        margin: 12px auto;
+        padding: 16px 12px;
+    }
+
+    #ventanaEditarAlumno,
+    #ventanaEditarHorario,
+    #ventanaEditarCursoMateria {
+        width: 100%;
+        max-width: 100%;
+        margin: 16px auto;
+        padding: 18px 14px;
+    }
+
+        #ventanaEditarAlumno button,
+    #ventanaEditarHorario button {
+        margin: 6px 0;
+    }
+
+    .fila-alumno,
+    .fila-horario {
+        min-width: 0;
+        flex-wrap: wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .acciones-horario {
+        flex-shrink: 0;
+    }
+}
+
+/* TABLET Y CELULAR */
+
+@media (max-width: 700px) {
+
+    .agenda-modulos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .agenda-encabezado h1 {
+        font-size: 25px;
+    }
+
+    /* CABECERA AGENDA */
+/* CABECERA AGENDA EN CELULARES */
+
+.cabecera-agenda {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-volver-agenda {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+}
+
+.cabecera-agenda > button.btn-configuracion-agenda {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    white-space: nowrap;
+}
+
+.cabecera-agenda h2 {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    text-align: center;
+    width: 100%;
+    margin: 0;
+}
+
+.espacio-cabecera {
+    display: none;
+}
+}
+
+/* CELULARES PEQUEÑOS */
+
+@media (max-width: 390px) {
+
+    .agenda-modulos {
+        grid-template-columns: 1fr;
+    }
+}
+/* ===== AVISO PREVENTIVO DE VENCIMIENTO ===== */
+
+#avisoVencimientoPreventivo {
+    display: none;
+    position: relative;
+    margin: 20px 0;
+    padding: 25px 45px 25px 25px;
+    background: #332d00;
+    border: 2px solid #FFD700;
+    border-radius: 20px;
+    text-align: center;
+    color: #FFF;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#avisoVencimientoPreventivo h2 {
+    margin-top: 0;
+    color: #FFD700;
+}
+
+#avisoVencimientoPreventivo p {
+    margin: 12px 0;
+}
+
+#btnCerrarAvisoPreventivo {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: #333;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* ===== AVISO DE ACCESO VENCIDO ===== */
+
+#avisoVencimiento {
+    display: none;
+    margin: 20px 0;
+    padding: 25px;
+    background: #300;
+    border: 2px solid #F00;
+    border-radius: 20px;
+    text-align: center;
+    color: #FFF;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* ===== VENTANA DE COLABORACIÓN ===== */
+
+#popupColaboracion {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .65);
+    z-index: 5000;
+}
+
+#popupColaboracion .popupContenido {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 370px;
+    max-width: 92vw;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    background: #222;
+    border: 1px solid #666;
+    border-radius: 16px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .60);
+}
+
+#popupColaboracion h2 {
+    margin-top: 0;
+    color: #FFD700;
+}
+
+#popupColaboracion p {
+    color: #DDD;
+    margin-bottom: 15px;
+}
+
+#popupColaboracion .popupContenido button {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #333;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#popupColaboracion .popupContenido button:hover {
+    background: #555;
+}
+
+#popupColaboracion .opcionColaboracion.seleccionada {
+    background: #555;
+    border: 2px solid #FFD700;
+    color: #FFD700;
+}
+
+/* ===== POPUPS DE SOPORTE Y OPINIÓN (MISMA LÓGICA QUE MI ESPACIO) ===== */
+
+#popupSoporte,
+#popupOpinion {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .65);
+    z-index: 5000;
+}
+
+#popupSoporte .popupContenido,
+#popupOpinion .popupContenido {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 320px;
+    max-width: 90vw;
+    max-height: 90vh;
+    box-sizing: border-box;
+    overflow-y: auto;
+    background: #222;
+    border: 1px solid #666;
+    border-radius: 16px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .60);
+}
+
+#popupSoporte .popupContenido h2,
+#popupOpinion .popupContenido h2 {
+    margin-top: 0;
+    color: #FFD700;
+}
+
+#popupSoporte .popupContenido p,
+#popupOpinion .popupContenido p {
+    color: #DDD;
+    margin-bottom: 20px;
+}
+
+#popupSoporte .popupContenido button,
+#popupOpinion .popupContenido button {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #333;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#popupSoporte .popupContenido button:hover,
+#popupOpinion .popupContenido button:hover {
+    background: #555;
+}
+
+#popupOpinion .opcionOpinion.seleccionada {
+    background: #555;
+    border: 2px solid #FFD700;
+    color: #FFD700;
+}
+
+#popupOpinion textarea {
+    width: 100%;
+    min-height: 90px;
+    box-sizing: border-box;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    background: #333;
+    color: white;
+    font-size: 15px;
+    resize: vertical;
+}
+
+
+
+/* ===== PANTALLAS DE CELEBRACIÓN ===== */
+
+#pantallaFestejoColaboracion,
+#pantallaRatitasColaboracion {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 20px;
+    cursor: pointer;
+}
+
+#pantallaFestejoColaboracion {
+    background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.8), transparent 15%),
+        radial-gradient(circle at 80% 30%, rgba(255,255,255,.7), transparent 18%),
+        linear-gradient(135deg,#174ea6,#4285f4,#7b1fa2);
+}
+
+#pantallaRatitasColaboracion {
+    background: linear-gradient(135deg,#302b63,#24243e);
+}
+
+.festejoContenido,
+.ratitasContenido {
+    width: min(700px,90vw);
+    max-width: 700px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    text-align: center;
+    color: white;
+}
+
+.festejoContenido h1,
+.ratitasContenido h1 {
+    margin: 0;
+    padding: 0;
+    font-size: clamp(22px,5vw,70px);
+    line-height: 1.1;
+    text-align: center;
+}
+
+.festejoContenido p,
+.ratitasContenido p {
+    width: 100%;
+    margin: 5px 0;
+    font-size: clamp(18px,3vw,28px);
+    line-height: 1.5;
+    text-align: center;
+}
+
+.corazonesFestejo {
+    font-size: clamp(60px,12vw,110px);
+    animation: latidoCorazones 1s ease-in-out infinite alternate;
+}
+
+.ratitasAnimadas {
+    font-size: clamp(45px,9vw,80px);
+    letter-spacing: 10px;
+    animation: ratitasMovimiento 1s ease-in-out infinite alternate;
+}
+
+.cartelRatita {
+    font-size: clamp(22px,4vw,40px);
+    font-weight: bold;
+    padding: 12px 24px;
+    border-radius: 15px;
+    background: rgba(255,255,255,.2);
+    backdrop-filter: blur(6px);
+    text-align: center;
+}
+
+.tocarContinuar {
+    margin-top: 20px;
+    font-size: 15px;
+    opacity: .8;
+    text-align: center;
+}
+
+.lluviaPapelitos {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.lluviaPapelitos span {
+    position: absolute;
+    top: -60px;
+    font-size: 28px;
+    animation: caerPapelito linear infinite;
+}
+
+.lluviaPapelitos span:nth-child(1){left:3%;animation-duration:4s;animation-delay:0s;}
+.lluviaPapelitos span:nth-child(2){left:8%;animation-duration:5s;animation-delay:1s;}
+.lluviaPapelitos span:nth-child(3){left:14%;animation-duration:4.5s;animation-delay:2s;}
+.lluviaPapelitos span:nth-child(4){left:20%;animation-duration:6s;animation-delay:.5s;}
+.lluviaPapelitos span:nth-child(5){left:27%;animation-duration:4s;animation-delay:1.5s;}
+.lluviaPapelitos span:nth-child(6){left:34%;animation-duration:5.5s;animation-delay:2.5s;}
+.lluviaPapelitos span:nth-child(7){left:41%;animation-duration:4.5s;animation-delay:.8s;}
+.lluviaPapelitos span:nth-child(8){left:48%;animation-duration:6s;animation-delay:1.8s;}
+.lluviaPapelitos span:nth-child(9){left:55%;animation-duration:4s;animation-delay:2.2s;}
+.lluviaPapelitos span:nth-child(10){left:62%;animation-duration:5s;animation-delay:.3s;}
+.lluviaPapelitos span:nth-child(11){left:69%;animation-duration:4.5s;animation-delay:1.2s;}
+.lluviaPapelitos span:nth-child(12){left:76%;animation-duration:6s;animation-delay:2.8s;}
+.lluviaPapelitos span:nth-child(13){left:82%;animation-duration:4s;animation-delay:.7s;}
+.lluviaPapelitos span:nth-child(14){left:87%;animation-duration:5.5s;animation-delay:1.7s;}
+.lluviaPapelitos span:nth-child(15){left:92%;animation-duration:4.5s;animation-delay:2.5s;}
+.lluviaPapelitos span:nth-child(16){left:97%;animation-duration:6s;animation-delay:1s;}
+.lluviaPapelitos span:nth-child(17){left:11%;animation-duration:5s;animation-delay:3s;}
+.lluviaPapelitos span:nth-child(18){left:38%;animation-duration:4s;animation-delay:3.5s;}
+.lluviaPapelitos span:nth-child(19){left:67%;animation-duration:5.5s;animation-delay:3.2s;}
+.lluviaPapelitos span:nth-child(20){left:90%;animation-duration:4.5s;animation-delay:3.8s;}
+
+@keyframes latidoCorazones {
+    from { transform: scale(1); }
+    to { transform: scale(1.15); }
+}
+
+@keyframes ratitasMovimiento {
+    from { transform: translateX(-8px); }
+    to { transform: translateX(8px); }
+}
+
+@keyframes caerPapelito {
+    0% {
+        transform: translateY(-60px) rotate(0deg);
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: .8;
+    }
+}
+
+.perfil .dato-usuario {
+    position: relative;
+    padding-right: 160px;
+}
+
+
+
+/* ===== VENTANA PERFIL Y SERVICIO ===== */
+
+#ventanaPerfil {
+    display: none;
+}
+
+.perfil-ventana-cabecera {
+    display: flex;
+    justify-content: flex-end;
+}
+
+#perfilDatos {
+    display: flex;
+}
+
+/* ===== VENTANA PERFIL Y SERVICIO ===== */
+
+#ventanaPerfil {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(92%, 460px);
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 16px 20px;
+    background: color-mix(in srgb, var(--panel), white 18%);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    box-shadow: var(--sombra);
+    z-index: 1000;
+}
+
+.perfil-ventana-cabecera {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 8px;
+}
+
+#btnCerrarPerfil {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--texto);
+    font-size: 18px;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+#btnCerrarPerfil:hover {
+    background: var(--primario-claro);
+}
+
+#perfilDatos {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* ===== GESTIÓN DE DATOS ===== */
+
+.menu-gestion-datos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 700px;
+    margin: 20px auto;
+}
+
+.opcion-gestion {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    color: var(--texto);
+}
+
+.opcion-gestion span:first-child {
+    font-size: 23px;
+}
+
+.opcion-gestion p {
+    flex: 1;
+    margin: 0;
+}
+
+.opcion-gestion span:last-child {
+    font-size: 24px;
+    color: var(--texto);
+}
+
+
+
+</style>
+
+</head>
+<body>
+  <main class="contenedor">
+
+<header>
+
+    <!-- Fecha y hora arriba de todo -->
+    <div id="reloj">
+        <div id="fechaHora">📅 --</div>
+    </div>
+
+  <!-- Título y firma con logo -->
+<div>
+    <h1>Agenda Docente</h1>
+
+    <div class="firma-con-logo">
+        <img
+            src="https://raw.githubusercontent.com/pgaglian/Agendadocente-Datos/main/Logo/AD.png"
+            alt="Logo Agenda Docente"
+        >
+        <p>By Pablo Gagliano</p>
+    </div>
+</div>
+
+    <!-- Saludo personalizado -->
+    <h2 id="saludo">¡Hola!</h2>
+
+</header>
+
+<!-- PERFIL -->
+
+<section class="perfil" aria-label="Perfil y Servicio">
+
+    <div class="perfil-accesos">
+        <button id="btnPerfilServicio" type="button">
+            👤 Perfil y Servicio
+        </button>
+
+        
+    </div>
+<div id="ventanaPerfil" class="perfil-ventana">
+
+    <div class="perfil-ventana-cabecera">
+        <button id="btnCerrarPerfil" type="button" aria-label="Cerrar">✖</button>
+    </div>
+
+    <div class="datos" id="perfilDatos">
+
+<div class="dato dato-usuario">
+    <strong>📧 Usuario:</strong>
+    <span id="usuarioCliente"></span>
+   
+</div>
+
+        <div class="dato">
+            <strong>🛠️ Soporte:</strong>
+            <a id="btnSoporte" href="#">✉️ Enviar consulta</a>
+        </div>
+
+        <div class="dato">
+            <strong>🤝 Colaboración:</strong>
+            <a id="btnColaboracion" href="#">☕ Colaborar</a>
+        </div>
+
+        <div class="dato">
+            <strong>📱 Seguinos por:</strong>
+            <span class="perfil-redes">
+                <a id="btnInstagram" href="#" target="_blank" rel="noopener">📸 Instagram</a>
+                <a id="btnWhatsApp" href="#" target="_blank" rel="noopener">☎️ WhatsApp</a>
+            </span>
+        </div>
+
+        <div class="dato">
+            <strong>⭐ Calificanos!!</strong>
+            <button id="btnOpinion" type="button">
+                👍 Dejanos tu opinión
+            </button>
+        </div>
+
+        <div class="dato">
+            <strong>📅 Vencimiento:</strong>
+            <span id="txtVencimiento"></span>
+        </div>
+
+        <div class="dato">
+            <strong>🚦 Estado:</strong>
+            <span id="txtEstado"></span>
+        </div>
+
+        <div class="dato">
+            <strong>⏳ Restantes:</strong>
+            <span id="txtDias"></span>
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- ===== AVISO PREVENTIVO ===== -->
+
+<div id="avisoVencimientoPreventivo">
+
+    <button
+        type="button"
+        id="btnCerrarAvisoPreventivo"
+         onclick="document.getElementById('avisoVencimientoPreventivo').style.display='none';"
+        title="Cerrar"
+    >
+        ✖
+    </button>
+
+    <h2>⚠️ Tu acceso está próximo a vencer</h2>
+
+    <p>
+        Tu acceso a Agenda Docente continuará disponible hasta el
+        <span id="fechaVencimientoPreventivo"></span>.
+    </p>
+
+    <p>
+        🤝 Si querés continuar utilizando Agenda Docente,
+        podés colaborar con su renovación.
+    </p>
+
+    <p>
+        👉 Tocá 🤝 Colaborar.
+    </p>
+
+    <a class="boton" id="btnColaborarAvisoPreventivo" href="#">
+        🤝 Colaborar
+    </a>
+
+</div>
+
+<!-- ===== AVISO DE ACCESO VENCIDO ===== -->
+
+<div id="avisoVencimiento">
+
+    <h2>🔒 Período finalizado</h2>
+
+    <p>
+        Tu acceso a Agenda Docente ha llegado a su fin.
+    </p>
+
+    <p>
+        🤝 Si querés continuar utilizando Agenda Docente,
+        podés colaborar con su renovación.
+    </p>
+
+    <p>
+        👉 Tocá 🤝 Colaborar para continuar.
+    </p>
+
+    <a class="boton" id="btnColaborarVencimiento" href="#">
+        🤝 Colaborar
+    </a>
+
+</div>
+
+
+<!-- ===== FESTEJO COLABORACIÓN ===== -->
+
+<div id="pantallaFestejoColaboracion" style="display:none;">
+
+    <div class="lluviaPapelitos">
+        <span>🎉</span><span>📄</span><span>🎊</span><span>📜</span>
+        <span>🎉</span><span>📄</span><span>🎊</span><span>📜</span>
+        <span>🎉</span><span>📄</span><span>🎊</span><span>📜</span>
+        <span>🎉</span><span>📄</span><span>🎊</span><span>📜</span>
+        <span>🎉</span><span>📄</span><span>🎊</span><span>📜</span>
+    </div>
+
+    <div class="festejoContenido">
+
+        <div class="corazonesFestejo">❤️ 💕 ❤️</div>
+
+        <h1>🎉 ¡MUCHÍSIMAS GRACIAS! 🎉</h1>
+
+        <p>
+            Tu colaboración ayuda a mantener<br>
+            ✨ Agenda Docente
+        </p>
+
+        <p>❤️ ¡Tu aporte hace la diferencia! ❤️</p>
+
+        <span class="tocarContinuar">
+            Tocá en cualquier lugar para continuar
+        </span>
+
+    </div>
+
+</div>
+
+<!-- ===== RATITAS COLABORACIÓN ===== -->
+
+<div id="pantallaRatitasColaboracion" style="display:none;">
+
+    <div class="ratitasContenido">
+
+        <div class="ratitasAnimadas">🐭 🐭 🐭</div>
+
+        <div class="cartelRatita">🪧 ¡GRACIAS!</div>
+
+        <div class="ratitasAnimadas">🐭 🐭 🐭</div>
+
+        <p>
+            Cada colaboración ayuda a mantener<br>
+            ✨ Agenda Docente
+        </p>
+
+        <div class="cartelRatita">🪧 ¡Tu aporte suma!</div>
+
+        <span class="tocarContinuar">
+            Tocá en cualquier lugar para continuar
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- ===== VENTANA COLABORACIÓN ===== -->
+
+<div id="popupColaboracion" style="display:none;">
+
+    <div class="popupContenido">
+
+        <h2>
+            💙 Colaborá con<br>
+            Agenda Docente
+        </h2>
+
+        <p>
+            Si utilizás Agenda Docente y querés ayudar
+            a mantenerla activa, podés colaborar con su
+            renovación.
+        </p>
+
+        <p>
+            <strong>Hacé tu transferencia a: Mercado Pago</strong>
+        </p>
+
+        <!-- ALIAS -->
+
+        <p style="margin:4px 0;">
+            <strong>Alias:</strong>
+            <span id="aliasMercadoPago">paufer01</span>
+            <button type="button"
+                onclick="copiarDatoColaboracion('paufer01')"
+                title="Copiar alias"
+                style="display:inline-flex !important;width:auto !important;min-width:0 !important;border:none !important;background:none !important;padding:0 !important;margin:0 0 0 4px !important;font-size:15px !important;line-height:1 !important;cursor:pointer;"
+            >📋</button>
+        </p>
+
+        <!-- CVU -->
+
+        <p style="margin:4px 0;">
+            <strong>CVU:</strong>
+            <span id="cvuMercadoPago">0000003100044906201707</span>
+            <button type="button"
+                onclick="copiarDatoColaboracion('0000003100044906201707')"
+                title="Copiar CVU"
+                style="display:inline-flex !important;width:auto !important;min-width:0 !important;border:none !important;background:none !important;padding:0 !important;margin:0 0 0 4px !important;font-size:15px !important;line-height:1 !important;cursor:pointer;"
+            >📋</button>
+        </p>
+
+        <!-- TITULAR -->
+
+        <p style="margin:4px 0;">
+            <strong>A nombre de:</strong>
+            <span id="titularMercadoPago">Pablo Gagliano</span>
+        </p>
+
+        <p>
+            Después de transferir,
+            <strong>seleccioná el monto enviado</strong>
+            y presioná <strong>Continuar</strong>.
+        </p>
+
+        <p>
+            📧 Te llevaremos al correo para que nos envíes
+            los datos de la colaboración.
+        </p>
+
+        <p>
+            <strong>Seleccioná el monto transferido:</strong>
+        </p>
+
+        <button class="opcionColaboracion" data-monto="2000">
+            💙 $2.000
+        </button>
+
+        <button class="opcionColaboracion" data-monto="2500">
+            💙 $2.500
+        </button>
+
+        <button class="opcionColaboracion" data-monto="3000">
+            💙 $3.000
+        </button>
+
+        <button class="opcionColaboracion" data-monto="otro">
+            💙 Otro monto
+        </button>
+
+        <div id="contenedorOtroMonto"
+             style="display:none; margin-top:10px;">
+
+            <div style="position:relative;">
+
+                <input
+                    type="number"
+                    id="otroMontoColaboracion"
+                    placeholder="Ingresá el monto"
+                    min="1"
+                    style="width:100%;box-sizing:border-box;padding:12px 45px 12px 12px;border:none;border-radius:10px;background:#333;color:white;font-size:16px;text-align:center;"
+                >
+
+                <span
+                    id="confirmacionOtroMonto"
+                    style="display:none;position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:22px;"
+                >✅</span>
+
+            </div>
+
+        </div>
+
+        <button id="btnContinuarColaboracion">
+            📧 Continuar
+        </button>
+
+        <button id="btnCancelarColaboracion">
+            ❌ Cancelar
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ===== VENTANA DE SELECCIÓN DE CORREO ===== -->
+
+<div id="popupSoporte" style="display:none;">
+
+    <div class="popupContenido">
+
+        <h2>✉️ Enviar consulta</h2>
+
+        <p id="textoCorreo">¿Cómo desea enviar la consulta?</p>
+
+        <button type="button" id="btnGmail">📧 Gmail</button>
+
+        <button type="button" id="btnOutlook">📨 Outlook</button>
+
+        <button type="button" id="btnMailto">💻 Programa de correo</button>
+
+        <button type="button" id="btnCerrarSoporte">❌ Cerrar</button>
+
+    </div>
+
+</div>
+
+<!-- ===== VENTANA DE OPINIÓN ===== -->
+
+<div id="popupOpinion" style="display:none;">
+
+    <div class="popupContenido">
+
+        <h2>⭐ ¡Tu opinión nos ayuda!</h2>
+
+        <p>😊 Nos gustaría saber qué te pareció.</p>
+
+        <p>Elegí la opción que mejor representa tu experiencia:</p>
+
+        <button type="button" class="opcionOpinion" data-valor="Excelente">
+            😍 ¡Excelente!
+        </button>
+
+        <button type="button" class="opcionOpinion" data-valor="Muy buena">
+            😊 ¡Muy buena!
+        </button>
+
+        <button type="button" class="opcionOpinion" data-valor="Buena">
+            🙂 Buena
+        </button>
+
+        <button type="button" class="opcionOpinion" data-valor="Puede mejorar">
+            💡 Puede mejorar
+        </button>
+
+        <p style="margin-top:20px;">💬 ¿Querés contarnos algo más?</p>
+
+        <textarea
+            id="comentarioOpinion"
+            placeholder="Tu comentario es opcional..."
+        ></textarea>
+
+        <button type="button" id="btnEnviarOpinion">
+            📤 Enviar opinión
+        </button>
+
+        <button type="button" id="btnCancelarOpinion">
+            ❌ Cancelar
+        </button>
+
+    </div>
+
+</div>
+   
+<section id="pantallaPrincipal" class="secciones" aria-label="Secciones principales">
+
+  <article class="seccion">
+    <h2>📘 Agenda Docente</h2>
+    <p>Herramientas de organización y seguimiento docente.</p>
+    <button type="button" onclick="mostrarMenuAgenda()">
+      Ingresar
+    </button>
+  </article>
+
+  <article class="seccion">
+    <h2>🌐 Sitios Docentes</h2>
+    <p>Acá vamos a reunir los sitios y recursos útiles para la tarea docente.</p>
+    <button type="button" disabled>Próximamente</button>
+  </article>
+
+</section>
+
+<section id="menuAgenda" class="agenda-contenedor" style="display:none;">
+
+   
+<div class="cabecera-agenda">
+
+    <button class="btn-volver-agenda" type="button"
+        onclick="volverPantallaPrincipal()">
+        ⬅️ Volver
+    </button>
+
+    <h2>📘 Agenda Docente</h2>
+
+    <button class="btn-configuracion-agenda" type="button"
+        onclick="abrirConfiguracionAgenda('')"
+        style="display:none;">
+        ⚙️ Configuración
+    </button>
+
+</div>
+
+
+<div class="agenda-modulos">
+
+  <article class="agenda-tarjeta" onclick="abrirConfiguracionAgenda('asistencia')">
+    <div class="agenda-tarjeta-icono">🗓️</div>
+    <h3>Planilla de asistencia</h3>
+    <p>Registro y seguimiento de asistencia por curso y materia.</p>
+  </article>
+
+  <article class="agenda-tarjeta" onclick="abrirConfiguracionAgenda('actividades')">
+    <div class="agenda-tarjeta-icono">📚</div>
+    <h3>Planilla de actividades</h3>
+    <p>Registro de actividades, temas, notas y valoraciones.</p>
+  </article>
+</div>
+
+
+<!-- LISTA DE CURSOS CREADOS -->
+<div id="listaMisCursos" style="display:none;">
+    <div id="cursosRegistrados">
+        <!-- Los cursos creados aparecerán aquí -->
+    </div>
+
+    <!-- PLANILLA DE ASISTENCIA -->
+   <div id="planillaAsistencia" style="display:none;">
+
+    <!-- TÍTULO DEL CUATRIMESTRE -->
+    <h3 id="tituloCuatrimestreAsistencia">
+        1° CUATRIMESTRE
+    </h3>
+
+    <!-- TABLA DE ASISTENCIA -->
+    <div class="tabla-asistencia-contenedor">
+
+        <table id="tablaAsistencia">
+
+            <thead id="encabezadoTablaAsistencia"></thead>
+
+            <tbody id="cuerpoTablaAsistencia"></tbody>
+
+        </table>
+
+    </div>
+
+</div>  
+    
+
+</div>
+
+
+<!-- CONFIGURACIÓN COMPARTIDA DE AGENDA -->
+
+<section id="configuracionAgenda" style="display:none;">
+
+    <div id="menuOpcionesConfiguracion">
+
+    <h2>⚙️ Configuración</h2>
+
+<button type="button" onclick="mostrarAnioEscolar()">
+    📅 Año escolar
+</button>
+
+<button type="button" onclick="mostrarCuatrimestre()">
+    📆 Cuatrimestres por año
+</button>
+
+
+<button type="button" onclick="mostrarCursoMateria()">
+    🎓 Curso y materia
+</button>
+
+
+<button type="button" onclick="mostrarDiasHorarios()">
+    ⏰ Días y horarios de cursada
+</button>
+
+<button type="button" onclick="mostrarCondiciones()">
+    🏷️ Condición
+</button>
+
+<button type="button" onclick="mostrarAlumnosCurso()">
+    👥 Alumnos
+</button>
+
+<button type="button" onclick="mostrarDiasEspeciales()">
+    📌 Días especiales
+</button>
+
+<div style="text-align: center; margin: 20px 0;">
+    <button type="button" id="btnDarAltaCurso" onclick="validarAltaCurso()">
+        💾 Dar de alta curso
+    </button>
+    
+</div>
+
+</div>
+
+<div id="formularioAnioEscolar" style="display:none;">
+
+    <h2>📅 Año escolar</h2>
+
+    <label for="nuevoAnioEscolar">Año escolar</label>
+    <input type="number" id="nuevoAnioEscolar" placeholder="Ejemplo: 2027">
+
+    <button type="button" onclick="agregarAnioEscolar()">
+        ➕ Agregar año
+    </button>
+
+    <div id="listaAniosEscolares"></div>
+
+</div>
+
+<!-- FORMULARIO CUATRIMESTRE -->
+<div id="formularioCuatrimestre" style="display:none;">
+
+    <h2>📆 Cuatrimestres del año escolar</h2>
+
+    <label for="anioCuatrimestre">Año escolar</label>
+    <select id="anioCuatrimestre">
+        <option value="">Seleccionar año</option>
+    </select>
+
+    <label for="cuatrimestre">Cuatrimestre</label>
+    <select id="cuatrimestre">
+        <option value="">Seleccionar</option>
+        <option value="1">Primer cuatrimestre</option>
+        <option value="2">Segundo cuatrimestre</option>
+    </select>
+
+    <label for="fechaInicioCuatrimestre">Fecha de inicio</label>
+    <input type="date" id="fechaInicioCuatrimestre">
+
+    <label for="fechaFinalizacionCuatrimestre">Fecha de finalización</label>
+    <input type="date" id="fechaFinalizacionCuatrimestre">
+
+    <button type="button" onclick="agregarCuatrimestre()">
+        ➕ Agregar cuatrimestre
+    </button>
+
+    <div id="listaCuatrimestres"></div>
+
+</div>
+
+<!-- FORMULARIO CURSO Y MATERIA -->
+<div id="formularioCursoMateria" style="display:none;">
+
+    <h2>🎓 Curso y materia</h2>
+
+    <label for="anioEscolar">Año escolar</label>
+    <select id="anioEscolar">
+        <option value="">Seleccionar año</option>
+    </select>
+
+    <label for="cuatrimestreCurso">Cuatrimestre</label>
+    <select id="cuatrimestreCurso">
+        <option value="">Primero seleccioná un año</option>
+    </select>
+
+    <label for="curso">Curso</label>
+    <input type="text" id="curso" placeholder="Ejemplo: 3° A">
+
+    <label for="materia">Materia</label>
+    <input type="text" id="materia" placeholder="Ejemplo: Matemática">
+
+    <button type="button" onclick="agregarCursoMateria()">
+        ➕ Agregar
+    </button>
+
+    <div id="listaCursosMaterias"></div>
+
+</div>
+
+<!-- FORMULARIO DÍAS Y HORARIOS -->
+<div id="formularioDiasHorarios" style="display:none;">
+
+    <h2>⏰ Días y horarios de cursada</h2>
+
+    <label for="diaCursada">Día de cursada</label>
+    <select id="diaCursada">
+        <option value="">Seleccionar día</option>
+        <option value="Lunes">Lunes</option>
+        <option value="Martes">Martes</option>
+        <option value="Miércoles">Miércoles</option>
+        <option value="Jueves">Jueves</option>
+        <option value="Viernes">Viernes</option>
+        <option value="Sábado">Sábado</option>
+        <option value="Domingo">Domingo</option>
+    </select>
+
+    <label for="horaInicioCursada">Hora de inicio</label>
+    <input type="time" id="horaInicioCursada">
+
+  <label for="horaFinCursada">Hora de finalización</label>
+<input type="time" id="horaFinCursada">
+
+<button type="button" onclick="agregarHorarioFormulario()">
+    ➕ Agregar horario
+</button>
+
+<button type="button" id="btnCancelarEdicionHorario"
+    onclick="cancelarEdicionHorarioFormulario()"
+    style="display:none;">
+    ❌ Cancelar edición
+</button>
+
+
+<div id="listaHorariosCursada"></div>
+
+<!-- VENTANA DE EDICIÓN DE HORARIOS -->
+<div id="ventanaEditarHorario" style="display:none;">
+
+    <h3>✏️ Editar horario</h3>
+
+    <label for="editarDiaHorario">Día de cursada</label>
+    <select id="editarDiaHorario">
+        <option value="">Seleccionar día</option>
+        <option value="lunes">Lunes</option>
+        <option value="martes">Martes</option>
+        <option value="miercoles">Miércoles</option>
+        <option value="jueves">Jueves</option>
+        <option value="viernes">Viernes</option>
+        <option value="sabado">Sábado</option>
+        <option value="domingo">Domingo</option>
+    </select>
+
+    <label for="editarHoraInicioHorario">Hora de inicio</label>
+    <input type="time" id="editarHoraInicioHorario">
+
+    <label for="editarHoraFinHorario">Hora de finalización</label>
+    <input type="time" id="editarHoraFinHorario">
+
+    <button type="button" onclick="guardarEdicionHorario()">
+        Guardar cambios
+    </button>
+
+    <button type="button" onclick="cerrarEdicionHorario()">
+        Cancelar
+    </button>
+
+</div>
+
+</div>
+
+<!-- FORMULARIO ALUMNOS -->
+<div id="formularioAlumnosCurso" style="display:none;">
+
+    <h2>👥 Alumnos</h2>
+
+    <p>Administrá los alumnos que pertenecen a este curso.</p>
+
+    <div id="contenedorAlumnos">
+
+        <label for="apellidoAlumno">Apellido</label>
+        <input type="text" id="apellidoAlumno">
+
+        <label for="nombreAlumno">Nombre</label>
+        <input type="text" id="nombreAlumno">
+
+        <label for="condicionAlumno">Condición</label>
+
+        <div class="selector-condiciones">
+
+            <select id="condicionAlumno">
+                <option value="">Seleccionar</option>
+                <option value="C">C</option>
+                <option value="I">I</option>
+                <option value="R">R</option>
+            </select>
+
+        </div>
+
+        
+        <button type="button" onclick="agregarAlumno()">
+            ➕ Agregar alumno
+        </button>
+
+        <div id="listaAlumnos"></div>
+
+    </div>
+
+</div>
+
+<!-- FORMULARIO DE CONDICIONES -->
+ 
+<div id="formularioCondiciones" style="display:none;">
+
+    <h2>🏷️ Condición</h2>
+
+    <table>
+
+<thead>
+    <tr>
+        <th>Inicial</th>
+        <th>Significado</th>
+        <th>Acciones</th>
+    </tr>
+</thead>
+        <tbody id="tablaCondiciones">
+        </tbody>
+    </table>
+
+    <button type="button" onclick="agregarCondicion()">
+        ➕ Agregar
+    </button>
+
+</div>
+
+<!-- VENTANA DE EDICIÓN DE ALUMNOS -->
+<div id="ventanaEditarAlumno" style="display:none;">
+
+    <h3>✏️ Editar alumno</h3>
+
+    <label for="editarNombreAlumno">Nombre</label>
+    <input type="text" id="editarNombreAlumno">
+
+    <label for="editarApellidoAlumno">Apellido</label>
+    <input type="text" id="editarApellidoAlumno">
+
+    <label for="editarCondicionAlumno">Condición</label>
+
+    <select id="editarCondicionAlumno">
+        <option value="">Seleccionar condición</option>
+        <option value="C">C</option>
+        <option value="I">I</option>
+        <option value="R">R</option>
+    </select>
+
+    <button type="button" onclick="guardarEdicionAlumno()">
+        Guardar cambios
+    </button>
+
+    <button type="button" onclick="cerrarEdicionAlumno()">
+        Cancelar
+    </button>
+
+</div>
+
+<!-- VENTANA DE EDICIÓN DE AÑO ESCOLAR -->
+<div id="ventanaEditarAnioEscolar" style="display:none;">
+
+    <h3>✏️ Editar año escolar</h3>
+
+    <label for="editarAnioEscolar">Año escolar</label>
+    <input type="number" id="editarAnioEscolar">
+
+    <button type="button" onclick="guardarEdicionAnioEscolar()">
+        Guardar cambios
+    </button>
+
+    <button type="button" onclick="cancelarEdicionAnioEscolar()">
+        Cancelar
+    </button>
+
+</div>
+
+<!-- VENTANA DE EDICIÓN DE CUATRIMESTRE -->
+<div id="ventanaEditarCuatrimestre" style="display:none;">
+
+    <h3>✏️ Editar cuatrimestre</h3>
+
+    <label for="editarAnioCuatrimestre">Año escolar</label>
+    <select id="editarAnioCuatrimestre"></select>
+
+    <label for="editarCuatrimestre">Cuatrimestre</label>
+    <select id="editarCuatrimestre">
+        <option value="1">Primer cuatrimestre</option>
+        <option value="2">Segundo cuatrimestre</option>
+    </select>
+
+    <label for="editarFechaInicioCuatrimestre">Fecha de inicio</label>
+    <input type="date" id="editarFechaInicioCuatrimestre">
+
+    <label for="editarFechaFinalizacionCuatrimestre">Fecha de finalización</label>
+    <input type="date" id="editarFechaFinalizacionCuatrimestre">
+
+    <button type="button" onclick="guardarEdicionCuatrimestre()">
+        Guardar cambios
+    </button>
+
+    <button type="button" onclick="cancelarEdicionCuatrimestre()">
+        Cancelar
+    </button>
+
+</div>
+
+<!-- VENTANA DE EDICIÓN DE CURSO Y MATERIA -->
+<div id="ventanaEditarCursoMateria" style="display:none;">
+
+    <h3>✏️ Editar curso y materia</h3>
+
+    <label for="editarCurso">Curso</label>
+    <input type="text" id="editarCurso">
+
+    <label for="editarMateria">Materia</label>
+    <input type="text" id="editarMateria">
+
+    <button type="button" onclick="guardarEdicionCursoMateria()">
+        Guardar cambios
+    </button>
+
+    <button type="button" onclick="cancelarEdicionCursoMateria()">
+        Cancelar
+    </button>
+
+</div>
+
+<!-- VENTANA DE EDICIÓN DE CONDICIONES -->
+<div id="ventanaEditarCondicion" style="display:none;">
+
+    <h3 id="tituloVentanaCondicion">🏷️ Condición</h3>
+
+    <label for="inicialCondicion">Inicial</label>
+    <input type="text" id="inicialCondicion" maxlength="3">
+
+    <label for="significadoCondicion">Significado</label>
+    <input type="text" id="significadoCondicion">
+
+    <button type="button" onclick="guardarCondicion()">
+        Guardar cambios
+    </button>
+
+    <button type="button" onclick="cerrarVentanaCondicion()">
+        Cancelar
+    </button>
+
+</div>
+
+<!-- FORMULARIO DÍAS ESPECIALES -->
+<div id="formularioDiasEspeciales" style="display:none;">
+
+    <h2>📌 Días especiales</h2>
+
+    <p>Registrá feriados, jornadas institucionales y otros días sin actividad habitual.</p>
+
+    <label for="fechaDiaEspecial">Fecha</label>
+    <input type="date" id="fechaDiaEspecial">
+
+    <label for="descripcionDiaEspecial">Descripción</label>
+    <input type="text" id="descripcionDiaEspecial"
+           placeholder="Ejemplo: Feriado, jornada institucional">
+
+    <button type="button" onclick="agregarDiaEspecial()">
+        ➕ Agregar día especial
+    </button>
+
+    <div id="listaDiasEspeciales"></div>
+
+</div>
+
+
+</section>
+
+
+</section>
+
+
+    <!-- NOVEDADES reemplaza el antiguo bloque de patrocinadores.
+         Su contenido común se conectará más adelante a una fuente de datos compartida. -->
+    <section class="novedades" aria-labelledby="tituloNovedades">
+      <h2 id="tituloNovedades">📢 Novedades</h2>
+      <p class="aviso" id="listaNovedades">Todavía no hay novedades publicadas.</p>
+
+
+    </section>
+
+  </main>
+
+  <!-- VENTANA DE CONFIRMACIÓN -->
+
+<div id="ventanaConfirmacion" style="display:none;">
+
+    <div class="contenido-confirmacion">
+
+        <h3 id="tituloConfirmacion">Confirmar acción</h3>
+
+        <p id="mensajeConfirmacion">¿Querés continuar?</p>
+<button type="button" id="btnConfirmarAccion">
+    Confirmar
+</button>
+
+<button type="button" id="btnModificarCurso" style="display:none;">
+    ✏️ Modificar
+</button>
+
+<button type="button" id="btnCancelarConfirmacion" onclick="cerrarConfirmacion()">
+    Cancelar
+</button>        
+
+    </div>
+
+</div>
+
+  <script>
+
+// LIMPIEZA ÚNICA PARA ESTA VERSIÓN DE PRUEBA
+// Borra datos de prueba anteriores de Agenda Docente una sola vez.
+const CLAVE_LIMPIEZA_PRUEBA_V3 = "agendaDocente_limpieza_prueba_v3";
+if (!localStorage.getItem(CLAVE_LIMPIEZA_PRUEBA_V3)) {
+    Object.keys(localStorage).forEach(clave => {
+        if (clave.startsWith("agendaDocente_")) {
+            localStorage.removeItem(clave);
+        }
+    });
+    localStorage.setItem(CLAVE_LIMPIEZA_PRUEBA_V3, "realizada");
+}
+
+
+    // ==================================================
+    // CONFIGURACIÓN DEL PERFIL
+    // Estos datos se personalizan en la copia HTML de cada docente.
+    // ==================================================
+    const nombre = "Pablito";
+    const usuario = "AD01";
+    const correoSoporte = "ppffgaglian@gmail.com";
+    const asuntoSoporte = "Consulta - Agenda Docente";
+    let tipoEnvioCorreo = "soporte";
+    let valoracionOpinion = "";
+    const vencimiento = "2027-12-15"; // Formato: AAAA-MM-DD
+
+    // Completar con los enlaces oficiales cuando estén definidos.
+    const urlColaboracion = "#";
+    const urlInstagram = "https://www.instagram.com/gagliapa/";
+    const urlWhatsApp = "https://wa.me/5491125851870";
+
+// =================================
+// FECHA Y HORA
+// =================================
+function actualizarFechaHora() {
+    const ahora = new Date();
+
+    const opciones = {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    };
+
+    let fecha = ahora.toLocaleDateString("es-AR", opciones);
+    fecha = fecha.charAt(0).toUpperCase() + fecha.slice(1);
+
+    const hora = ahora.toLocaleTimeString("es-AR", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+    });
+
+    document.getElementById("fechaHora").textContent =
+        `📅 ${fecha} • 🕒 ${hora}`;
+}
+
+
+actualizarFechaHora();
+setInterval(actualizarFechaHora, 1000);
+
+
+    function actualizarSaludo() {
+      const hora = new Date().getHours();
+      let saludo = "¡Buenas noches";
+      if (hora >= 6 && hora < 12) saludo = "¡Buenos días";
+      else if (hora >= 12 && hora < 20) saludo = "¡Buenas tardes";
+      document.getElementById("saludo").textContent = `${saludo}, ${nombre}!`;
+    }
+
+function actualizarDatosPerfil() {
+
+    document.getElementById("usuarioCliente").textContent = usuario;
+
+    const partes = vencimiento.split("-").map(Number);
+
+    const fechaVencimiento = new Date(
+        partes[0],
+        partes[1] - 1,
+        partes[2]
+    );
+
+    const hoy = new Date();
+
+    hoy.setHours(0, 0, 0, 0);
+    fechaVencimiento.setHours(0, 0, 0, 0);
+
+    document.getElementById("txtVencimiento").textContent =
+        `${String(partes[2]).padStart(2, "0")}/${String(partes[1]).padStart(2, "0")}/${partes[0]}`;
+
+    const diasRestantes = Math.round(
+        (fechaVencimiento - hoy) / 86400000
+    );
+
+    let estado = "🟢 Vigente";
+        let restantes = `${diasRestantes} días`;
+
+    if (diasRestantes < 0) {
+
+        estado = "🔴 Vencido";
+
+        const diasVencido = Math.abs(diasRestantes);
+
+        restantes = `Vencido hace ${diasVencido} ${
+            diasVencido === 1 ? "día" : "días"
+        }`;
+
+    } else if (diasRestantes === 0) {
+
+        estado = "🟠 Vence hoy";
+        restantes = "Vence hoy";
+
+    } else if (diasRestantes <= 10) {
+
+        estado = "🟡 Próximo a vencer";
+
+        restantes = `${diasRestantes} ${
+            diasRestantes === 1 ? "día" : "días"
+        }`;
+
+    } else {
+
+        restantes = `${diasRestantes} días`;
+
+    }
+
+    document.getElementById("txtEstado").textContent = estado;
+    document.getElementById("txtDias").textContent = restantes;
+
+    // CONTROL DE ACCESO VENCIDO
+
+   const filasAcciones = document.querySelectorAll(
+    ".perfil .dato:nth-child(2), " +
+    ".perfil .dato:nth-child(3), " +
+    ".perfil .dato:nth-child(4), " +
+    ".perfil .dato:nth-child(5)"
+);
+
+const secciones = document.querySelector(".secciones");
+
+if (diasRestantes < 0) {
+
+    filasAcciones.forEach(fila => {
+        fila.style.display = "none";
+    });
+
+    secciones.style.display = "none";
+
+    document.getElementById("avisoVencimiento").style.display = "block";
+
+} else {
+
+    filasAcciones.forEach(fila => {
+        fila.style.display = "flex";
+    });
+
+    secciones.style.display = "grid";
+
+    document.getElementById("avisoVencimiento").style.display = "none";
+
+}
+
+    // AVISO PREVENTIVO: EXACTAMENTE 5 DÍAS ANTES
+
+    if (diasRestantes === 5) {
+
+        document.getElementById("fechaVencimientoPreventivo").textContent =
+            `${String(partes[2]).padStart(2, "0")}/${String(partes[1]).padStart(2, "0")}/${partes[0]}`;
+
+        document.getElementById("avisoVencimientoPreventivo").style.display = "block";
+
+    } else {
+
+        document.getElementById("avisoVencimientoPreventivo").style.display = "none";
+
+    }
+
+}
+
+
+    document.getElementById("btnColaboracion").href = urlColaboracion;
+    document.getElementById("btnColaborarVencimiento").href = urlColaboracion;
+    document.getElementById("btnColaborarAvisoPreventivo").href = urlColaboracion;
+    document.getElementById("btnInstagram").href = urlInstagram;
+    document.getElementById("btnWhatsApp").href = urlWhatsApp;
+
+    // ==================================================
+    // SOPORTE, COLABORACIÓN, REDES Y OPINIÓN
+    // ==================================================
+
+    // OPINIÓN
+    document.getElementById("btnOpinion").onclick = function() {
+        document.getElementById("popupOpinion").style.display = "block";
+    };
+
+    document.querySelectorAll(".opcionOpinion").forEach(function(boton) {
+        boton.onclick = function() {
+            document.querySelectorAll(".opcionOpinion").forEach(function(item) {
+                item.classList.remove("seleccionada");
+            });
+
+            boton.classList.add("seleccionada");
+            valoracionOpinion = boton.dataset.valor;
+        };
+    });
+
+    document.getElementById("btnEnviarOpinion").onclick = function() {
+        tipoEnvioCorreo = "opinion";
+
+        if (valoracionOpinion === "") {
+            alert("😊 Elegí una opción para contarnos cómo fue tu experiencia.");
+            return;
+        }
+
+        document.querySelector("#popupSoporte h2").innerText = "⭐ Enviar opinión";
+        document.getElementById("textoCorreo").innerText =
+            "¿Cómo desea enviar la opinión?";
+
+        document.getElementById("popupOpinion").style.display = "none";
+        document.getElementById("popupSoporte").style.display = "block";
+    };
+
+    document.getElementById("btnCancelarOpinion").onclick = function() {
+        document.getElementById("popupOpinion").style.display = "none";
+        valoracionOpinion = "";
+
+        document.querySelectorAll(".opcionOpinion").forEach(function(item) {
+            item.classList.remove("seleccionada");
+        });
+
+        document.getElementById("comentarioOpinion").value = "";
+    };
+
+    // SOPORTE
+    document.getElementById("btnSoporte").onclick = function(event) {
+        event.preventDefault();
+        tipoEnvioCorreo = "soporte";
+
+        document.querySelector("#popupSoporte h2").innerText =
+            "✉️ Enviar consulta";
+        document.getElementById("textoCorreo").innerText =
+            "¿Cómo desea enviar la consulta?";
+        document.getElementById("popupSoporte").style.display = "block";
+    };
+
+    document.getElementById("btnCerrarSoporte").onclick = function() {
+        document.getElementById("popupSoporte").style.display = "none";
+    };
+
+    // COLABORACIÓN
+    function abrirPopupColaboracion() {
+        document.getElementById("popupColaboracion").style.display = "block";
+    }
+
+    [
+        "btnColaboracion",
+        "btnColaborarAvisoPreventivo",
+        "btnColaborarVencimiento"
+    ].forEach(function(id) {
+        const boton = document.getElementById(id);
+
+        if (boton) {
+            boton.onclick = function(event) {
+                event.preventDefault();
+                abrirPopupColaboracion();
+            };
+        }
+    });
+
+    document.getElementById("btnCancelarColaboracion").onclick = function() {
+        document.getElementById("popupColaboracion").style.display = "none";
+    };
+
+    let montoColaboracion = "";
+    let otroMontoValidado = false;
+
+    const confirmacionOtroMonto =
+        document.getElementById("confirmacionOtroMonto");
+    const inputOtroMonto =
+        document.getElementById("otroMontoColaboracion");
+
+    document.querySelectorAll(".opcionColaboracion").forEach(function(boton) {
+        boton.onclick = function() {
+            document.querySelectorAll(".opcionColaboracion").forEach(function(item) {
+                item.classList.remove("seleccionada");
+            });
+
+            boton.classList.add("seleccionada");
+
+            if (boton.dataset.monto === "otro") {
+                document.getElementById("contenedorOtroMonto").style.display = "block";
+                inputOtroMonto.focus();
+                montoColaboracion = "";
+                otroMontoValidado = false;
+                confirmacionOtroMonto.style.display = "none";
+            } else {
+                document.getElementById("contenedorOtroMonto").style.display = "none";
+                inputOtroMonto.value = "";
+                montoColaboracion = boton.dataset.monto;
+                otroMontoValidado = true;
+                confirmacionOtroMonto.style.display = "none";
+            }
+        };
+    });
+
+    inputOtroMonto.addEventListener("input", function() {
+        otroMontoValidado = false;
+        montoColaboracion = "";
+
+        const valor = this.value.trim();
+
+        if (valor !== "" && Number(valor) > 0) {
+            confirmacionOtroMonto.innerText = "☑️";
+            confirmacionOtroMonto.style.display = "inline";
+        } else {
+            confirmacionOtroMonto.style.display = "none";
+        }
+    });
+
+    confirmacionOtroMonto.onclick = function() {
+        const valor = inputOtroMonto.value.trim();
+
+        if (valor === "" || Number(valor) <= 0) {
+            alert("💙 Ingresá un monto válido.");
+            otroMontoValidado = false;
+            montoColaboracion = "";
+            confirmacionOtroMonto.style.display = "none";
+            return;
+        }
+
+        montoColaboracion = valor;
+        otroMontoValidado = true;
+        confirmacionOtroMonto.innerText = "✅";
+    };
+
+    
+document.getElementById("btnContinuarColaboracion").onclick = function() {
+    const opcionOtro =
+        document.querySelector('.opcionColaboracion[data-monto="otro"]');
+
+    if (opcionOtro.classList.contains("seleccionada") && !otroMontoValidado) {
+        alert("☝️ Primero confirmá el monto con el ✅.");
+        return;
+    }
+
+    if (montoColaboracion === "") {
+        const otroMonto = inputOtroMonto.value.trim();
+
+        if (otroMonto === "" || Number(otroMonto) <= 0) {
+            alert("💙 Ingresá un monto válido para continuar.");
+            return;
+        }
+
+        montoColaboracion = otroMonto;
+    }
+
+    tipoEnvioCorreo = "colaboracion";
+
+    document.getElementById("popupColaboracion").style.display = "none";
+
+    if (Number(montoColaboracion) >= 1000) {
+        document.getElementById("pantallaFestejoColaboracion").style.display = "flex";
+    } else {
+        document.getElementById("pantallaRatitasColaboracion").style.display = "flex";
+    }
+};
+
+// Al tocar cualquiera de las celebraciones, continuar al envío.
+
+[
+    "pantallaFestejoColaboracion",
+    "pantallaRatitasColaboracion"
+].forEach(function(id) {
+    document.getElementById(id).onclick = function() {
+        this.style.display = "none";
+
+        document.querySelector("#popupSoporte h2").innerText =
+            "☕ Enviar colaboración";
+
+        document.getElementById("textoCorreo").innerText =
+            "¿Cómo desea enviar la información de la colaboración?";
+
+        document.getElementById("popupSoporte").style.display = "block";
+    };
+});
+
+    // PREPARACIÓN DEL CORREO: se mantienen los tres métodos originales.
+    function obtenerAsuntoYCuerpoCorreo() {
+        let asunto = "";
+        let cuerpo = "";
+
+        if (tipoEnvioCorreo === "opinion") {
+            const comentario =
+                document.getElementById("comentarioOpinion").value.trim();
+
+            asunto = "⭐ Opinión de usuario";
+            cuerpo =
+`Usuario: ${usuario}
+
+Fecha: ${new Date().toLocaleDateString()}
+
+Valoración: ${valoracionOpinion}
+
+Comentario:
+${comentario || "Sin comentario"}
+
+----------------------------------------`;
+
+        } else if (tipoEnvioCorreo === "colaboracion") {
+            asunto = "☕ Colaboración para renovación - Agenda Docente";
+            cuerpo =
+`Usuario: ${usuario}
+
+Fecha: ${new Date().toLocaleDateString()}
+
+Realicé una colaboración para contribuir con la continuidad de la Agenda Docente.
+
+Colaboración: $${montoColaboracion}
+
+----------------------------------------
+
+Una vez realizada la transferencia, envío esta información para que puedan identificarla y verificarla.
+`;
+
+        } else {
+            asunto = asuntoSoporte;
+            cuerpo =
+`Usuario: ${usuario}
+
+Fecha: ${new Date().toLocaleDateString()}
+
+----------------------------------------
+
+Escriba aquí su consulta.
+`;
+        }
+
+        return { asunto: asunto, cuerpo: cuerpo };
+    }
+
+    document.getElementById("btnGmail").onclick = function() {
+        const correo = obtenerAsuntoYCuerpoCorreo();
+
+        window.open(
+            "https://mail.google.com/mail/?view=cm&fs=1" +
+            "&to=" + encodeURIComponent(correoSoporte) +
+            "&su=" + encodeURIComponent(correo.asunto) +
+            "&body=" + encodeURIComponent(correo.cuerpo),
+            "_blank"
+        );
+    };
+
+    document.getElementById("btnOutlook").onclick = function() {
+        const correo = obtenerAsuntoYCuerpoCorreo();
+
+        window.open(
+            "https://outlook.live.com/mail/0/deeplink/compose" +
+            "?to=" + encodeURIComponent(correoSoporte) +
+            "&subject=" + encodeURIComponent(correo.asunto) +
+            "&body=" + encodeURIComponent(correo.cuerpo),
+            "_blank"
+        );
+    };
+
+    document.getElementById("btnMailto").onclick = function() {
+        const correo = obtenerAsuntoYCuerpoCorreo();
+
+        window.location.href =
+            "mailto:" + encodeURIComponent(correoSoporte) +
+            "?subject=" + encodeURIComponent(correo.asunto) +
+            "&body=" + encodeURIComponent(correo.cuerpo);
+    };
+
+    // COPIAR DATOS DE LA COLABORACIÓN
+
+    function copiarDatoColaboracion(dato) {
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(dato).then(function() {
+                alert("✅ Dato copiado.");
+            }).catch(function() {
+                copiarDatoAlternativo(dato);
+            });
+        } else {
+            copiarDatoAlternativo(dato);
+        }
+    }
+
+    function copiarDatoAlternativo(dato) {
+        const auxiliar = document.createElement("textarea");
+        auxiliar.value = dato;
+        auxiliar.style.position = "fixed";
+        auxiliar.style.opacity = "0";
+        document.body.appendChild(auxiliar);
+        auxiliar.select();
+
+        try {
+            document.execCommand("copy");
+            alert("✅ Dato copiado.");
+        } catch (error) {
+            alert("No se pudo copiar automáticamente. Seleccioná el dato y copialo.");
+        }
+
+        auxiliar.remove();
+    }
+
+    actualizarSaludo();
+   actualizarDatosPerfil();
+
+function mostrarMenuAgenda() {
+
+    document.querySelector("header").style.display = "none";
+    document.querySelector(".perfil").style.display = "none";
+    document.querySelector(".novedades").style.display = "none";
+
+    document.getElementById("pantallaPrincipal").style.display = "none";
+    document.getElementById("menuAgenda").style.display = "block";
+
+}
+
+function volverPantallaPrincipal() {
+
+    const tarjetas = document.querySelector(".agenda-modulos");
+    const configuracion = document.getElementById("configuracionAgenda");
+    const titulo = document.querySelector(".cabecera-agenda h2");
+    const botonConfig = document.querySelector(".btn-configuracion-agenda");
+    
+
+
+    // SI ESTAMOS DENTRO DE UN FORMULARIO
+
+const formularioAnio = document.getElementById("formularioAnioEscolar");
+const formularioCuatrimestre = document.getElementById("formularioCuatrimestre");
+const formularioCursoMateria = document.getElementById("formularioCursoMateria");
+const formularioDiasHorarios = document.getElementById("formularioDiasHorarios");
+const formularioCondiciones = document.getElementById("formularioCondiciones");
+const formularioAlumnosCurso = document.getElementById("formularioAlumnosCurso");
+const formularioDiasEspeciales = document.getElementById("formularioDiasEspeciales");
+
+if (
+    formularioAnio.style.display === "block" ||
+    formularioCuatrimestre.style.display === "block" ||
+    formularioCursoMateria.style.display === "block" ||
+    formularioDiasHorarios.style.display === "block" ||
+    formularioCondiciones.style.display === "block" ||
+    formularioAlumnosCurso.style.display === "block" ||
+    formularioDiasEspeciales.style.display === "block"
+) {
+    volverMenuConfiguracion();
+    return;
+}
+
+
+    // SI ESTAMOS EN CONFIGURACIÓN: VOLVER A MIS CURSOS
+
+   if (configuracion.style.display === "block") {
+
+    configuracion.style.display = "none";
+
+    document.getElementById("listaMisCursos").style.display = "block";
+
+    titulo.textContent = "🎓 Mis Cursos";
+    titulo.style.display = "block";
+
+    botonConfig.style.display = "block";
+
+    return;
+}
+
+    // SI ESTAMOS EN MIS CURSOS: VOLVER A AGENDA DOCENTE
+    if (tarjetas.style.display === "none") {
+
+        tarjetas.style.display = "grid";
+        document.getElementById("listaMisCursos").style.display = "none";
+        configuracion.style.display = "none";
+
+        titulo.textContent = "📘 Agenda Docente";
+        titulo.style.display = "block";
+
+        botonConfig.style.display = "none";
+
+        return;
+    }
+
+    // SI ESTAMOS EN AGENDA DOCENTE: VOLVER AL MENÚ PRINCIPAL
+    document.getElementById("menuAgenda").style.display = "none";
+
+    document.querySelector("header").style.display = "";
+    document.querySelector(".perfil").style.display = "";
+    document.querySelector(".novedades").style.display = "";
+
+    document.getElementById("pantallaPrincipal").style.display = "grid";
+}
+
+let planillaSeleccionada = "";
+
+// BASES DE ALUMNOS POR AÑO Y CURSO
+
+let basesAlumnos = {};
+
+let alumnosCursoActual = [];
+
+// CONDICIONES DISPONIBLES
+
+let condicionesDisponibles = [
+
+    { id: "C", nombre: "Cursa" },
+    { id: "I", nombre: "Intensifica" },
+    { id: "R", nombre: "Recursa" }
+];
+
+
+// HORARIOS DE CURSADA
+
+let horariosCursada = {};
+let diaHorarioFormularioEditando = null;
+let indiceHorarioFormularioEditando = null;
+
+
+// =====================================
+// NUEVO FORMULARIO DE DÍAS Y HORARIOS
+// =====================================
+
+const diasFormularioHorarios = [
+    { nombre: "Lunes", clave: "lunes" },
+    { nombre: "Martes", clave: "martes" },
+    { nombre: "Miércoles", clave: "miercoles" },
+    { nombre: "Jueves", clave: "jueves" },
+    { nombre: "Viernes", clave: "viernes" },
+    { nombre: "Sábado", clave: "sabado" },
+    { nombre: "Domingo", clave: "domingo" }
+];
+
+function agregarHorarioFormulario(){
+
+    const diaSeleccionado = document.getElementById("diaCursada").value;
+    const horaInicio = document.getElementById("horaInicioCursada").value;
+    const horaFin = document.getElementById("horaFinCursada").value;
+
+    // Validar campos obligatorios.
+    if(!diaSeleccionado || !horaInicio || !horaFin){
+
+        mostrarConfirmacion(
+            "Datos incompletos",
+            "Completá el día, la hora de inicio y la hora de finalización.",
+            null,
+            true
+        );
+
+        return;
+    }
+
+    // Validar orden de las horas.
+    if(horaInicio >= horaFin){
+
+        mostrarConfirmacion(
+            "Horario incorrecto",
+            "La hora de inicio debe ser anterior a la hora de finalización.",
+            null,
+            true
+        );
+
+        return;
+    }
+
+    // Validar horarios anteriores a las 06:00.
+    if(horaInicio < "06:00" || horaFin < "06:00"){
+
+        mostrarConfirmacion(
+            "Horario no válido",
+            "El horario ingresado no es válido. Verificá los datos e intentá nuevamente.",
+            null,
+            true
+        );
+
+        return;
+    }
+
+    // Función que realiza el guardado del horario.
+    function guardarHorario(){
+
+        const dia = diasFormularioHorarios.find(
+            item => item.nombre === diaSeleccionado
+        ).clave;
+
+        if(!horariosCursada[dia]){
+            horariosCursada[dia] = [];
+        }
+
+        if(diaHorarioFormularioEditando !== null){
+
+            horariosCursada[diaHorarioFormularioEditando]
+                [indiceHorarioFormularioEditando] = {
+                    inicio: horaInicio,
+                    fin: horaFin
+                };
+
+        }else{
+
+            horariosCursada[dia].push({
+                inicio: horaInicio,
+                fin: horaFin
+            });
+
+        }
+
+        guardarBorradorCurso();
+        cancelarEdicionHorarioFormulario();
+        mostrarHorariosFormulario();
+    }
+
+    guardarHorario();
+}
+
+function mostrarHorariosFormulario() {
+
+    const lista = document.getElementById("listaHorariosCursada");
+
+    lista.innerHTML = "";
+
+    diasFormularioHorarios.forEach(item => {
+
+        const horarios = horariosCursada[item.clave];
+
+        if (!horarios || horarios.length === 0) return;
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = item.nombre;
+        lista.appendChild(titulo);
+
+        horarios.forEach((horario, indice) => {
+
+            const fila = document.createElement("div");
+            fila.className = "fila-alumno";
+
+            const nombre = document.createElement("span");
+            nombre.textContent = horario.inicio + " a " + horario.fin;
+
+            const acciones = document.createElement("div");
+            acciones.className = "acciones-horario";
+
+            const editar = document.createElement("button");
+            editar.type = "button";
+            editar.textContent = "✏️";
+            editar.title = "Editar horario";
+            editar.onclick = () => editarHorarioFormulario(item.clave, indice);
+
+            const eliminar = document.createElement("button");
+            eliminar.type = "button";
+            eliminar.textContent = "🗑️";
+            eliminar.title = "Eliminar horario";
+            eliminar.onclick = () => eliminarHorarioFormulario(item.clave, indice);
+
+            acciones.appendChild(editar);
+            acciones.appendChild(eliminar);
+
+            fila.appendChild(nombre);
+            fila.appendChild(acciones);
+
+            lista.appendChild(fila);
+
+        });
+
+    });
+
+   
+}
+
+function editarHorarioFormulario(dia, indice){
+
+    const horario = horariosCursada[dia][indice];
+
+    diaHorarioFormularioEditando = dia;
+    indiceHorarioFormularioEditando = indice;
+
+    document.getElementById("editarDiaHorario").value = dia;
+    document.getElementById("editarHoraInicioHorario").value = horario.inicio;
+    document.getElementById("editarHoraFinHorario").value = horario.fin;
+
+    document.getElementById("ventanaEditarHorario").style.display = "block";
+}
+
+
+function guardarEdicionHorario(){
+
+    if(diaHorarioFormularioEditando === null) return;
+
+    const diaNuevo = document.getElementById("editarDiaHorario").value;
+    const horaInicio = document.getElementById("editarHoraInicioHorario").value;
+    const horaFin = document.getElementById("editarHoraFinHorario").value;
+
+    if(!diaNuevo || !horaInicio || !horaFin){
+
+        mostrarConfirmacion(
+            "Datos incompletos",
+            "Completá el día, la hora de inicio y la hora de finalización.",
+            null,
+            true
+        );
+
+        return;
+    }
+
+    if(horaInicio >= horaFin){
+
+        mostrarConfirmacion(
+            "Horario incorrecto",
+            "La hora de inicio debe ser anterior a la hora de finalización.",
+            null,
+            true
+        );
+
+        return;
+    }
+
+    if(horaInicio < "06:00" || horaFin < "06:00"){
+
+        mostrarConfirmacion(
+            "Horario no válido",
+            "El horario ingresado no es válido. Verificá los datos e intentá nuevamente.",
+            null,
+            true
+        );
+
+        return;
+    }
+
+    const horarioActualizado = {
+        inicio: horaInicio,
+        fin: horaFin
+    };
+
+    horariosCursada[diaHorarioFormularioEditando].splice(
+        indiceHorarioFormularioEditando,
+        1
+    );
+
+    if(horariosCursada[diaHorarioFormularioEditando].length === 0){
+        delete horariosCursada[diaHorarioFormularioEditando];
+    }
+
+    if(!horariosCursada[diaNuevo]){
+        horariosCursada[diaNuevo] = [];
+    }
+
+    horariosCursada[diaNuevo].push(horarioActualizado);
+
+    guardarBorradorCurso();
+
+    cerrarEdicionHorario();
+    cancelarEdicionHorarioFormulario();
+    mostrarHorariosFormulario();
+}
+
+
+function cerrarEdicionHorario(){
+
+    document.getElementById("ventanaEditarHorario").style.display = "none";
+
+    diaHorarioFormularioEditando = null;
+    indiceHorarioFormularioEditando = null;
+}
+
+
+
+function cancelarEdicionHorarioFormulario(){
+
+    diaHorarioFormularioEditando = null;
+    indiceHorarioFormularioEditando = null;
+
+    document.getElementById("diaCursada").value = "";
+    document.getElementById("horaInicioCursada").value = "";
+    document.getElementById("horaFinCursada").value = "";
+
+}
+
+function eliminarHorarioFormulario(dia, indice){
+
+    mostrarConfirmacion(
+        "Eliminar horario",
+        "¿Estás seguro de que querés eliminar este horario?",
+        function(){
+
+            horariosCursada[dia].splice(indice, 1);
+
+            if(horariosCursada[dia].length === 0){
+                delete horariosCursada[dia];
+            }
+
+            cancelarEdicionHorarioFormulario();
+            mostrarHorariosFormulario();
+            guardarBorradorCurso();
+
+        }
+    );
+
+}
+
+// CARGA DE ALUMNOS
+
+function agregarAlumno() {
+
+    const nombre = document.getElementById("nombreAlumno").value.trim();
+    const apellido = document.getElementById("apellidoAlumno").value.trim();
+    const condicion = document.getElementById("condicionAlumno").value;
+
+   if (!nombre || !apellido || !condicion) {
+
+    mostrarConfirmacion(
+        "Datos incompletos",
+        "Completá el nombre, apellido y condición del alumno.",
+        null,
+        true
+    );
+
+    return;
+}
+
+    alumnosCursoActual.push({
+        nombre: nombre
+            .toLocaleLowerCase("es-AR")
+            .replace(/(^|\s)\p{L}/gu, letra => letra.toLocaleUpperCase("es-AR")),
+
+        apellido: apellido.toLocaleUpperCase("es-AR"),
+        condicion: condicion
+    });
+
+    document.getElementById("nombreAlumno").value = "";
+    document.getElementById("apellidoAlumno").value = "";
+    document.getElementById("condicionAlumno").value = "";
+
+    mostrarAlumnos();
+    guardarBorradorCurso();
+}
+
+function mostrarAlumnos() {
+
+    const lista = document.getElementById("listaAlumnos");
+
+    lista.innerHTML = "";
+
+    const alumnosOrdenados = alumnosCursoActual
+        .map((alumno, indiceOriginal) => ({
+            ...alumno,
+            indiceOriginal
+        }))
+        .sort((a, b) => {
+
+            const ordenApellido = a.apellido.localeCompare(
+                b.apellido,
+                "es",
+                { sensitivity: "base" }
+            );
+
+            if (ordenApellido !== 0) return ordenApellido;
+
+            return a.nombre.localeCompare(
+                b.nombre,
+                "es",
+                { sensitivity: "base" }
+            );
+        });
+
+    alumnosOrdenados.forEach((alumno, indice) => {
+
+        const fila = document.createElement("div");
+        fila.className = "fila-alumno";
+
+        const nombre = document.createElement("span");
+
+        nombre.textContent = (indice + 1) + ". " +
+            alumno.apellido.toLocaleUpperCase("es-AR") +
+            ", " + alumno.nombre;
+
+        const condicion = document.createElement("span");
+        condicion.className = "condicion-alumno";
+        condicion.textContent = alumno.condicion || "Sin condición";
+
+        const acciones = document.createElement("div");
+        acciones.className = "acciones-horario";
+
+        const editar = document.createElement("button");
+        editar.type = "button";
+        editar.textContent = "✏️";
+        editar.title = "Editar alumno";
+        editar.onclick = () => editarAlumno(alumno.indiceOriginal);
+
+        const eliminar = document.createElement("button");
+        eliminar.type = "button";
+        eliminar.textContent = "🗑️";
+        eliminar.title = "Eliminar alumno";
+        eliminar.onclick = () => eliminarAlumno(alumno.indiceOriginal);
+
+        acciones.appendChild(editar);
+        acciones.appendChild(eliminar);
+
+        fila.appendChild(nombre);
+        fila.appendChild(condicion);
+        fila.appendChild(acciones);
+
+        lista.appendChild(fila);
+    });
+}
+
+let indiceAlumnoEditando = null;
+let indiceCondicionEditando = null;
+
+function editarAlumno(indice) {
+
+    indiceAlumnoEditando = indice;
+
+    const alumno = alumnosCursoActual[indice];
+
+    document.getElementById("editarNombreAlumno").value = alumno.nombre;
+    document.getElementById("editarApellidoAlumno").value = alumno.apellido;
+    document.getElementById("editarCondicionAlumno").value = alumno.condicion || "";
+
+    document.getElementById("ventanaEditarAlumno").style.display = "block";
+}
+
+function cerrarEdicionAlumno() {
+
+    document.getElementById("ventanaEditarAlumno").style.display = "none";
+
+    indiceAlumnoEditando = null;
+}
+
+function guardarEdicionAlumno() {
+
+    if (indiceAlumnoEditando === null) return;
+
+    const nombre = document.getElementById("editarNombreAlumno").value.trim();
+    const apellido = document.getElementById("editarApellidoAlumno").value.trim();
+    const condicion = document.getElementById("editarCondicionAlumno").value;
+
+    if (!nombre || !apellido || !condicion) {
+
+        mostrarConfirmacion(
+            "Datos incompletos",
+            "Completá el nombre, apellido y condición del alumno.",
+            null,
+            true
+        );
+
+        return;
+    }
+
+    alumnosCursoActual[indiceAlumnoEditando].nombre = nombre
+        .toLocaleLowerCase("es-AR")
+        .replace(/(^|\s)\p{L}/gu, letra =>
+            letra.toLocaleUpperCase("es-AR")
+        );
+
+    alumnosCursoActual[indiceAlumnoEditando].apellido =
+        apellido.toLocaleUpperCase("es-AR");
+
+    alumnosCursoActual[indiceAlumnoEditando].condicion = condicion;
+
+    guardarBorradorCurso();
+
+    mostrarAlumnos();
+    cerrarEdicionAlumno();
+}
+
+// VENTANA DE CONDICIONES
+
+function agregarCondicion() {
+
+    indiceCondicionEditando = null;
+
+    document.getElementById("tituloVentanaCondicion").textContent =
+        "🏷️ Agregar condición";
+
+    document.getElementById("inicialCondicion").value = "";
+    document.getElementById("significadoCondicion").value = "";
+
+    document.getElementById("ventanaEditarCondicion").style.display = "block";
+}
+
+
+function editarCondicion(indice) {
+
+    indiceCondicionEditando = indice;
+
+    const condicion = condicionesDisponibles[indice];
+
+    document.getElementById("tituloVentanaCondicion").textContent =
+        "✏️ Editar condición";
+
+    document.getElementById("inicialCondicion").value = condicion.id;
+    document.getElementById("significadoCondicion").value = condicion.nombre;
+
+    document.getElementById("ventanaEditarCondicion").style.display = "block";
+}
+
+
+function cerrarVentanaCondicion() {
+
+    document.getElementById("ventanaEditarCondicion").style.display = "none";
+
+    indiceCondicionEditando = null;
+}
+
+function guardarCondicion() {
+
+    const inicial = document.getElementById("inicialCondicion").value
+        .trim()
+        .toUpperCase();
+
+    const significado = document.getElementById("significadoCondicion").value
+        .trim();
+
+    if (!inicial || !significado) {
+
+        mostrarConfirmacion(
+            "Datos incompletos",
+            "Completá la inicial y el significado de la condición.",
+            null,
+            true
+        );
+
+        return;
+    }
+
+    if (condicionesDisponibles.some((condicion, indice) =>
+        condicion.id === inicial && indice !== indiceCondicionEditando
+    )) {
+
+        mostrarConfirmacion(
+            "Inicial existente",
+            "Ya existe una condición con esa inicial.",
+            null,
+            true
+        );
+
+        return;
+    }
+
+    let inicialAnterior = null;
+    let alumnosAsociados = [];
+
+    if (indiceCondicionEditando !== null) {
+
+        inicialAnterior =
+            condicionesDisponibles[indiceCondicionEditando].id;
+
+        alumnosAsociados = alumnosCursoActual.filter(
+            alumno => alumno.condicion === inicialAnterior
+        );
+    }
+
+    // Aplicar los cambios.
+    const aplicarCambios = () => {
+
+        if (indiceCondicionEditando === null) {
+
+            condicionesDisponibles.push({
+                id: inicial,
+                nombre: significado
+            });
+
+        } else {
+
+            // Actualizar los alumnos si cambia la inicial.
+            alumnosAsociados.forEach(alumno => {
+                alumno.condicion = inicial;
+            });
+
+            condicionesDisponibles[indiceCondicionEditando] = {
+                id: inicial,
+                nombre: significado
+            };
+        }
+
+        guardarBorradorCurso();
+        mostrarTablaCondiciones();
+        mostrarAlumnos();
+        cargarSelectoresCondiciones();
+        cerrarVentanaCondicion();
+    };
+
+    // Si cambia la inicial y hay alumnos asociados, pedir confirmación.
+    if (
+        indiceCondicionEditando !== null &&
+        inicial !== inicialAnterior &&
+        alumnosAsociados.length > 0
+    ) {
+
+        mostrarConfirmacion(
+            "Modificar condición",
+            "Vas a cambiar la inicial " + inicialAnterior +
+            " por " + inicial + ". Se actualizará automáticamente " +
+            "la condición de " + alumnosAsociados.length +
+            " alumno(s). ¿Querés continuar?",
+            aplicarCambios
+        );
+
+        return;
+    }
+
+    aplicarCambios();
+}
+
+// VENTANA COMÚN DE CONFIRMACIÓN
+
+let accionConfirmada = null;
+
+function mostrarConfirmacion(titulo, mensaje, accion, soloAceptar = false, accionModificar = null) {
+
+    document.getElementById("tituloConfirmacion").textContent = titulo;
+    document.getElementById("mensajeConfirmacion").textContent = mensaje;
+
+    accionConfirmada = accion;
+
+        const btnModificar = document.getElementById("btnModificarCurso");
+
+    btnModificar.style.display =
+        typeof accionModificar === "function" ? "inline-block" : "none";
+
+    btnModificar.onclick = function () {
+        cerrarConfirmacion();
+
+        if (typeof accionModificar === "function") {
+            accionModificar();
+        }
+    };
+
+    document.getElementById("btnCancelarConfirmacion").style.display =
+        soloAceptar ? "none" : "inline-block";
+
+    document.getElementById("btnConfirmarAccion").textContent =
+        soloAceptar ? "OK" : "Confirmar";
+
+    document.getElementById("ventanaConfirmacion").style.display = "flex";
+}
+
+function cerrarConfirmacion() {
+
+    document.getElementById("ventanaConfirmacion").style.display = "none";
+
+    accionConfirmada = null;
+
+    if (indiceCondicionEditando === null) {
+        cerrarVentanaCondicion();
+    }
+}
+
+document.getElementById("btnConfirmarAccion").onclick = function () {
+
+    const accion = accionConfirmada;
+
+    // Cerrar primero la confirmación actual para permitir que la acción
+    // abra otra confirmación sin que esta se cierre accidentalmente.
+    cerrarConfirmacion();
+
+    if (typeof accion === "function") {
+        accion();
+    }
+};
+
+
+function eliminarAlumno(indice) {
+
+    const alumno = alumnosCursoActual[indice];
+
+    mostrarConfirmacion(
+        "Eliminar alumno",
+        "¿Querés eliminar a " + alumno.apellido + ", " + alumno.nombre + "?",
+        function () {
+            alumnosCursoActual.splice(indice, 1);
+            mostrarAlumnos();
+
+            guardarBorradorCurso();
+
+        }
+    );
+
+}
+
+function eliminarCondicion(indice) {
+
+    const condicion = condicionesDisponibles[indice];
+
+    const alumnosAsociados = alumnosCursoActual.filter(
+        alumno => alumno.condicion === condicion.id
+    );
+
+    // Impedir la eliminación si hay alumnos asociados.
+    if (alumnosAsociados.length > 0) {
+
+        mostrarConfirmacion(
+            "No se puede eliminar",
+            "La condición " + condicion.id + " - " + condicion.nombre +
+            " está asignada a " + alumnosAsociados.length +
+            " alumno(s). Primero tenés que renombrarla o cambiar la condición de esos alumnos.",
+            null,
+            true
+        );
+
+        return;
+    }
+
+    // Si no hay alumnos asociados, permitir eliminar.
+    mostrarConfirmacion(
+        "Eliminar condición",
+        "¿Querés eliminar la condición " + condicion.id + " - " + condicion.nombre + "?",
+        function () {
+
+            condicionesDisponibles.splice(indice, 1);
+
+            mostrarTablaCondiciones();
+            cargarSelectoresCondiciones();
+            guardarBorradorCurso();
+
+        }
+    );
+}
+
+
+// ================================
+// DÍAS ESPECIALES
+// ================================
+
+let diasEspeciales = [];
+let indiceDiaEspecialEditando = null;
+
+function agregarDiaEspecial() {
+
+    const fecha = document.getElementById("fechaDiaEspecial").value;
+    const descripcion = document.getElementById("descripcionDiaEspecial").value.trim();
+
+    if (!fecha || !descripcion) {
+        alert("Completá la fecha y la descripción.");
+        return;
+    }
+
+    diasEspeciales.push({
+        fecha: fecha,
+        descripcion: descripcion
+    });
+
+    document.getElementById("fechaDiaEspecial").value = "";
+    document.getElementById("descripcionDiaEspecial").value = "";
+
+    mostrarDiasEspecialesConfigurados();
+    guardarBorradorCurso();
+}
+
+function mostrarDiasEspecialesConfigurados() {
+
+    const lista = document.getElementById("listaDiasEspeciales");
+
+    lista.innerHTML = "";
+
+    diasEspeciales.sort((a, b) => a.fecha.localeCompare(b.fecha));
+
+    diasEspeciales.forEach((dia, indice) => {
+
+        const fila = document.createElement("div");
+        fila.className = "fila-horario";
+
+        const informacion = document.createElement("span");
+        informacion.textContent =
+            new Date(dia.fecha + "T00:00:00").toLocaleDateString("es-AR") +
+            " - " + dia.descripcion;
+
+        const acciones = document.createElement("div");
+        acciones.className = "acciones-horario";
+
+        const editar = document.createElement("button");
+        editar.type = "button";
+        editar.textContent = "✏️";
+        editar.title = "Editar día especial";
+        editar.onclick = () => editarDiaEspecial(indice);
+
+        const eliminar = document.createElement("button");
+        eliminar.type = "button";
+        eliminar.textContent = "🗑️";
+        eliminar.title = "Eliminar día especial";
+        eliminar.onclick = () => eliminarDiaEspecial(indice);
+
+        acciones.appendChild(editar);
+        acciones.appendChild(eliminar);
+
+        fila.appendChild(informacion);
+        fila.appendChild(acciones);
+
+        lista.appendChild(fila);
+    });
+}
+
+function editarDiaEspecial(indice) {
+
+    const dia = diasEspeciales[indice];
+
+    document.getElementById("fechaDiaEspecial").value = dia.fecha;
+    document.getElementById("descripcionDiaEspecial").value = dia.descripcion;
+
+    indiceDiaEspecialEditando = indice;
+
+    const boton = document.querySelector(
+        '#formularioDiasEspeciales button[onclick="agregarDiaEspecial()"]'
+    );
+
+    boton.textContent = "💾 Guardar cambios";
+    boton.onclick = guardarEdicionDiaEspecial;
+}
+
+function guardarEdicionDiaEspecial() {
+
+    if (indiceDiaEspecialEditando === null) return;
+
+    const fecha = document.getElementById("fechaDiaEspecial").value;
+    const descripcion = document.getElementById("descripcionDiaEspecial").value.trim();
+
+    if (!fecha || !descripcion) {
+        alert("Completá la fecha y la descripción.");
+        return;
+    }
+
+    diasEspeciales[indiceDiaEspecialEditando] = {
+        fecha: fecha,
+        descripcion: descripcion
+    };
+
+    cancelarEdicionDiaEspecial();
+    mostrarDiasEspecialesConfigurados();
+    guardarBorradorCurso();
+}
+
+function cancelarEdicionDiaEspecial() {
+
+    indiceDiaEspecialEditando = null;
+
+    document.getElementById("fechaDiaEspecial").value = "";
+    document.getElementById("descripcionDiaEspecial").value = "";
+
+    const boton = document.querySelector(
+        '#formularioDiasEspeciales button'
+    );
+
+    boton.textContent = "➕ Agregar día especial";
+    boton.onclick = agregarDiaEspecial;
+}
+
+function eliminarDiaEspecial(indice) {
+
+    const dia = diasEspeciales[indice];
+
+    mostrarConfirmacion(
+        "Eliminar día especial",
+        "¿Querés eliminar " + dia.descripcion + " del " +
+        new Date(dia.fecha + "T00:00:00").toLocaleDateString("es-AR") + "?",
+        function () {
+
+            diasEspeciales.splice(indice, 1);
+
+            mostrarDiasEspecialesConfigurados();
+            guardarBorradorCurso();
+        }
+    );
+}
+
+// ================================
+// AÑO ESCOLAR Y CUATRIMESTRES COMPARTIDOS
+// ================================
+
+const CLAVE_ANIOS_ESCOLARES = "agendaDocente_aniosEscolares_v2";
+const CLAVE_CUATRIMESTRES = "agendaDocente_cuatrimestres_v2";
+
+let aniosEscolares = [];
+let cuatrimestres = [];
+
+try {
+    aniosEscolares = JSON.parse(localStorage.getItem(CLAVE_ANIOS_ESCOLARES) || "[]");
+    if (!Array.isArray(aniosEscolares)) aniosEscolares = [];
+} catch (error) {
+    console.error("No se pudieron recuperar los años escolares:", error);
+    aniosEscolares = [];
+}
+
+try {
+    cuatrimestres = JSON.parse(localStorage.getItem(CLAVE_CUATRIMESTRES) || "[]");
+    if (!Array.isArray(cuatrimestres)) cuatrimestres = [];
+} catch (error) {
+    console.error("No se pudieron recuperar los cuatrimestres:", error);
+    cuatrimestres = [];
+}
+
+let indiceAnioEscolarEditando = null;
+let indiceCuatrimestreEditando = null;
+
+function guardarAniosEscolares() {
+    localStorage.setItem(CLAVE_ANIOS_ESCOLARES, JSON.stringify(aniosEscolares));
+}
+
+function guardarCuatrimestres() {
+    localStorage.setItem(CLAVE_CUATRIMESTRES, JSON.stringify(cuatrimestres));
+}
+
+function mostrarAnioEscolar() {
+    document.getElementById("menuOpcionesConfiguracion").style.display = "none";
+    document.getElementById("formularioAnioEscolar").style.display = "block";
+    mostrarAniosEscolaresConfigurados();
+}
+
+function agregarAnioEscolar() {
+    const campo = document.getElementById("nuevoAnioEscolar");
+    const anio = campo.value.trim();
+
+    if (!anio) {
+        mostrarConfirmacion("Dato incompleto", "Ingresá el año escolar.", null, true);
+        return;
+    }
+
+    if (aniosEscolares.includes(anio)) {
+        mostrarConfirmacion("Año existente", "Ese año escolar ya fue agregado.", null, true);
+        return;
+    }
+
+    aniosEscolares.push(anio);
+    guardarAniosEscolares();
+    campo.value = "";
+    mostrarAniosEscolaresConfigurados();
+    actualizarSelectoresAnios();
+}
+
+function mostrarAniosEscolaresConfigurados() {
+    const lista = document.getElementById("listaAniosEscolares");
+    lista.innerHTML = "";
+
+    aniosEscolares.forEach((anio, indice) => {
+        const fila = document.createElement("div");
+        fila.className = "fila-horario";
+
+        const informacion = document.createElement("span");
+        informacion.textContent = "📅 " + anio;
+
+        const acciones = document.createElement("div");
+        acciones.className = "acciones-horario";
+
+        const editar = document.createElement("button");
+        editar.type = "button";
+        editar.textContent = "✏️";
+        editar.title = "Editar año escolar";
+        editar.onclick = () => editarAnioEscolar(indice);
+
+        const eliminar = document.createElement("button");
+        eliminar.type = "button";
+        eliminar.textContent = "🗑️";
+        eliminar.title = "Eliminar año escolar";
+        eliminar.onclick = () => eliminarAnioEscolar(indice);
+
+        acciones.appendChild(editar);
+        acciones.appendChild(eliminar);
+        fila.appendChild(informacion);
+        fila.appendChild(acciones);
+        lista.appendChild(fila);
+    });
+}
+
+function editarAnioEscolar(indice) {
+    indiceAnioEscolarEditando = indice;
+    document.getElementById("editarAnioEscolar").value = aniosEscolares[indice];
+    document.getElementById("ventanaEditarAnioEscolar").style.display = "block";
+}
+
+function guardarEdicionAnioEscolar() {
+    if (indiceAnioEscolarEditando === null) return;
+
+    const anioAnterior = aniosEscolares[indiceAnioEscolarEditando];
+    const anioNuevo = document.getElementById("editarAnioEscolar").value.trim();
+
+    if (!anioNuevo) {
+        mostrarConfirmacion("Dato incompleto", "Ingresá el año escolar.", null, true);
+        return;
+    }
+
+    if (aniosEscolares.some((valor, i) => valor === anioNuevo && i !== indiceAnioEscolarEditando)) {
+        mostrarConfirmacion("Año existente", "Ese año escolar ya fue agregado.", null, true);
+        return;
+    }
+
+    aniosEscolares[indiceAnioEscolarEditando] = anioNuevo;
+
+    cuatrimestres.forEach(periodo => {
+        if (periodo.anio === anioAnterior) periodo.anio = anioNuevo;
+    });
+
+    cursosGuardados.forEach(curso => {
+        if (curso.anioEscolar === anioAnterior) curso.anioEscolar = anioNuevo;
+    });
+
+    guardarAniosEscolares();
+    guardarCuatrimestres();
+    localStorage.setItem(CLAVE_CURSOS_REGISTRADOS, JSON.stringify(cursosGuardados));
+
+    cancelarEdicionAnioEscolar();
+    mostrarAniosEscolaresConfigurados();
+    actualizarSelectoresAnios();
+    mostrarCuatrimestresConfigurados();
+}
+
+function cancelarEdicionAnioEscolar() {
+    indiceAnioEscolarEditando = null;
+    document.getElementById("editarAnioEscolar").value = "";
+    document.getElementById("ventanaEditarAnioEscolar").style.display = "none";
+}
+
+function eliminarAnioEscolar(indice) {
+    const anio = aniosEscolares[indice];
+    const tienePeriodos = cuatrimestres.some(periodo => periodo.anio === anio);
+    const tieneCursos = cursosGuardados.some(curso => curso.anioEscolar === anio);
+
+    if (tienePeriodos || tieneCursos) {
+        mostrarConfirmacion(
+            "No se puede eliminar",
+            "Este año tiene cuatrimestres o cursos relacionados. Primero quitá esas relaciones.",
+            null,
+            true
+        );
+        return;
+    }
+
+    mostrarConfirmacion("Eliminar año escolar", "¿Querés eliminar el año " + anio + "?", function () {
+        aniosEscolares.splice(indice, 1);
+        guardarAniosEscolares();
+        mostrarAniosEscolaresConfigurados();
+        actualizarSelectoresAnios();
+    });
+}
+
+function actualizarSelectoresAnios() {
+    const selectores = [
+        document.getElementById("anioCuatrimestre"),
+        document.getElementById("anioEscolar"),
+        document.getElementById("editarAnioCuatrimestre")
+    ];
+
+    selectores.forEach(selector => {
+        if (!selector) return;
+        const valorActual = selector.value;
+        selector.innerHTML = "";
+
+        const inicial = document.createElement("option");
+        inicial.value = "";
+        inicial.textContent = "Seleccionar año";
+        selector.appendChild(inicial);
+
+        aniosEscolares.forEach(anio => {
+            const opcion = document.createElement("option");
+            opcion.value = anio;
+            opcion.textContent = anio;
+            selector.appendChild(opcion);
+        });
+
+        if (aniosEscolares.includes(valorActual)) {
+            selector.value = valorActual;
+        } else if (selector.id === "anioEscolar" && aniosEscolares.length === 1) {
+            selector.value = aniosEscolares[0];
+        }
+    });
+
+    actualizarSelectoresCuatrimestres();
+}
+
+function actualizarSelectoresCuatrimestres() {
+    const anioSeleccionado = document.getElementById("anioEscolar")?.value || "";
+    const selectorCurso = document.getElementById("cuatrimestreCurso");
+
+    if (selectorCurso) {
+        const valorActual = selectorCurso.value;
+        selectorCurso.innerHTML = "";
+
+        const inicial = document.createElement("option");
+        inicial.value = "";
+        inicial.textContent = anioSeleccionado ? "Seleccionar cuatrimestre" : "Primero seleccioná un año";
+        selectorCurso.appendChild(inicial);
+
+        cuatrimestres
+            .filter(periodo => periodo.anio === anioSeleccionado)
+            .forEach(periodo => {
+                const opcion = document.createElement("option");
+                opcion.value = String(periodo.id);
+                opcion.textContent = periodo.numero === "1" ? "Primer cuatrimestre" : "Segundo cuatrimestre";
+                selectorCurso.appendChild(opcion);
+            });
+
+        if ([...selectorCurso.options].some(opcion => opcion.value === valorActual)) {
+            selectorCurso.value = valorActual;
+        } else if (selectorCurso.options.length === 2) {
+            // Si hay un solo cuatrimestre para el año elegido, seleccionarlo.
+            selectorCurso.selectedIndex = 1;
+        }
+    }
+}
+
+function mostrarCursosRegistrados() {
+
+    const lista = document.getElementById("cursosRegistrados");
+    lista.innerHTML = "";
+
+    cursosGuardados.forEach((curso, indice) => {
+
+        const tarjeta = document.createElement("div");
+        tarjeta.className = "fila-horario";
+
+        const informacion = document.createElement("div");
+
+        const periodoVinculado = cuatrimestres.find(periodo =>
+            String(periodo.id) === String(curso.cuatrimestreId)
+        );
+
+               const cursoMostrar = (curso.curso || "Curso sin nombre")
+            .replace(/^(\d+)\s*°?\s*([a-z])$/i, "$1° $2")
+            .replace(/([a-z])$/i, letra => letra.toUpperCase());
+
+        const materiaMostrar = (curso.materia || "Materia sin nombre");
+
+        const materiaFormateada =
+            materiaMostrar.charAt(0).toUpperCase() +
+            materiaMostrar.slice(1);
+
+        informacion.innerHTML =
+            "<strong>🎓 " + cursoMostrar + "</strong>" +
+            "<br>📚 " + materiaFormateada +
+            "<br>📅 Año escolar: " + (periodoVinculado?.anio || curso.anioEscolar || "Sin año") +
+            "<br>📆 Cuatrimestre: " +
+            (periodoVinculado
+                ? (periodoVinculado.numero === "1" ? "Primer cuatrimestre" : "Segundo cuatrimestre") +
+                  " (" + periodoVinculado.fechaInicio + " al " + periodoVinculado.fechaFinalizacion + ")"
+                : "Sin cuatrimestre configurado");
+
+              const acciones = document.createElement("div");
+        acciones.className = "acciones-horario";
+
+        const botones = [
+            { icono: "👁️", nombre: "Ver planilla" },
+            { icono: "⚙️", nombre: "Configurar curso" },
+            { icono: "📋", nombre: "Copiar curso" },
+            { icono: "🗑️", nombre: "Eliminar curso" }
+        ];
+
+        botones.forEach((dato) => {
+            const boton = document.createElement("button");
+            boton.type = "button";
+            boton.textContent = dato.icono;
+            boton.title = dato.nombre;
+            boton.setAttribute("aria-label", dato.nombre);
+            boton.disabled = true;
+
+            acciones.appendChild(boton);
+        });
+
+        tarjeta.appendChild(informacion);
+        tarjeta.appendChild(acciones);
+        lista.appendChild(tarjeta);
+
+    });
+}
+
+function abrirConfiguracionAgenda(planilla) {
+
+    planillaSeleccionada = planilla;
+
+    const tarjetas = document.querySelector(".agenda-modulos");
+    const configuracion = document.getElementById("configuracionAgenda");
+    const titulo = document.querySelector(".cabecera-agenda h2");
+    const botonConfig = document.querySelector(".btn-configuracion-agenda");
+
+    // Entrar a una planilla: mostrar Mis Cursos
+    if (planilla !== "") {
+    tarjetas.style.display = "none";
+    configuracion.style.display = "none";
+    titulo.textContent = "🎓 Mis Cursos";
+    titulo.style.display = "block";
+    botonConfig.style.display = "block";
+
+   document.getElementById("listaMisCursos").style.display = "block";
+
+mostrarCursosRegistrados();
+
+return;
+
+}
+
+    // Abrir Configuración
+    tarjetas.style.display = "none";
+    document.getElementById("listaMisCursos").style.display = "none";
+    configuracion.style.display = "block";
+
+    titulo.style.display = "none";
+    botonConfig.style.display = "none";
+
+    document.getElementById("menuOpcionesConfiguracion").style.display = "block";
+    document.getElementById("formularioAnioEscolar").style.display = "none";
+    document.getElementById("formularioCuatrimestre").style.display = "none";
+
+}
+
+function mostrarAnioEscolar() {
+    document.getElementById("menuOpcionesConfiguracion").style.display = "none";
+    document.getElementById("formularioAnioEscolar").style.display = "block";
+
+    mostrarAniosEscolaresConfigurados();
+}
+
+function mostrarCuatrimestre() {
+    document.getElementById("menuOpcionesConfiguracion").style.display = "none";
+    document.getElementById("formularioCuatrimestre").style.display = "block";
+    actualizarSelectoresAnios();
+    mostrarCuatrimestresConfigurados();
+}
+
+function agregarCuatrimestre() {
+    const anio = document.getElementById("anioCuatrimestre").value;
+    const numero = document.getElementById("cuatrimestre").value;
+    const fechaInicio = document.getElementById("fechaInicioCuatrimestre").value;
+    const fechaFinalizacion = document.getElementById("fechaFinalizacionCuatrimestre").value;
+
+    if (!anio || !numero || !fechaInicio || !fechaFinalizacion) {
+        mostrarConfirmacion("Datos incompletos", "Seleccioná el año, el cuatrimestre y sus dos fechas.", null, true);
+        return;
+    }
+
+    if (fechaFinalizacion < fechaInicio) {
+        mostrarConfirmacion("Fechas incorrectas", "La fecha de finalización no puede ser anterior a la fecha de inicio.", null, true);
+        return;
+    }
+
+    if (cuatrimestres.some(periodo => periodo.anio === anio && periodo.numero === numero)) {
+        mostrarConfirmacion("Cuatrimestre existente", "Ese cuatrimestre ya está configurado para ese año.", null, true);
+        return;
+    }
+
+    cuatrimestres.push({
+        id: Date.now(),
+        anio,
+        numero,
+        fechaInicio,
+        fechaFinalizacion
+    });
+
+    guardarCuatrimestres();
+
+    document.getElementById("cuatrimestre").value = "";
+    document.getElementById("fechaInicioCuatrimestre").value = "";
+    document.getElementById("fechaFinalizacionCuatrimestre").value = "";
+
+    mostrarCuatrimestresConfigurados();
+    actualizarSelectoresCuatrimestres();
+}
+
+function mostrarCuatrimestresConfigurados() {
+    const lista = document.getElementById("listaCuatrimestres");
+    if (!lista) return;
+    lista.innerHTML = "";
+
+    cuatrimestres.forEach((periodo, indice) => {
+        const fila = document.createElement("div");
+        fila.className = "fila-horario";
+
+        const informacion = document.createElement("span");
+        const nombre = periodo.numero === "1" ? "Primer cuatrimestre" : "Segundo cuatrimestre";
+        informacion.textContent =
+            "📅 " + periodo.anio + " · " + nombre + " · " +
+            new Date(periodo.fechaInicio + "T00:00:00").toLocaleDateString("es-AR") +
+            " al " +
+            new Date(periodo.fechaFinalizacion + "T00:00:00").toLocaleDateString("es-AR");
+
+        const acciones = document.createElement("div");
+        acciones.className = "acciones-horario";
+
+        const editar = document.createElement("button");
+        editar.type = "button";
+        editar.textContent = "✏️";
+        editar.title = "Editar cuatrimestre";
+        editar.onclick = () => editarCuatrimestre(indice);
+
+        const eliminar = document.createElement("button");
+        eliminar.type = "button";
+        eliminar.textContent = "🗑️";
+        eliminar.title = "Eliminar cuatrimestre";
+        eliminar.onclick = () => eliminarCuatrimestre(indice);
+
+        acciones.appendChild(editar);
+        acciones.appendChild(eliminar);
+        fila.appendChild(informacion);
+        fila.appendChild(acciones);
+        lista.appendChild(fila);
+    });
+}
+
+function editarCuatrimestre(indice) {
+    indiceCuatrimestreEditando = indice;
+    const periodo = cuatrimestres[indice];
+
+    actualizarSelectoresAnios();
+    document.getElementById("editarAnioCuatrimestre").value = periodo.anio;
+    document.getElementById("editarCuatrimestre").value = periodo.numero;
+    document.getElementById("editarFechaInicioCuatrimestre").value = periodo.fechaInicio;
+    document.getElementById("editarFechaFinalizacionCuatrimestre").value = periodo.fechaFinalizacion;
+    document.getElementById("ventanaEditarCuatrimestre").style.display = "block";
+}
+
+function cancelarEdicionCuatrimestre() {
+    document.getElementById("ventanaEditarCuatrimestre").style.display = "none";
+    indiceCuatrimestreEditando = null;
+}
+
+function guardarEdicionCuatrimestre() {
+    if (indiceCuatrimestreEditando === null) return;
+
+    const anio = document.getElementById("editarAnioCuatrimestre").value;
+    const numero = document.getElementById("editarCuatrimestre").value;
+    const fechaInicio = document.getElementById("editarFechaInicioCuatrimestre").value;
+    const fechaFinalizacion = document.getElementById("editarFechaFinalizacionCuatrimestre").value;
+
+    if (!anio || !numero || !fechaInicio || !fechaFinalizacion) {
+        mostrarConfirmacion("Datos incompletos", "Completá el año, el cuatrimestre y sus dos fechas.", null, true);
+        return;
+    }
+
+    if (fechaFinalizacion < fechaInicio) {
+        mostrarConfirmacion("Fechas incorrectas", "La fecha de finalización no puede ser anterior a la fecha de inicio.", null, true);
+        return;
+    }
+
+    const duplicado = cuatrimestres.some((periodo, indice) =>
+        indice !== indiceCuatrimestreEditando &&
+        periodo.anio === anio &&
+        periodo.numero === numero
+    );
+
+    if (duplicado) {
+        mostrarConfirmacion("Cuatrimestre existente", "Ese cuatrimestre ya está configurado para ese año.", null, true);
+        return;
+    }
+
+    const periodo = cuatrimestres[indiceCuatrimestreEditando];
+    periodo.anio = anio;
+    periodo.numero = numero;
+    periodo.fechaInicio = fechaInicio;
+    periodo.fechaFinalizacion = fechaFinalizacion;
+
+    cursosGuardados.forEach(curso => {
+        if (String(curso.cuatrimestreId) === String(periodo.id)) {
+            curso.anioEscolar = anio;
+            curso.cuatrimestre = numero;
+        }
+    });
+
+    guardarCuatrimestres();
+    localStorage.setItem(CLAVE_CURSOS_REGISTRADOS, JSON.stringify(cursosGuardados));
+
+    cancelarEdicionCuatrimestre();
+    mostrarCuatrimestresConfigurados();
+    actualizarSelectoresAnios();
+    actualizarSelectoresCuatrimestres();
+}
+
+function eliminarCuatrimestre(indice) {
+    const periodo = cuatrimestres[indice];
+    const relacionado = cursosGuardados.some(curso =>
+        String(curso.cuatrimestreId) === String(periodo.id)
+    );
+
+    if (relacionado) {
+        mostrarConfirmacion(
+            "No se puede eliminar",
+            "Hay cursos vinculados a este cuatrimestre. Primero modificá o eliminá esos cursos.",
+            null,
+            true
+        );
+        return;
+    }
+
+    mostrarConfirmacion(
+        "Eliminar cuatrimestre",
+        "¿Querés eliminar este cuatrimestre y sus fechas configuradas?",
+        function () {
+            cuatrimestres.splice(indice, 1);
+            guardarCuatrimestres();
+            mostrarCuatrimestresConfigurados();
+            actualizarSelectoresCuatrimestres();
+        }
+    );
+}
+
+function mostrarCursoMateria() {
+    document.getElementById("menuOpcionesConfiguracion").style.display = "none";
+    document.getElementById("formularioCursoMateria").style.display = "block";
+
+    actualizarSelectoresAnios();
+    mostrarCursosMateriasConfigurados();
+}
+
+// ================================
+// CURSO Y MATERIA
+// ================================
+
+const CLAVE_CURSOS_MATERIAS = "agendaDocente_cursosMaterias_v2";
+
+let cursosMaterias = [];
+
+try {
+    const datosGuardados = localStorage.getItem(CLAVE_CURSOS_MATERIAS);
+    cursosMaterias = datosGuardados ? JSON.parse(datosGuardados) : [];
+
+    if (!Array.isArray(cursosMaterias)) {
+        cursosMaterias = [];
+    }
+} catch (error) {
+    cursosMaterias = [];
+}
+
+let indiceCursoMateriaEditando = null;
+
+function editarCursoMateria(indice) {
+
+    indiceCursoMateriaEditando = indice;
+
+    document.getElementById("editarCurso").value =
+        cursosMaterias[indice].curso;
+
+    document.getElementById("editarMateria").value =
+        cursosMaterias[indice].materia;
+
+    document.getElementById("ventanaEditarCursoMateria").style.display = "block";
+}
+
+function cancelarEdicionCursoMateria() {
+
+    document.getElementById("ventanaEditarCursoMateria").style.display = "none";
+
+    indiceCursoMateriaEditando = null;
+}
+
+function guardarEdicionCursoMateria() {
+
+    if (indiceCursoMateriaEditando === null) return;
+
+    const curso = document.getElementById("editarCurso").value.trim();
+    const materia = document.getElementById("editarMateria").value.trim();
+
+    if (!curso || !materia) {
+        mostrarConfirmacion(
+            "Datos incompletos",
+            "Ingresá el curso y la materia.",
+            null,
+            true
+        );
+        return;
+    }
+
+    const existe = cursosMaterias.some(
+        (registro, indice) =>
+            registro.curso.toLowerCase() === curso.toLowerCase() &&
+            registro.materia.toLowerCase() === materia.toLowerCase() &&
+            indice !== indiceCursoMateriaEditando
+    );
+
+    if (existe) {
+        mostrarConfirmacion(
+            "Registro existente",
+            "Ese curso y materia ya fueron agregados.",
+            null,
+            true
+        );
+        return;
+    }
+
+    cursosMaterias[indiceCursoMateriaEditando] = {
+        curso: curso,
+        materia: materia
+    };
+
+    localStorage.setItem(
+        CLAVE_CURSOS_MATERIAS,
+        JSON.stringify(cursosMaterias)
+    );
+
+    cancelarEdicionCursoMateria();
+
+    mostrarCursosMateriasConfigurados();
+}
+
+function eliminarCursoMateria(indice) {
+    mostrarConfirmacion(
+        "Eliminar curso y materia",
+        "¿Estás seguro de que querés eliminar este curso y materia?",
+        () => {
+            cursosMaterias.splice(indice, 1);
+
+            localStorage.setItem(
+                CLAVE_CURSOS_MATERIAS,
+                JSON.stringify(cursosMaterias)
+            );
+
+            mostrarCursosMateriasConfigurados();
+        }
+    );
+}
+
+function agregarCursoMateria() {
+
+    const curso = document.getElementById("curso").value.trim();
+    const materia = document.getElementById("materia").value.trim();
+
+    if (!curso || !materia) {
+        mostrarConfirmacion(
+            "Datos incompletos",
+            "Ingresá el curso y la materia.",
+            null,
+            true
+        );
+        return;
+    }
+
+    const existe = cursosMaterias.some(
+        registro =>
+            registro.curso.toLowerCase() === curso.toLowerCase() &&
+            registro.materia.toLowerCase() === materia.toLowerCase()
+    );
+
+    if (existe) {
+        mostrarConfirmacion(
+            "Registro existente",
+            "Ese curso y materia ya fueron agregados.",
+            null,
+            true
+        );
+        return;
+    }
+
+    cursosMaterias.push({
+        curso: curso,
+        materia: materia
+    });
+
+    localStorage.setItem(
+        CLAVE_CURSOS_MATERIAS,
+        JSON.stringify(cursosMaterias)
+    );
+
+guardarBorradorCurso();
+
+// Se conservan los datos ingresados: también son los que utiliza
+// el alta del curso para registrar el curso y la materia.
+mostrarCursosMateriasConfigurados();
+}
+
+function mostrarCursosMateriasConfigurados() {
+
+    const lista = document.getElementById("listaCursosMaterias");
+    lista.innerHTML = "";
+
+    cursosMaterias.forEach((registro, indice) => {
+
+        const fila = document.createElement("div");
+        fila.className = "fila-horario";
+
+        const informacion = document.createElement("span");
+
+        const cursoMostrar = registro.curso
+            .replace(/^(\d+)\s*°?\s*([a-z])$/i, "$1° $2")
+            .replace(/([a-z])$/i, letra => letra.toUpperCase());
+
+        const materiaMostrar =
+            registro.materia.charAt(0).toUpperCase() +
+            registro.materia.slice(1);
+
+        informacion.textContent =
+            "🎓 " + cursoMostrar + " — " + materiaMostrar;
+
+        const acciones = document.createElement("div");
+        acciones.className = "acciones-horario";
+
+        const editar = document.createElement("button");
+        editar.type = "button";
+        editar.textContent = "✏️";
+        editar.title = "Editar curso y materia";
+        editar.onclick = () => editarCursoMateria(indice);
+
+        const eliminar = document.createElement("button");
+        eliminar.type = "button";
+        eliminar.textContent = "🗑️";
+        eliminar.title = "Eliminar curso y materia";
+        eliminar.onclick = () => eliminarCursoMateria(indice);
+
+        acciones.appendChild(editar);
+        acciones.appendChild(eliminar);
+
+        fila.appendChild(informacion);
+        fila.appendChild(acciones);
+
+        lista.appendChild(fila);
+
+    });
+}
+
+function mostrarDiasHorarios() {
+    document.getElementById("menuOpcionesConfiguracion").style.display = "none";
+    document.getElementById("formularioDiasHorarios").style.display = "block";
+
+    mostrarHorariosFormulario();
+}
+
+function mostrarAlumnosCurso() {
+    document.getElementById("menuOpcionesConfiguracion").style.display = "none";
+    document.getElementById("formularioAlumnosCurso").style.display = "block";
+       
+}
+
+function mostrarCondiciones() {
+    document.getElementById("menuOpcionesConfiguracion").style.display = "none";
+    document.getElementById("formularioCondiciones").style.display = "block";
+
+    mostrarTablaCondiciones();
+}
+
+
+function mostrarTablaCondiciones() {
+
+    const tabla = document.getElementById("tablaCondiciones");
+    tabla.innerHTML = "";
+
+    condicionesDisponibles.forEach((condicion, indice) => {
+
+        const fila = document.createElement("tr");
+
+        const inicial = document.createElement("td");
+        inicial.textContent = condicion.id;
+
+        const significado = document.createElement("td");
+        significado.textContent = condicion.nombre;
+        const acciones = document.createElement("td");
+
+        const contenedorAcciones = document.createElement("div");
+        contenedorAcciones.className = "acciones-horario";
+
+        const editar = document.createElement("button");
+        editar.type = "button";
+        editar.textContent = "✏️";
+        editar.title = "Editar condición";
+        editar.onclick = () => editarCondicion(indice);
+
+        const eliminar = document.createElement("button");
+        eliminar.type = "button";
+        eliminar.textContent = "🗑️";
+        eliminar.title = "Eliminar condición";
+        eliminar.onclick = () => eliminarCondicion(indice);
+
+        contenedorAcciones.appendChild(editar);
+        contenedorAcciones.appendChild(eliminar);
+
+        acciones.appendChild(contenedorAcciones);
+
+        fila.appendChild(inicial);
+        fila.appendChild(significado);
+        fila.appendChild(acciones);
+
+        tabla.appendChild(fila);
+    });
+}
+
+function mostrarDiasEspeciales() {
+    document.getElementById("menuOpcionesConfiguracion").style.display = "none";
+    document.getElementById("formularioDiasEspeciales").style.display = "block";
+}
+
+function volverMenuConfiguracion() {
+    document.getElementById("formularioAnioEscolar").style.display = "none";
+    document.getElementById("formularioCuatrimestre").style.display = "none";
+    document.getElementById("formularioCursoMateria").style.display = "none";
+    document.getElementById("formularioDiasHorarios").style.display = "none";
+    document.getElementById("formularioCondiciones").style.display = "none";
+    document.getElementById("formularioAlumnosCurso").style.display = "none";
+    document.getElementById("formularioDiasEspeciales").style.display = "none";
+
+    document.getElementById("menuOpcionesConfiguracion").style.display = "block";
+}
+
+
+// CONTROL DEL BOTÓN ATRÁS DEL CELULAR
+
+history.pushState({ pantalla: "agenda" }, "", "#agenda");
+
+window.addEventListener("popstate", function() {
+
+    const menuAgenda = document.getElementById("menuAgenda");
+
+    if (menuAgenda.style.display !== "none") {
+
+        volverPantallaPrincipal();
+
+    }
+
+});
+
+// ===== PERFIL Y SERVICIO =====
+
+document.getElementById("btnPerfilServicio").addEventListener("click", function() {
+    document.getElementById("ventanaPerfil").style.display = "block";
+});
+
+document.getElementById("btnCerrarPerfil").addEventListener("click", function() {
+    document.getElementById("ventanaPerfil").style.display = "none";
+});
+
+
+
+// =============================================
+// BORRADOR AUTOMÁTICO DE CONFIGURACIÓN DEL CURSO
+// =============================================
+
+const CLAVE_BORRADOR_CURSO = "agendaDocente_borradorCurso_v2";
+const CLAVE_CURSOS_REGISTRADOS = "agendaDocente_cursosRegistrados_v2";
+
+let cursosGuardados = [];
+let cursoEditandoId = null;
+
+try {
+    cursosGuardados = JSON.parse(
+        localStorage.getItem(CLAVE_CURSOS_REGISTRADOS) || "[]"
+    );
+
+    if (!Array.isArray(cursosGuardados)) {
+        cursosGuardados = [];
+    }
+
+} catch (error) {
+    console.error("No se pudieron recuperar los cursos registrados:", error);
+    cursosGuardados = [];
+}
+
+function guardarBorradorCurso() {
+
+    const borrador = {
+        anioEscolar: document.getElementById("anioEscolar").value,
+        cuatrimestreId: document.getElementById("cuatrimestreCurso").value,
+        cuatrimestre: cuatrimestres.find(periodo =>
+            String(periodo.id) === String(document.getElementById("cuatrimestreCurso").value)
+        )?.numero || "",
+        curso: document.getElementById("curso").value,
+        materia: document.getElementById("materia").value,
+
+        horariosCursada: horariosCursada,
+        alumnosCursoActual: alumnosCursoActual,
+        condicionesDisponibles: condicionesDisponibles,
+        diasEspeciales: diasEspeciales
+    };
+
+    try {
+        localStorage.setItem(
+            CLAVE_BORRADOR_CURSO,
+            JSON.stringify(borrador)
+        );
+    } catch (error) {
+        console.error("No se pudo guardar el borrador:", error);
+    }
+}
+
+
+
+function obtenerDatosCursoActual() {
+
+    const anioEscolar = document.getElementById("anioEscolar").value.trim();
+    const cuatrimestreId = document.getElementById("cuatrimestreCurso").value;
+    const periodo = cuatrimestres.find(item =>
+        String(item.id) === String(cuatrimestreId) && item.anio === anioEscolar
+    );
+
+    return {
+        anioEscolar,
+        cuatrimestreId: periodo ? String(periodo.id) : "",
+        cuatrimestre: periodo?.numero || "",
+        curso: document.getElementById("curso").value.trim(),
+        materia: document.getElementById("materia").value.trim(),
+        horariosCursada: { ...horariosCursada },
+        alumnosCursoActual: [...alumnosCursoActual],
+        condicionesDisponibles: [...condicionesDisponibles],
+        diasEspeciales: [...diasEspeciales]
+    };
+}
+
+function obtenerSeccionesSinDatos(datos) {
+
+    const secciones = [];
+
+    if (!datos.horariosCursada || Object.keys(datos.horariosCursada).length === 0) {
+        secciones.push("Días y horarios");
+    }
+
+    if (!datos.alumnosCursoActual || datos.alumnosCursoActual.length === 0) {
+        secciones.push("Alumnos");
+    }
+
+    if (!datos.condicionesDisponibles || datos.condicionesDisponibles.length === 0) {
+        secciones.push("Condiciones");
+    }
+
+    // Los días especiales son opcionales.
+    return secciones;
+}
+
+function limpiarFormularioNuevoCurso() {
+
+    // Se conservan el año y el cuatrimestre seleccionados.
+
+    // Se limpian los campos de curso y materia.
+    document.getElementById("curso").value = "";
+    document.getElementById("materia").value = "";
+
+    // Se limpia la lista de cursos y materias agregados.
+    cursosMaterias = [];
+
+    localStorage.setItem(
+        CLAVE_CURSOS_MATERIAS,
+        JSON.stringify(cursosMaterias)
+    );
+
+    mostrarCursosMateriasConfigurados();
+
+    // Se limpian los datos propios del curso recién guardado.
+    horariosCursada = {};
+    alumnosCursoActual = [];
+
+    condicionesDisponibles = [
+        { id: "C", nombre: "Cursa" },
+        { id: "I", nombre: "Intensifica" },
+        { id: "R", nombre: "Recursa" }
+    ];
+
+    diasEspeciales = [];
+
+    mostrarHorariosFormulario();
+    mostrarAlumnos();
+    mostrarDiasEspecialesConfigurados();
+    cargarSelectoresCondiciones();
+
+    guardarBorradorCurso();
+}
+
+function guardarCursoRegistrado(datos) {
+
+    const cursosAnteriores = [...cursosGuardados];
+    const indiceExistente = cursoEditandoId !== null
+        ? cursosGuardados.findIndex(curso => String(curso.id) === String(cursoEditandoId))
+        : -1;
+
+    if (cursoEditandoId !== null && indiceExistente === -1) {
+        mostrarConfirmacion("Error al modificar", "No se encontró el curso que querés modificar.", null, true);
+        return false;
+    }
+
+    const nuevoCurso = {
+        id: cursoEditandoId !== null ? cursoEditandoId : Date.now(),
+        ...datos
+    };
+
+    if (indiceExistente !== -1) {
+        cursosGuardados[indiceExistente] = nuevoCurso;
+    } else {
+        cursosGuardados.push(nuevoCurso);
+    }
+
+    try {
+        localStorage.setItem(CLAVE_CURSOS_REGISTRADOS, JSON.stringify(cursosGuardados));
+
+        const estabaEditando = cursoEditandoId !== null;
+        cursoEditandoId = null;
+        limpiarFormularioNuevoCurso();
+        mostrarCursosRegistrados();
+
+        mostrarConfirmacion(
+            estabaEditando ? "Curso actualizado correctamente" : "Curso creado correctamente",
+            estabaEditando
+                ? "Los cambios se guardaron correctamente."
+                : "El curso se guardó en Mis Cursos. El formulario quedó limpio para cargar otro.",
+            null,
+            true
+        );
+
+        return true;
+
+    } catch (error) {
+        cursosGuardados = cursosAnteriores;
+        console.error("No se pudo guardar el curso:", error);
+        mostrarConfirmacion("Error al guardar", "No se pudieron guardar los cambios.", null, true);
+        return false;
+    }
+}
+
+function validarAltaCurso() {
+
+    const datos = obtenerDatosCursoActual();
+    const estaEditando = cursoEditandoId !== null;
+
+    // Los datos obligatorios se exigen solamente al dar de alta un curso nuevo.
+    // Al modificar un curso existente, no se aplica esta validación.
+    if (!estaEditando) {
+        const faltanObligatorios = [];
+
+        if (!datos.anioEscolar) faltanObligatorios.push("Año escolar");
+        if (!datos.cuatrimestreId) faltanObligatorios.push("Cuatrimestre correspondiente al año seleccionado");
+        if (!datos.curso) faltanObligatorios.push("Curso");
+        if (!datos.materia) faltanObligatorios.push("Materia");
+
+        if (faltanObligatorios.length > 0) {
+            mostrarConfirmacion(
+                "Faltan datos obligatorios",
+                "Completá estos datos antes de registrar el curso:\n\n" +
+                faltanObligatorios.map(item => "• " + item).join("\n"),
+                null,
+                true
+            );
+            return;
+        }
+    }
+
+    const seccionesIncompletas = obtenerSeccionesSinDatos(datos);
+    const mensaje = seccionesIncompletas.length > 0
+        ? "Todavía faltan estos datos opcionales:\n\n" +
+          seccionesIncompletas.map(item => "• " + item).join("\n") +
+          (estaEditando
+              ? "\n\n¿Querés guardar los cambios igualmente?"
+              : "\n\n¿Querés registrar el curso igualmente?")
+        : (estaEditando
+            ? "¿Querés confirmar los cambios del curso?"
+            : "La configuración del curso está completa.\n\n¿Querés confirmar el registro?");
+
+    const confirmarGuardado = function () {
+        const cursoExistente = cursosGuardados.find(curso =>
+            String(curso.id) !== String(cursoEditandoId) &&
+            String(curso.anioEscolar || "") === datos.anioEscolar &&
+            String(curso.cuatrimestreId || "") === datos.cuatrimestreId &&
+            String(curso.curso || "").trim().toLowerCase() === datos.curso.toLowerCase() &&
+            String(curso.materia || "").trim().toLowerCase() === datos.materia.toLowerCase()
+        );
+
+        if (cursoExistente) {
+            mostrarConfirmacion(
+                "Curso ya registrado",
+                "Ese curso y materia ya están registrados para el mismo año y cuatrimestre. No se creó un duplicado.",
+                null,
+                true
+            );
+            return;
+        }
+
+        guardarCursoRegistrado(datos);
+    };
+
+    mostrarConfirmacion(
+        estaEditando ? "Confirmar modificación del curso" : "Confirmar alta del curso",
+        mensaje,
+        confirmarGuardado
+    );
+}
+
+function recuperarCursoParaEditar(curso) {
+
+    cursoEditandoId = curso.id;
+
+    document.getElementById("anioEscolar").value = curso.anioEscolar || "";
+    actualizarSelectoresCuatrimestres();
+    document.getElementById("cuatrimestreCurso").value = curso.cuatrimestreId || "";
+    document.getElementById("curso").value = curso.curso || "";
+    document.getElementById("materia").value = curso.materia || "";
+
+    horariosCursada = curso.horariosCursada || {};
+    alumnosCursoActual = curso.alumnosCursoActual || [];
+    condicionesDisponibles = curso.condicionesDisponibles || [];
+    diasEspeciales = curso.diasEspeciales || [];
+
+    mostrarHorariosFormulario();
+    mostrarAlumnos();
+    mostrarDiasEspecialesConfigurados();
+}
+
+function recuperarBorradorCurso() {
+
+    const datosGuardados = localStorage.getItem(
+        CLAVE_BORRADOR_CURSO
+    );
+
+    if (!datosGuardados) return;
+
+    try {
+
+        const borrador = JSON.parse(datosGuardados);
+
+        document.getElementById("anioEscolar").value =
+            borrador.anioEscolar || "";
+        actualizarSelectoresCuatrimestres();
+        document.getElementById("cuatrimestreCurso").value =
+            borrador.cuatrimestreId || "";
+
+        document.getElementById("curso").value =
+            borrador.curso || "";
+
+        document.getElementById("materia").value =
+            borrador.materia || "";
+
+        horariosCursada = borrador.horariosCursada || {};
+
+        alumnosCursoActual = borrador.alumnosCursoActual || [];
+        condicionesDisponibles = borrador.condicionesDisponibles || [
+            { id: "C", nombre: "Cursa" },
+            { id: "I", nombre: "Intensifica" },
+            { id: "R", nombre: "Recursa" }
+        ];
+
+        condicionesDisponibles = condicionesDisponibles.map(condicion => {
+
+            const nombresIniciales = {
+                C: "Cursa",
+                I: "Intensifica",
+                R: "Recursa"
+            };
+
+            return {
+                ...condicion,
+                nombre: nombresIniciales[condicion.id] || condicion.nombre
+            };
+        });
+
+        diasEspeciales = borrador.diasEspeciales || [];
+
+        mostrarHorariosFormulario();
+        mostrarAlumnos();
+        mostrarDiasEspecialesConfigurados();
+
+    } catch (error) {
+
+        console.error("No se pudo recuperar el borrador:", error);
+
+    }
+}
+
+
+actualizarSelectoresAnios();
+
+document.getElementById("anioEscolar").addEventListener("change", function () {
+    actualizarSelectoresCuatrimestres();
+});
+
+// Guardar automáticamente los campos al modificarlos.
+
+[
+    "anioEscolar",
+    "cuatrimestreCurso",
+    "curso",
+    "materia"
+].forEach(id => {
+
+    const campo = document.getElementById(id);
+
+    if (campo) {
+        campo.addEventListener("input", guardarBorradorCurso);
+        campo.addEventListener("change", guardarBorradorCurso);
+    }
+
+});
+
+function cargarSelectoresCondiciones() {
+
+    const selectores = [
+        document.getElementById("condicionAlumno"),
+        document.getElementById("editarCondicionAlumno")
+    ];
+
+    selectores.forEach((selector, indice) => {
+
+        const textoInicial = indice === 0
+            ? "Seleccionar"
+            : "Seleccionar condición";
+
+        selector.innerHTML = "";
+
+        const opcionInicial = document.createElement("option");
+        opcionInicial.value = "";
+        opcionInicial.textContent = textoInicial;
+        selector.appendChild(opcionInicial);
+
+        condicionesDisponibles.forEach(condicion => {
+
+            const opcion = document.createElement("option");
+            opcion.value = condicion.id;
+            opcion.textContent = condicion.id;
+
+            selector.appendChild(opcion);
+        });
+    });
+}
+
+
+// Recuperar el borrador al iniciar la aplicación.
+
+recuperarBorradorCurso();
+cargarSelectoresCondiciones();
+mostrarCursosRegistrados();
+mostrarAniosEscolaresConfigurados();
+mostrarCuatrimestresConfigurados();
+mostrarCursosMateriasConfigurados();
+
+
+  </script>
+
+</body>
+</html>     
