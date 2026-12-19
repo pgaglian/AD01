@@ -1919,15 +1919,15 @@ header {
   </article>
 </div>
 
-
 <!-- LISTA DE CURSOS CREADOS -->
 <div id="listaMisCursos" style="display:none;">
     <div id="cursosRegistrados">
         <!-- Los cursos creados aparecerán aquí -->
     </div>
+</div>
 
-    <!-- PLANILLA DE ASISTENCIA -->
-   <div id="planillaAsistencia" style="display:none;">
+<!-- PLANILLA DE ASISTENCIA -->
+<div id="planillaAsistencia" style="display:none;">
 
     <!-- TÍTULO DEL CUATRIMESTRE -->
     <h3 id="tituloCuatrimestreAsistencia">
@@ -1947,11 +1947,7 @@ header {
 
     </div>
 
-</div>  
-    
-
 </div>
-
 
 <!-- CONFIGURACIÓN COMPARTIDA DE AGENDA -->
 
@@ -2947,6 +2943,18 @@ if (
     return;
 }
 
+
+// SI ESTAMOS EN LA PLANILLA: VOLVER A MIS CURSOS
+const planilla = document.getElementById("planillaAsistencia");
+
+if (planilla.style.display === "block") {
+    planilla.style.display = "none";
+    document.getElementById("listaMisCursos").style.display = "block";
+    titulo.textContent = "🎓 Mis Cursos";
+    titulo.style.display = "block";
+    botonConfig.style.display = "block";
+    return;
+}
 
     // SI ESTAMOS EN CONFIGURACIÓN: VOLVER A MIS CURSOS
 
@@ -4139,21 +4147,241 @@ function mostrarCursosRegistrados() {
         ];
 
         botones.forEach((dato) => {
-            const boton = document.createElement("button");
-            boton.type = "button";
-            boton.textContent = dato.icono;
-            boton.title = dato.nombre;
-            boton.setAttribute("aria-label", dato.nombre);
-            boton.disabled = true;
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.textContent = dato.icono;
+    boton.title = dato.nombre;
+    boton.setAttribute("aria-label", dato.nombre);
 
-            acciones.appendChild(boton);
-        });
+    if (dato.nombre === "Ver planilla") {
+        boton.disabled = false;
+        boton.onclick = () => mostrarPlanillaAsistencia(curso.id);
+    } else {
+        boton.disabled = true;
+    }
 
+    acciones.appendChild(boton);
+    });
         tarjeta.appendChild(informacion);
         tarjeta.appendChild(acciones);
         lista.appendChild(tarjeta);
 
     });
+}
+
+// =============================================
+// ABRIR PLANILLA DE ASISTENCIA
+// =============================================
+
+function mostrarPlanillaAsistencia(cursoId) {
+
+    const curso = cursosGuardados.find(item =>
+        String(item.id) === String(cursoId)
+    );
+
+    if (!curso) {
+        mostrarConfirmacion(
+            "Curso no encontrado",
+            "No se pudo recuperar el curso seleccionado.",
+            null,
+            true
+        );
+        return;
+    }
+
+    document.getElementById("listaMisCursos").style.display = "none";
+
+    document.getElementById("planillaAsistencia").style.display = "block";
+
+    const periodo = cuatrimestres.find(item =>
+    String(item.id) === String(curso.cuatrimestreId)
+);
+
+document.getElementById("tituloCuatrimestreAsistencia").textContent =
+    periodo
+        ? (periodo.numero === "1" ? "1° CUATRIMESTRE" : "2° CUATRIMESTRE")
+                : "CUATRIMESTRE SIN CONFIGURAR";
+
+    generarEncabezadoAsistencia(curso);
+}
+
+// =============================================
+// GENERAR ENCABEZADO DE LA PLANILLA
+// =============================================
+
+function generarEncabezadoAsistencia(curso) {
+
+    const fechas = obtenerFechasClase(curso);
+
+    const encabezado = document.getElementById("encabezadoTablaAsistencia");
+
+    encabezado.innerHTML = "";
+
+    const filaMeses = document.createElement("tr");
+    const filaFechas = document.createElement("tr");
+
+    const celdaCurso = document.createElement("th");
+
+    celdaCurso.colSpan = 2;
+    celdaCurso.textContent =
+        (curso.curso || "Curso") + " - " + (curso.anioEscolar || "");
+
+    filaMeses.appendChild(celdaCurso);
+
+  // Agrupar los días de clase según su mes y año.
+
+let grupoMes = null;
+
+fechas.forEach(fechaTexto => {
+
+    const fecha = new Date(fechaTexto + "T12:00:00");
+
+    const claveMes =
+        fecha.getFullYear() + "-" + fecha.getMonth();
+
+    const nombreMes = fecha.toLocaleDateString("es-AR", {
+        month: "long"
+    }).toUpperCase();
+
+    if (!grupoMes || grupoMes.clave !== claveMes) {
+
+        if (grupoMes) {
+            const celdaMes = document.createElement("th");
+            celdaMes.textContent = grupoMes.nombre;
+            celdaMes.colSpan = grupoMes.cantidad;
+            filaMeses.appendChild(celdaMes);
+        }
+
+        grupoMes = {
+            clave: claveMes,
+            nombre: nombreMes,
+            cantidad: 1
+        };
+
+    } else {
+        grupoMes.cantidad++;
+    }
+});
+
+// Agregar el último mes.
+if (grupoMes) {
+    const celdaMes = document.createElement("th");
+    celdaMes.textContent = grupoMes.nombre;
+    celdaMes.colSpan = grupoMes.cantidad;
+    filaMeses.appendChild(celdaMes);
+}
+
+    const celdaNumero = document.createElement("th");
+    celdaNumero.textContent = "N°";
+
+    const celdaAlumno = document.createElement("th");
+    celdaAlumno.textContent = "ALUMNO";
+
+    filaFechas.appendChild(celdaNumero);
+    filaFechas.appendChild(celdaAlumno);
+
+    fechas.forEach(fechaTexto => {
+
+        const fecha = new Date(fechaTexto + "T12:00:00");
+
+        const celdaFecha = document.createElement("th");
+
+        celdaFecha.textContent = fecha.getDate();
+
+        filaFechas.appendChild(celdaFecha);
+    });
+
+      encabezado.appendChild(filaMeses);
+    encabezado.appendChild(filaFechas);
+
+    generarFilasAlumnosAsistencia(curso);
+}
+
+// =============================================
+// GENERAR FILAS DE ALUMNOS
+// =============================================
+
+function generarFilasAlumnosAsistencia(curso) {
+
+    const cuerpo = document.getElementById("cuerpoTablaAsistencia");
+
+    cuerpo.innerHTML = "";
+
+    const alumnos = curso.alumnosCursoActual || [];
+
+    alumnos.forEach((alumno, indice) => {
+
+        const fila = document.createElement("tr");
+
+        const celdaNumero = document.createElement("td");
+        celdaNumero.textContent = indice + 1;
+
+        const celdaAlumno = document.createElement("td");
+        celdaAlumno.textContent =
+            (alumno.apellido || "") + " " + (alumno.nombre || "");
+
+                fila.appendChild(celdaNumero);
+        fila.appendChild(celdaAlumno);
+
+        const fechas = obtenerFechasClase(curso);
+
+        fechas.forEach(() => {
+            const celdaAsistencia = document.createElement("td");
+            fila.appendChild(celdaAsistencia);
+        });
+
+        cuerpo.appendChild(fila);
+    });
+}
+
+// =============================================
+// GENERAR FECHAS DE CLASE DEL CUATRIMESTRE
+// =============================================
+
+function obtenerFechasClase(curso) {
+
+    const periodo = cuatrimestres.find(item =>
+        String(item.id) === String(curso.cuatrimestreId)
+    );
+
+    if (!periodo) return [];
+
+    const diasSemana = {
+        domingo: 0,
+        lunes: 1,
+        martes: 2,
+        miercoles: 3,
+        jueves: 4,
+        viernes: 5,
+        sabado: 6
+    };
+
+    const fechas = [];
+
+    const fecha = new Date(periodo.fechaInicio + "T12:00:00");
+    const fechaFinal = new Date(periodo.fechaFinalizacion + "T12:00:00");
+
+    while (fecha <= fechaFinal) {
+
+        const diaNumero = fecha.getDay();
+
+        const diaConfigurado = Object.keys(diasSemana).find(dia =>
+            diasSemana[dia] === diaNumero &&
+            curso.horariosCursada?.[dia]?.length > 0
+        );
+
+        if (diaConfigurado) {
+            fechas.push(
+                fecha.getFullYear() + "-" +
+                String(fecha.getMonth() + 1).padStart(2, "0") + "-" +
+                String(fecha.getDate()).padStart(2, "0")
+            );
+        }
+
+        fecha.setDate(fecha.getDate() + 1);
+    }
+
+    return fechas;
 }
 
 function abrirConfiguracionAgenda(planilla) {
@@ -4182,9 +4410,10 @@ return;
 }
 
     // Abrir Configuración
-    tarjetas.style.display = "none";
-    document.getElementById("listaMisCursos").style.display = "none";
-    configuracion.style.display = "block";
+tarjetas.style.display = "none";
+document.getElementById("listaMisCursos").style.display = "none";
+document.getElementById("planillaAsistencia").style.display = "none";
+configuracion.style.display = "block";
 
     titulo.style.display = "none";
     botonConfig.style.display = "none";
