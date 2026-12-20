@@ -3321,8 +3321,9 @@ function agregarAlumno() {
     return;
 }
 
-    alumnosCursoActual.push({
-        nombre: nombre
+   alumnosCursoActual.push({
+    id: crypto.randomUUID(),
+    nombre: nombre
             .toLocaleLowerCase("es-AR")
             .replace(/(^|\s)\p{L}/gu, letra => letra.toLocaleUpperCase("es-AR")),
 
@@ -4100,6 +4101,43 @@ function actualizarSelectoresCuatrimestres() {
     }
 }
 
+function enviarCursoPapelera(cursoId) {
+
+    const indice = cursosGuardados.findIndex(curso =>
+        String(curso.id) === String(cursoId)
+    );
+
+    if (indice === -1) return;
+
+    mostrarConfirmacion(
+        "Enviar curso a la papelera",
+        "El curso y sus datos asociados se conservarán en la papelera durante 90 días. ¿Querés continuar?",
+        () => {
+
+            const curso = cursosGuardados[indice];
+
+            papeleraCursos.push({
+                curso: curso,
+                fechaEliminacion: Date.now()
+            });
+
+            cursosGuardados.splice(indice, 1);
+
+            localStorage.setItem(
+                CLAVE_PAPELERA_CURSOS,
+                JSON.stringify(papeleraCursos)
+            );
+
+            localStorage.setItem(
+                CLAVE_CURSOS_REGISTRADOS,
+                JSON.stringify(cursosGuardados)
+            );
+
+            mostrarCursosRegistrados();
+        }
+    );
+}
+
 function mostrarCursosRegistrados() {
 
     const lista = document.getElementById("cursosRegistrados");
@@ -4153,12 +4191,17 @@ function mostrarCursosRegistrados() {
     boton.title = dato.nombre;
     boton.setAttribute("aria-label", dato.nombre);
 
-    if (dato.nombre === "Ver planilla") {
-        boton.disabled = false;
-        boton.onclick = () => mostrarPlanillaAsistencia(curso.id);
-    } else {
-        boton.disabled = true;
-    }
+   if (dato.nombre === "Ver planilla") {
+    boton.disabled = false;
+    boton.onclick = () => mostrarPlanillaAsistencia(curso.id);
+
+} else if (dato.nombre === "Eliminar curso") {
+    boton.disabled = false;
+    boton.onclick = () => enviarCursoPapelera(curso.id);
+
+} else {
+    boton.disabled = true;
+}
 
     acciones.appendChild(boton);
     });
@@ -4192,6 +4235,16 @@ function mostrarPlanillaAsistencia(cursoId) {
     document.getElementById("listaMisCursos").style.display = "none";
 
     document.getElementById("planillaAsistencia").style.display = "block";
+    document.getElementById("planillaAsistencia").dataset.cursoId = curso.id;
+    curso.alumnosCursoActual = (curso.alumnosCursoActual || []).map(alumno => ({
+    ...alumno,
+    id: alumno.id || crypto.randomUUID()
+}));
+
+localStorage.setItem(
+    CLAVE_CURSOS_REGISTRADOS,
+    JSON.stringify(cursosGuardados)
+);
 
     const periodo = cuatrimestres.find(item =>
     String(item.id) === String(curso.cuatrimestreId)
@@ -4271,6 +4324,16 @@ if (grupoMes) {
     filaMeses.appendChild(celdaMes);
 }
 
+// Columnas de resumen de asistencia.
+["PRESENTES", "AUSENTES", "% ASISTENCIA"].forEach(titulo => {
+
+    const celda = document.createElement("th");
+    celda.textContent = titulo;
+    celda.rowSpan = 2;
+
+    filaMeses.appendChild(celda);
+});
+
     const celdaNumero = document.createElement("th");
     celdaNumero.textContent = "N°";
 
@@ -4312,6 +4375,7 @@ function generarFilasAlumnosAsistencia(curso) {
     alumnos.forEach((alumno, indice) => {
 
         const fila = document.createElement("tr");
+        fila.dataset.alumnoId = alumno.id || "";
 
         const celdaNumero = document.createElement("td");
         celdaNumero.textContent = indice + 1;
@@ -4324,13 +4388,24 @@ function generarFilasAlumnosAsistencia(curso) {
         fila.appendChild(celdaAlumno);
 
         const fechas = obtenerFechasClase(curso);
+     fechas.forEach(fechaTexto => {
+       const celdaAsistencia = document.createElement("td");
+       celdaAsistencia.dataset.fecha = fechaTexto;
+       celdaAsistencia.dataset.alumnoId = alumno.id || "";
+    
+       fila.appendChild(celdaAsistencia);
+    });
 
-        fechas.forEach(() => {
-            const celdaAsistencia = document.createElement("td");
-            fila.appendChild(celdaAsistencia);
-        });
+    // Columnas de resumen.
+    const celdaPresentes = document.createElement("td");
+    const celdaAusentes = document.createElement("td");
+    const celdaPorcentaje = document.createElement("td");
 
-        cuerpo.appendChild(fila);
+    fila.appendChild(celdaPresentes);
+    fila.appendChild(celdaAusentes);
+    fila.appendChild(celdaPorcentaje);
+
+    cuerpo.appendChild(fila);
     });
 }
 
@@ -4942,8 +5017,54 @@ document.getElementById("btnCerrarPerfil").addEventListener("click", function() 
 
 const CLAVE_BORRADOR_CURSO = "agendaDocente_borradorCurso_v2";
 const CLAVE_CURSOS_REGISTRADOS = "agendaDocente_cursosRegistrados_v2";
+const CLAVE_PAPELERA_CURSOS = "agendaDocente_papeleraCursos_v1";
+const CLAVE_ASISTENCIA = "agendaDocente_asistencia_v1";
 
 let cursosGuardados = [];
+
+let asistenciasGuardadas = {};
+
+try {
+    const datosAsistencia = JSON.parse(
+        localStorage.getItem(CLAVE_ASISTENCIA) || "{}"
+    );
+
+    if (
+        datosAsistencia &&
+        typeof datosAsistencia === "object" &&
+        !Array.isArray(datosAsistencia)
+    ) {
+        asistenciasGuardadas = datosAsistencia;
+    }
+
+} catch (error) {
+    console.error("No se pudo recuperar la asistencia:", error);
+    asistenciasGuardadas = {};
+}
+
+function guardarAsistencias() {
+    localStorage.setItem(
+        CLAVE_ASISTENCIA,
+        JSON.stringify(asistenciasGuardadas)
+    );
+}
+
+let papeleraCursos = [];
+
+try {
+    papeleraCursos = JSON.parse(
+        localStorage.getItem(CLAVE_PAPELERA_CURSOS) || "[]"
+    );
+
+    if (!Array.isArray(papeleraCursos)) {
+        papeleraCursos = [];
+    }
+
+} catch (error) {
+    console.error("No se pudo recuperar la papelera:", error);
+    papeleraCursos = [];
+}
+
 let cursoEditandoId = null;
 
 try {
@@ -5196,7 +5317,10 @@ function recuperarCursoParaEditar(curso) {
     document.getElementById("materia").value = curso.materia || "";
 
     horariosCursada = curso.horariosCursada || {};
-    alumnosCursoActual = curso.alumnosCursoActual || [];
+    alumnosCursoActual = (curso.alumnosCursoActual || []).map(alumno => ({
+    ...alumno,
+    id: alumno.id || crypto.randomUUID()
+}));
     condicionesDisponibles = curso.condicionesDisponibles || [];
     diasEspeciales = curso.diasEspeciales || [];
 
